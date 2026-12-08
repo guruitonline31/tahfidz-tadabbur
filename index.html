@@ -519,813 +519,148 @@
 
   <script>
     // =========================================================================
-    // 1. KATALOG METADATA SURAH (PERSIAPAN 30 JUZ - DI GITHUB: data/index-surah.js)
+    // 1. KATALOG LENGKAP 114 SURAH AL-QUR'AN (30 JUZ)
     // =========================================================================
-    // Setiap surah merujuk ke file eksternal: data/{file}
-    // Saat Anda menambah file baru di folder GitHub `data/`, cukup ubah `ready: true`.
+    // Saat Anda menambah file baru di folder GitHub `data/XXX-nama.js`,
+    // cukup ubah `ready: false` menjadi `ready: true` pada surah tersebut.
     window.QURAN_REGISTRY = window.QURAN_REGISTRY || {};
 
     const SURAH_CATALOG = [
-      { number: 1,   name: "Al-Fātiḥah",   arabic: "الفاتحة",  juz: "Juz 1",     totalAyah: 7,   file: "data/001-al-fatihah.js", ready: true },
-      { number: 2,   name: "Al-Baqarah",   arabic: "البقرة",   juz: "Juz 1–3",   totalAyah: 286, file: "data/002-al-baqarah.js", ready: false },
-      { number: 36,  name: "Yāsīn",        arabic: "يس",       juz: "Juz 22–23", totalAyah: 83,  file: "data/036-yasin.js",      ready: false },
-      { number: 55,  name: "Ar-Raḥmān",    arabic: "الرحمن",   juz: "Juz 27",    totalAyah: 78,  file: "data/055-ar-rahman.js",  ready: false },
-      { number: 56,  name: "Al-Wāqi'ah",   arabic: "الواقعة",  juz: "Juz 27",    totalAyah: 96,  file: "data/056-al-waqiah.js",  ready: true },
-      { number: 67,  name: "Al-Mulk",      arabic: "الملك",    juz: "Juz 29",    totalAyah: 30,  file: "data/067-al-mulk.js",    ready: true },
-      { number: 78,  name: "An-Naba'",     arabic: "النبأ",    juz: "Juz 30",    totalAyah: 40,  file: "data/078-an-naba.js",    ready: false },
-      { number: 112, name: "Al-Ikhlāṣ",    arabic: "الإخلاص",  juz: "Juz 30",    totalAyah: 4,   file: "data/112-al-ikhlas.js",  ready: false },
-      { number: 113, name: "Al-Falaq",     arabic: "الفلق",    juz: "Juz 30",    totalAyah: 5,   file: "data/113-al-falaq.js",   ready: false },
-      { number: 114, name: "An-Nās",       arabic: "الناس",    juz: "Juz 30",    totalAyah: 6,   file: "data/114-an-nas.js",     ready: false }
+      { number: 1,   name: "Al-Fātiḥah",      arabic: "الفاتحة",     juz: "Juz 1",     totalAyah: 7,   file: "data/001-al-fatihah.js",    ready: false },
+      { number: 2,   name: "Al-Baqarah",      arabic: "البقرة",      juz: "Juz 1–3",   totalAyah: 286, file: "data/002-al-baqarah.js",    ready: false },
+      { number: 3,   name: "Āli 'Imrān",      arabic: "آل عمران",    juz: "Juz 3–4",   totalAyah: 200, file: "data/003-ali-imran.js",     ready: false },
+      { number: 4,   name: "An-Nisā'",        arabic: "النساء",      juz: "Juz 4–6",   totalAyah: 176, file: "data/004-an-nisa.js",       ready: false },
+      { number: 5,   name: "Al-Mā'idah",      arabic: "المائدة",     juz: "Juz 6–7",   totalAyah: 120, file: "data/005-al-maidah.js",     ready: false },
+      { number: 6,   name: "Al-An'ām",        arabic: "الأنعام",     juz: "Juz 7–8",   totalAyah: 165, file: "data/006-al-anam.js",       ready: false },
+      { number: 7,   name: "Al-A'rāf",        arabic: "الأعراف",     juz: "Juz 8–9",   totalAyah: 206, file: "data/007-al-araf.js",       ready: false },
+      { number: 8,   name: "Al-Anfāl",        arabic: "الأنفال",     juz: "Juz 9–10",  totalAyah: 75,  file: "data/008-al-anfal.js",      ready: false },
+      { number: 9,   name: "At-Taubah",       arabic: "التوبة",      juz: "Juz 10–11", totalAyah: 129, file: "data/009-at-taubah.js",     ready: false },
+      { number: 10,  name: "Yūnus",           arabic: "يونس",        juz: "Juz 11",    totalAyah: 109, file: "data/010-yunus.js",         ready: false },
+      { number: 11,  name: "Hūd",             arabic: "هود",         juz: "Juz 11–12", totalAyah: 123, file: "data/011-hud.js",           ready: false },
+      { number: 12,  name: "Yūsuf",           arabic: "يوسف",        juz: "Juz 12–13", totalAyah: 111, file: "data/012-yusuf.js",         ready: false },
+      { number: 13,  name: "Ar-Ra'd",         arabic: "الرعد",       juz: "Juz 13",    totalAyah: 43,  file: "data/013-ar-rad.js",        ready: false },
+      { number: 14,  name: "Ibrāhīm",         arabic: "ابراهيم",     juz: "Juz 13",    totalAyah: 52,  file: "data/014-ibrahim.js",       ready: false },
+      { number: 15,  name: "Al-Ḥijr",         arabic: "الحجر",       juz: "Juz 14",    totalAyah: 99,  file: "data/015-al-hijr.js",       ready: false },
+      { number: 16,  name: "An-Naḥl",         arabic: "النحل",       juz: "Juz 14",    totalAyah: 128, file: "data/016-an-nahl.js",       ready: false },
+      { number: 17,  name: "Al-Isrā'",        arabic: "الإسراء",     juz: "Juz 15",    totalAyah: 111, file: "data/017-al-isra.js",       ready: false },
+      { number: 18,  name: "Al-Kahf",         arabic: "الكهف",       juz: "Juz 15–16", totalAyah: 110, file: "data/018-al-kahf.js",       ready: false },
+      { number: 19,  name: "Maryam",          arabic: "مريم",        juz: "Juz 16",    totalAyah: 98,  file: "data/019-maryam.js",        ready: false },
+      { number: 20,  name: "Ṭāhā",            arabic: "طه",          juz: "Juz 16",    totalAyah: 135, file: "data/020-taha.js",          ready: false },
+      { number: 21,  name: "Al-Anbiyā'",      arabic: "الأنبياء",    juz: "Juz 17",    totalAyah: 112, file: "data/021-al-anbiya.js",     ready: false },
+      { number: 22,  name: "Al-Ḥajj",         arabic: "الحج",        juz: "Juz 17",    totalAyah: 78,  file: "data/022-al-hajj.js",       ready: false },
+      { number: 23,  name: "Al-Mu'minūn",     arabic: "المؤمنون",    juz: "Juz 18",    totalAyah: 118, file: "data/023-al-muminun.js",    ready: false },
+      { number: 24,  name: "An-Nūr",          arabic: "النور",       juz: "Juz 18",    totalAyah: 64,  file: "data/024-an-nur.js",        ready: false },
+      { number: 25,  name: "Al-Furqān",       arabic: "الفرقان",     juz: "Juz 18–19", totalAyah: 77,  file: "data/025-al-furqan.js",     ready: false },
+      { number: 26,  name: "Asy-Syu'arā'",    arabic: "الشعراء",     juz: "Juz 19",    totalAyah: 227, file: "data/026-asy-syuara.js",    ready: false },
+      { number: 27,  name: "An-Naml",         arabic: "النمل",       juz: "Juz 19–20", totalAyah: 93,  file: "data/027-an-naml.js",       ready: false },
+      { number: 28,  name: "Al-Qaṣaṣ",        arabic: "القصص",       juz: "Juz 20",    totalAyah: 88,  file: "data/028-al-qasas.js",      ready: false },
+      { number: 29,  name: "Al-'Ankabūt",     arabic: "العنكبوت",    juz: "Juz 20–21", totalAyah: 69,  file: "data/029-al-ankabut.js",    ready: false },
+      { number: 30,  name: "Ar-Rūm",          arabic: "الروم",       juz: "Juz 21",    totalAyah: 60,  file: "data/030-ar-rum.js",        ready: false },
+      { number: 31,  name: "Luqmān",          arabic: "لقمان",       juz: "Juz 21",    totalAyah: 34,  file: "data/031-luqman.js",        ready: false },
+      { number: 32,  name: "As-Sajdah",       arabic: "السجدة",      juz: "Juz 21",    totalAyah: 30,  file: "data/032-as-sajdah.js",     ready: false },
+      { number: 33,  name: "Al-Aḥzāb",        arabic: "الأحزاب",     juz: "Juz 21–22", totalAyah: 73,  file: "data/033-al-ahzab.js",      ready: false },
+      { number: 34,  name: "Saba'",           arabic: "سبإ",         juz: "Juz 22",    totalAyah: 54,  file: "data/034-saba.js",          ready: false },
+      { number: 35,  name: "Fāṭir",           arabic: "فاطر",        juz: "Juz 22",    totalAyah: 45,  file: "data/035-fatir.js",         ready: false },
+      { number: 36,  name: "Yāsīn",           arabic: "يس",          juz: "Juz 22–23", totalAyah: 83,  file: "data/036-yasin.js",         ready: false },
+      { number: 37,  name: "Aṣ-Ṣāffāt",       arabic: "الصافات",     juz: "Juz 23",    totalAyah: 182, file: "data/037-as-saffat.js",     ready: false },
+      { number: 38,  name: "Ṣād",             arabic: "ص",           juz: "Juz 23",    totalAyah: 88,  file: "data/038-sad.js",           ready: false },
+      { number: 39,  name: "Az-Zumar",        arabic: "الزمر",       juz: "Juz 23–24", totalAyah: 75,  file: "data/039-az-zumar.js",      ready: false },
+      { number: 40,  name: "Ghāfir",          arabic: "غافر",        juz: "Juz 24",    totalAyah: 85,  file: "data/040-ghafir.js",        ready: false },
+      { number: 41,  name: "Fuṣṣilat",        arabic: "فصلت",        juz: "Juz 24–25", totalAyah: 54,  file: "data/041-fussilat.js",      ready: false },
+      { number: 42,  name: "Asy-Syūrā",       arabic: "الشورى",      juz: "Juz 25",    totalAyah: 53,  file: "data/042-asy-syura.js",     ready: false },
+      { number: 43,  name: "Az-Zukhruf",      arabic: "الزخرف",      juz: "Juz 25",    totalAyah: 89,  file: "data/043-az-zukhruf.js",    ready: false },
+      { number: 44,  name: "Ad-Dukhān",       arabic: "الدخان",      juz: "Juz 25",    totalAyah: 59,  file: "data/044-ad-dukhan.js",     ready: false },
+      { number: 45,  name: "Al-Jātsiyah",     arabic: "الجاثية",     juz: "Juz 25",    totalAyah: 37,  file: "data/045-al-jatsiyah.js",   ready: false },
+      { number: 46,  name: "Al-Aḥqāf",        arabic: "الأحقاف",     juz: "Juz 26",    totalAyah: 35,  file: "data/046-al-ahqaf.js",      ready: false },
+      { number: 47,  name: "Muḥammad",        arabic: "محمد",        juz: "Juz 26",    totalAyah: 38,  file: "data/047-muhammad.js",      ready: false },
+      { number: 48,  name: "Al-Fatḥ",         arabic: "الفتح",       juz: "Juz 26",    totalAyah: 29,  file: "data/048-al-fath.js",       ready: false },
+      { number: 49,  name: "Al-Ḥujurāt",      arabic: "الحجرات",     juz: "Juz 26",    totalAyah: 18,  file: "data/049-al-hujurat.js",    ready: false },
+      { number: 50,  name: "Qāf",             arabic: "ق",           juz: "Juz 26",    totalAyah: 45,  file: "data/050-qaf.js",           ready: false },
+      { number: 51,  name: "Adz-Dzāriyāt",    arabic: "الذاريات",    juz: "Juz 26–27", totalAyah: 60,  file: "data/051-adz-dzariyat.js",  ready: false },
+      { number: 52,  name: "Aṭ-Ṭūr",          arabic: "الطور",       juz: "Juz 27",    totalAyah: 49,  file: "data/052-at-tur.js",        ready: false },
+      { number: 53,  name: "An-Najm",         arabic: "النجم",       juz: "Juz 27",    totalAyah: 62,  file: "data/053-an-najm.js",       ready: false },
+      { number: 54,  name: "Al-Qamar",        arabic: "القمر",       juz: "Juz 27",    totalAyah: 55,  file: "data/054-al-qamar.js",      ready: false },
+      { number: 55,  name: "Ar-Raḥmān",       arabic: "الرحمن",      juz: "Juz 27",    totalAyah: 78,  file: "data/055-ar-rahman.js",     ready: false },
+      { number: 56,  name: "Al-Wāqi'ah",      arabic: "الواقعة",     juz: "Juz 27",    totalAyah: 96,  file: "data/056-al-waqiah.js",     ready: true  },
+      { number: 57,  name: "Al-Ḥadīd",        arabic: "الحديد",      juz: "Juz 27",    totalAyah: 29,  file: "data/057-al-hadid.js",      ready: false },
+      { number: 58,  name: "Al-Mujādilah",    arabic: "المجادلة",    juz: "Juz 28",    totalAyah: 22,  file: "data/058-al-mujadilah.js",  ready: false },
+      { number: 59,  name: "Al-Ḥasyr",        arabic: "الحشر",       juz: "Juz 28",    totalAyah: 24,  file: "data/059-al-hasyr.js",      ready: false },
+      { number: 60,  name: "Al-Mumtaḥanah",   arabic: "الممتحنة",    juz: "Juz 28",    totalAyah: 13,  file: "data/060-al-mumtahanah.js", ready: false },
+      { number: 61,  name: "Aṣ-Ṣaff",         arabic: "الصف",        juz: "Juz 28",    totalAyah: 14,  file: "data/061-as-saff.js",       ready: false },
+      { number: 62,  name: "Al-Jumu'ah",      arabic: "الجمعة",      juz: "Juz 28",    totalAyah: 11,  file: "data/062-al-jumuah.js",     ready: false },
+      { number: 63,  name: "Al-Munāfiqūn",    arabic: "المنافقون",   juz: "Juz 28",    totalAyah: 11,  file: "data/063-al-munafiqun.js",  ready: false },
+      { number: 64,  name: "At-Taghābun",     arabic: "التغابن",     juz: "Juz 28",    totalAyah: 18,  file: "data/064-at-taghabun.js",   ready: false },
+      { number: 65,  name: "Aṭ-Ṭalāq",        arabic: "الطلاق",      juz: "Juz 28",    totalAyah: 12,  file: "data/065-at-talaq.js",      ready: false },
+      { number: 66,  name: "At-Taḥrīm",       arabic: "التحريم",     juz: "Juz 28",    totalAyah: 12,  file: "data/066-at-tahrim.js",     ready: false },
+      { number: 67,  name: "Al-Mulk",         arabic: "الملك",       juz: "Juz 29",    totalAyah: 30,  file: "data/067-al-mulk.js",       ready: false },
+      { number: 68,  name: "Al-Qalam",        arabic: "القلم",       juz: "Juz 29",    totalAyah: 52,  file: "data/068-al-qalam.js",      ready: false },
+      { number: 69,  name: "Al-Ḥāqqah",       arabic: "الحاقة",      juz: "Juz 29",    totalAyah: 52,  file: "data/069-al-haqqah.js",     ready: false },
+      { number: 70,  name: "Al-Ma'ārij",      arabic: "المعارج",     juz: "Juz 29",    totalAyah: 44,  file: "data/070-al-maarij.js",     ready: false },
+      { number: 71,  name: "Nūḥ",             arabic: "نوح",         juz: "Juz 29",    totalAyah: 28,  file: "data/071-nuh.js",           ready: false },
+      { number: 72,  name: "Al-Jinn",         arabic: "الجن",        juz: "Juz 29",    totalAyah: 28,  file: "data/072-al-jinn.js",       ready: false },
+      { number: 73,  name: "Al-Muzzammil",    arabic: "المزمل",      juz: "Juz 29",    totalAyah: 20,  file: "data/073-al-muzzammil.js",  ready: false },
+      { number: 74,  name: "Al-Muddatstsir",  arabic: "المدثر",      juz: "Juz 29",    totalAyah: 56,  file: "data/074-al-muddatstsir.js",ready: false },
+      { number: 75,  name: "Al-Qiyāmah",      arabic: "القيامة",     juz: "Juz 29",    totalAyah: 40,  file: "data/075-al-qiyamah.js",    ready: false },
+      { number: 76,  name: "Al-Insān",        arabic: "الانسان",     juz: "Juz 29",    totalAyah: 31,  file: "data/076-al-insan.js",      ready: false },
+      { number: 77,  name: "Al-Mursalāt",     arabic: "المرسلات",    juz: "Juz 29",    totalAyah: 50,  file: "data/077-al-mursalat.js",   ready: false },
+      { number: 78,  name: "An-Naba'",        arabic: "النبأ",       juz: "Juz 30",    totalAyah: 40,  file: "data/078-an-naba.js",       ready: false },
+      { number: 79,  name: "An-Nāzi'āt",      arabic: "النازعات",    juz: "Juz 30",    totalAyah: 46,  file: "data/079-an-naziat.js",     ready: false },
+      { number: 80,  name: "'Abasa",          arabic: "عبس",         juz: "Juz 30",    totalAyah: 42,  file: "data/080-abasa.js",         ready: false },
+      { number: 81,  name: "At-Takwīr",       arabic: "التكوير",     juz: "Juz 30",    totalAyah: 29,  file: "data/081-at-takwir.js",     ready: false },
+      { number: 82,  name: "Al-Infiṭār",      arabic: "الإنفطار",    juz: "Juz 30",    totalAyah: 19,  file: "data/082-al-infitar.js",    ready: false },
+      { number: 83,  name: "Al-Muṭaffifīn",   arabic: "المطففين",    juz: "Juz 30",    totalAyah: 36,  file: "data/083-al-mutaffifin.js", ready: false },
+      { number: 84,  name: "Al-Insyiqāq",     arabic: "الإنشقاق",    juz: "Juz 30",    totalAyah: 25,  file: "data/084-al-insyiqaq.js",   ready: false },
+      { number: 85,  name: "Al-Burūj",        arabic: "البروج",      juz: "Juz 30",    totalAyah: 22,  file: "data/085-al-buruj.js",      ready: false },
+      { number: 86,  name: "Aṭ-Ṭāriq",        arabic: "الطارق",      juz: "Juz 30",    totalAyah: 17,  file: "data/086-at-tariq.js",      ready: false },
+      { number: 87,  name: "Al-A'lā",         arabic: "الأعلى",      juz: "Juz 30",    totalAyah: 19,  file: "data/087-al-ala.js",        ready: false },
+      { number: 88,  name: "Al-Ghāsyiyah",    arabic: "الغاشية",     juz: "Juz 30",    totalAyah: 26,  file: "data/088-al-ghasyiyah.js",  ready: false },
+      { number: 89,  name: "Al-Fajr",         arabic: "الفجر",       juz: "Juz 30",    totalAyah: 30,  file: "data/089-al-fajr.js",       ready: false },
+      { number: 90,  name: "Al-Balad",        arabic: "البلد",       juz: "Juz 30",    totalAyah: 20,  file: "data/090-al-balad.js",      ready: false },
+      { number: 91,  name: "Asy-Syams",       arabic: "الشمس",       juz: "Juz 30",    totalAyah: 15,  file: "data/091-asy-syams.js",     ready: false },
+      { number: 92,  name: "Al-Lail",         arabic: "الليل",       juz: "Juz 30",    totalAyah: 21,  file: "data/092-al-lail.js",       ready: false },
+      { number: 93,  name: "Aḍ-Ḍuḥā",         arabic: "الضحى",       juz: "Juz 30",    totalAyah: 11,  file: "data/093-ad-duha.js",       ready: false },
+      { number: 94,  name: "Asy-Syarḥ",       arabic: "الشرح",       juz: "Juz 30",    totalAyah: 8,   file: "data/094-asy-syarh.js",     ready: false },
+      { number: 95,  name: "At-Tīn",          arabic: "التين",       juz: "Juz 30",    totalAyah: 8,   file: "data/095-at-tin.js",        ready: false },
+      { number: 96,  name: "Al-'Alaq",        arabic: "العلق",       juz: "Juz 30",    totalAyah: 19,  file: "data/096-al-alaq.js",       ready: false },
+      { number: 97,  name: "Al-Qadr",         arabic: "القدر",       juz: "Juz 30",    totalAyah: 5,   file: "data/097-al-qadr.js",       ready: false },
+      { number: 98,  name: "Al-Bayyinah",     arabic: "البينة",      juz: "Juz 30",    totalAyah: 8,   file: "data/098-al-bayyinah.js",   ready: false },
+      { number: 99,  name: "Az-Zalzalah",     arabic: "الزلزلة",     juz: "Juz 30",    totalAyah: 8,   file: "data/099-az-zalzalah.js",   ready: false },
+      { number: 100, name: "Al-'Ādiyāt",      arabic: "العاديات",    juz: "Juz 30",    totalAyah: 11,  file: "data/100-al-adiyat.js",     ready: false },
+      { number: 101, name: "Al-Qāri'ah",      arabic: "القارعة",     juz: "Juz 30",    totalAyah: 11,  file: "data/101-al-qariah.js",     ready: false },
+      { number: 102, name: "At-Takātsur",     arabic: "التكاثر",     juz: "Juz 30",    totalAyah: 8,   file: "data/102-at-takatsur.js",   ready: false },
+      { number: 103, name: "Al-'Aṣr",         arabic: "العصر",       juz: "Juz 30",    totalAyah: 3,   file: "data/103-al-asr.js",        ready: false },
+      { number: 104, name: "Al-Humazah",      arabic: "الهمزة",      juz: "Juz 30",    totalAyah: 9,   file: "data/104-al-humazah.js",    ready: false },
+      { number: 105, name: "Al-Fīl",          arabic: "الفيل",       juz: "Juz 30",    totalAyah: 5,   file: "data/105-al-fil.js",        ready: false },
+      { number: 106, name: "Quraisy",         arabic: "قريش",        juz: "Juz 30",    totalAyah: 4,   file: "data/106-quraisy.js",       ready: false },
+      { number: 107, name: "Al-Mā'ūn",        arabic: "الماعون",     juz: "Juz 30",    totalAyah: 7,   file: "data/107-al-maun.js",       ready: false },
+      { number: 108, name: "Al-Kauṯar",       arabic: "الكوثر",      juz: "Juz 30",    totalAyah: 3,   file: "data/108-al-kautsar.js",    ready: false },
+      { number: 109, name: "Al-Kāfirūn",      arabic: "الكافرون",    juz: "Juz 30",    totalAyah: 6,   file: "data/109-al-kafirun.js",    ready: false },
+      { number: 110, name: "An-Naṣr",         arabic: "النصر",       juz: "Juz 30",    totalAyah: 3,   file: "data/110-an-nasr.js",       ready: false },
+      { number: 111, name: "Al-Lahab",        arabic: "المسد",       juz: "Juz 30",    totalAyah: 5,   file: "data/111-al-lahab.js",      ready: false },
+      { number: 112, name: "Al-Ikhlāṣ",       arabic: "الإخلاص",     juz: "Juz 30",    totalAyah: 4,   file: "data/112-al-ikhlas.js",    ready: false },
+      { number: 113, name: "Al-Falaq",        arabic: "الفلق",       juz: "Juz 30",    totalAyah: 5,   file: "data/113-al-falaq.js",      ready: false },
+      { number: 114, name: "An-Nās",          arabic: "الناس",       juz: "Juz 30",    totalAyah: 6,   file: "data/114-an-nas.js",        ready: false }
     ];
 
     // =========================================================================
-    // 2. DATA BAWAAN (FALLBACK IN-MEMORY UNTUK PREVIEW + TEMPLATE FILE MODULAR)
+    // 2. DATA CADANGAN DARURAT (JIKA FILE EKSTERNAL BELUM DIUNGGAH KE FOLDER data/)
     // =========================================================================
-    // Di repositori GitHub Pages, isi masing-masing surah disimpan di file terpisah:
-    // - data/001-al-fatihah.js -> window.QURAN_REGISTRY[1] = [ ... ];
-    // - data/056-al-waqiah.js  -> window.QURAN_REGISTRY[56] = [ ... ];
-    // - data/067-al-mulk.js    -> window.QURAN_REGISTRY[67] = [ ... ];
-    window.QURAN_REGISTRY[1] = [
+    const FALLBACK_SAMPLE_AYAH = [
       {
         ayah: 1,
-        topic: "Basmalah: Memulai dengan Nama Allah",
-        translit: "Bismillāhir-raḥmānir-raḥīm",
-        translation: "Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.",
-        tip: "Setiap kata dalam Basmalah adalah fondasi akidah: memohon pertolongan Allah yang rahmat-Nya meliputi seluruh makhluk.",
-        tafsir: "Aku memulai bacaan Al-Qur'an ini dengan menyebut nama Allah semata, memohon keberkahan dan pertolongan-Nya. Allah adalah Tuhan yang berhak disembah, Ar-Rahman (Yang memiliki rahmat sangat luas bagi seluruh makhluk), dan Ar-Rahim (Yang mencurahkan rahmat khusus bagi orang-orang beriman).",
-        tadabbur: "Biasakan mengawali setiap amal baik dengan Basmalah agar pekerjaan bernilai ibadah dan diberkahi Allah.",
-        words: [
-          { arab: "بِسْمِ", colored: "بِسْمِ", latin: "Bismi", arti: "Dengan nama", roleTag: "Jar Majrur", nahwu: "بِ (huruf jar) + اسْمِ (majrur dengan kasrah, sekaligus mudhaf).", sharaf: "Akar kata: س - م - و (tinggi/tanda)." },
-          { arab: "اللَّهِ", colored: '<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">اللَّهِ</span>', latin: "Allāhi", arti: "Allah", roleTag: "Mudhaf Ilaih (Lafzhul Jalalah)", nahwu: "Mudhaf ilaih yang dimajrurkan dengan kasrah. Lam pada lafaz Allah dibaca tipis (Tarqiq) karena didahului kasrah.", sharaf: "Nama Agung Dzat Allah." },
-          { arab: "الرَّحْمَٰنِ", colored: '<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">الرَّ</span>حْ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">مَٰ</span>نِ', latin: "Ar-Raḥmāni", arti: "Yang Maha Pengasih", roleTag: "Sifat Pertama (Na'at)", nahwu: "Na'at (sifat) bagi lafaz Allah, ikut majrur dengan kasrah.", sharaf: "Akar kata: ر - ح - م (kasih sayang). Pola: فَعْلَانُ (menunjukkan keluasan sifat)." },
-          { arab: "الرَّحِيمِ", colored: '<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">الرَّ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">حِيمِ</span>', latin: "Ar-Raḥīm", arti: "Yang Maha Penyayang", roleTag: "Sifat Kedua (Na'at)", nahwu: "Na'at kedua bagi lafaz Allah, majrur dengan kasrah.", sharaf: "Akar kata: ر - ح - م. Pola: فَعِيلٌ (menunjukkan sifat yang melekat tetap)." }
-        ],
-        tajwid: [
-          { rule: "Lam Jalalah Tarqiq (Tipis)", color: "sky", snippet: "بِسْمِ اللَّهِ", desc: "Huruf Lam pada lafaz Allah didahului harakat kasrah (مِ), sehingga dibaca tipis." },
-          { rule: "Alif Lam Syamsiyah", color: "purple", snippet: "الرَّحْمَٰنِ / الرَّحِيمِ", desc: "Alif lam bertemu huruf Ra' (ر), lam melebur langsung ke Ra' bertasydid." },
-          { rule: "Mad 'Aridh Lissukun", color: "rose", snippet: "الرَّحِيمِ", desc: "Ya' sukun setelah Ha' bertemu Mim yang diwaqafkan di akhir ayat (2, 4, atau 6 harakat)." }
-        ]
-      },
-      {
-        ayah: 2,
-        topic: "Segala Puji Hanya Milik Allah",
-        translit: "Al-ḥamdu lillāhi rabbil-'ālamīn",
-        translation: "Segala puji bagi Allah, Tuhan seluruh alam,",
-        tip: "Alif Lam pada الْحَمْدُ bermakna cakupan menyeluruh: segala bentuk pujian sempurna hanyalah milik Allah.",
-        tafsir: "Segala jenis pujian yang sempurna hanya milik Allah semata, karena Dialah Pencipta, Pemelihara, Pengatur, dan Pemberi nikmat bagi seluruh alam semesta.",
-        tadabbur: "Saat mendapat nikmat, kembalikan pujian kepada Allah; saat diuji, tetaplah memuji-Nya atas hikmah di balik ketetapan-Nya.",
-        words: [
-          { arab: "الْحَمْدُ", colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span>حَمْدُ', latin: "Al-Ḥamdu", arti: "Segala puji", roleTag: "Pokok Kalimat (Mubtada')", nahwu: "Mubtada' (subjek kalimat nominal), hukumnya Marfu' dengan tanda Dhammah.", sharaf: "Akar kata: ح - م - د (memuji). Pola mashdar: فَعْلٌ." },
-          { arab: "لِلَّهِ", colored: "لِلَّهِ", latin: "Lillāhi", arti: "bagi/milik Allah", roleTag: "Predikat (Khabar Jar-Majrur)", nahwu: "لِ (huruf jar) + اللَّهِ (majrur), menempati posisi Khabar dari الْحَمْدُ.", sharaf: "Lafzhul Jalalah didahului huruf jar Lam." },
-          { arab: "رَبِّ", colored: "رَبِّ", latin: "Rabbi", arti: "Tuhan (Pemelihara)", roleTag: "Badal / Na'at", nahwu: "Badal (pengganti/penjelas) bagi lafaz Allah, ikut majrur dengan kasrah, sekaligus mudhaf.", sharaf: "Akar kata: ر - ب - ب (mengurus/memelihara)." },
-          { arab: "الْعَالَمِينَ", colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">عَا</span>لَ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">مِينَ</span>', latin: "Al-'Ālamīn", arti: "seluruh alam", roleTag: "Mudhaf Ilaih", nahwu: "Mudhaf ilaih, majrur dengan tanda huruf Ya' (ي) karena mulhaq jamak mudzakkar salim.", sharaf: "Akar kata: ع - ل - م (tanda/alam ciptaan)." }
-        ],
-        tajwid: [
-          { rule: "Alif Lam Qamariyah", color: "sky", snippet: "الْحَمْدُ / الْعَالَمِينَ", desc: "Alif lam bertemu Ha' (ح) dan 'Ain (ع), dibaca jelas." },
-          { rule: "Mad 'Aridh Lissukun", color: "rose", snippet: "الْعَالَمِينَ", desc: "Ya' sukun setelah Mim bertemu Nun yang diwaqafkan (2, 4, atau 6 harakat)." }
-        ]
-      }
-    ];
-
-    window.QURAN_REGISTRY[67] = [
-      {
-        ayah: 1,
-        topic: "Mahasuci Allah Pemilik Segala Kerajaan",
-        translit: "Tabārakal-ladzī biyadihil-mulku wa huwa 'alā kulli syai'in qadīr",
-        translation: "Mahasuci Allah yang menguasai (segala) kerajaan, dan Dia Mahakuasa atas segala sesuatu.",
-        tip: "Ayat pembuka Surah Al-Mulk (30 ayat) yang menanamkan kesadaran bahwa seluruh kekuasaan alam semesta berada di genggaman Allah.",
-        tafsir: "Mahaberkah dan Mahaagung Allah yang di tangan-Nya segala kekuasaan langit dan bumi; Dia memuliakan dan merendahkan siapa saja yang Dia kehendaki, serta Mahakuasa melakukan segala sesuatu tanpa ada yang mampu menghalangi.",
-        tadabbur: "Kekuasaan manusia hanyalah titipan sementara; sandarkan harapan hanya kepada Pemilik Kerajaan yang sejati.",
-        words: [
-          { arab: "تَبَارَكَ", colored: 'تَ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">بَا</span>رَكَ', latin: "Tabāraka", arti: "Mahasuci / Mahaberkah", roleTag: "Kata Kerja (Fi'il Madhi)", nahwu: "Fi'il Madhi Mabni Fathah yang khusus dipakai untuk mengagungkan Allah.", sharaf: "Akar kata: ب - ر - ك (berkah/tetap). Pola: تَفَاعَلَ." },
-          { arab: "الَّذِي", colored: '<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">الَّ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ذِي</span>', latin: "Alladzī", arti: "Yang", roleTag: "Subjek (Fa'il Isim Maushul)", nahwu: "Isim Maushul (kata sambung) berkedudukan sebagai Fa'il dari تَبَارَكَ.", sharaf: "Isim Mabni." },
-          { arab: "بِيَدِهِ", colored: "بِيَدِهِ", latin: "Biyadihi", arti: "di tangan-Nya (kekuasaan-Nya)", roleTag: "Jar Majrur", nahwu: "بِ (huruf jar) + يَدِ (majrur) + هِ (dhomir kembali kepada Allah).", sharaf: "Akar kata: ي - د - ي." },
-          { arab: "الْمُلْكُ", colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span>مُلْكُ', latin: "Al-Mulku", arti: "segala kerajaan", roleTag: "Mubtada' Muakhkhar", nahwu: "Mubtada' yang diakhirkan, Marfu' dengan Dhammah.", sharaf: "Akar kata: م - ل - ك (menguasai)." },
-          { arab: "وَهُوَ", colored: "وَهُوَ", latin: "Wa huwa", arti: "dan Dia", roleTag: "Mubtada'", nahwu: "وَ (dan) + هُوَ (dhomir munfashil sebagai Mubtada').", sharaf: "Isim Dhomir." },
-          { arab: "عَلَىٰ", colored: 'عَ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">لَىٰ</span>', latin: "'Alā", arti: "atas", roleTag: "Huruf Jar", nahwu: "Huruf jar Mabni Sukun.", sharaf: "Huruf Ma'ani." },
-          { arab: "كُلِّ", colored: "كُلِّ", latin: "Kulli", arti: "segala", roleTag: "Isim Majrur & Mudhaf", nahwu: "Majrur oleh عَلَىٰ dengan kasrah.", sharaf: "Akar kata: ك - ل - ل." },
-          { arab: "شَيْءٍ", colored: 'شَ<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">يْ</span><span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">ءٍ</span>', latin: "Syai'in", arti: "sesuatu", roleTag: "Mudhaf Ilaih", nahwu: "Mudhaf ilaih, majrur dengan kasratain.", sharaf: "Akar kata: ش - ي - أ." },
-          { arab: "قَدِيرٌ", colored: 'قَ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">دِيرٌ</span>', latin: "Qadīr", arti: "Mahakuasa", roleTag: "Predikat (Khabar)", nahwu: "Khabar dari هُوَ, Marfu' dengan Dhammatain.", sharaf: "Akar kata: ق - د - ر (kuasa). Pola: فَعِيلٌ." }
-        ],
-        tajwid: [
-          { rule: "Ikhfa' Haqiqi", color: "amber", snippet: "شَيْءٍ قَدِيرٌ", desc: "Tanwin kasrah (ءٍ) bertemu huruf Qaf (ق). Dibaca samar menuju bunyi 'q' disertai dengung 2 harakat." },
-          { rule: "Mad 'Aridh Lissukun", color: "rose", snippet: "قَدِيرٌ", desc: "Ya' sukun setelah Dal bertemu Ra' yang diwaqafkan di akhir ayat (2, 4, atau 6 harakat)." }
-        ]
-      }
-    ];
-
-    // Data Surah Al-Waqi'ah Ayat 1-16
-    window.QURAN_REGISTRY[56] = [
-      {
-        ayah: 1,
-        topic: "Kepastian Terjadinya Kiamat",
+        topic: "Contoh Ayat (Unggah File data/056-al-waqiah.js untuk Data Lengkap)",
         translit: "Idzā waqa'atil-wāqi'ah",
         translation: "Apabila terjadi hari Kiamat,",
-        tip: "Kata وَقَعَتِ dan الْوَاقِعَةُ berasal dari satu akar kata (و - ق - ع) sehingga bunyi dan maknanya saling mengunci: 'Apabila telah terjadi peristiwa yang pasti terjadi'.",
-        tafsir: "Allah memulai Surah Al-Waqi'ah dengan menegaskan kepastian datangnya hari Kiamat (Al-Waqi'ah—peristiwa besar yang pasti terjadi). Penggunaan kata 'idza' (apabila) dan kata kerja lampau 'waqa'at' menunjukkan bahwa kedatangan hari perhitungan itu merupakan ketetapan mutlak yang waktunya kian mendekat.",
-        tadabbur: "Keyakinan bahwa Kiamat pasti terjadi membuat seorang mukmin tidak terlena oleh dunia dan lebih bersungguh-sungguh menyiapkan bekal amal saleh.",
+        tip: "Pastikan file data/056-al-waqiah.js sudah berada di dalam folder data/ pada repositori GitHub Anda.",
+        tafsir: "Data lengkap ayat akan otomatis dimuat dari folder data/XXX-nama-surah.js saat di-hosting di GitHub Pages atau server lokal.",
+        tadabbur: "Susun file data secara bertahap per surah agar repositori tetap rapi dan mudah dirawat.",
         words: [
-          {
-            arab: "إِذَا",
-            colored: 'إِ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ذَا</span>',
-            latin: "Idzā",
-            arti: "Apabila / ketika",
-            roleTag: "Keterangan Waktu Bersyarat",
-            nahwu: "Zharaf Zaman (keterangan waktu) yang mengandung makna syarat untuk masa depan yang pasti datang. Hukumnya Mabni Sukun (harakat akhirnya selalu tetap).",
-            sharaf: "Isim Mabni (kata tugas baku yang tidak mengalami perubahan bentuk/tashrif)."
-          },
-          {
-            arab: "وَقَعَتِ",
-            colored: 'وَقَعَ<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">تِ</span>',
-            latin: "Waqa'at(i)",
-            arti: "telah terjadi",
-            roleTag: "Kata Kerja (Fi'il Madhi)",
-            nahwu: "Fi'il Madhi (kata kerja lampau) bermakna masa depan karena didahului إِذَا—memberi kesan kejadian itu sudah pasti tak terelakkan. Huruf تْ (Ta' Ta'nits) diberi kasrah (تِ) agar mudah disambung (washal) ke huruf sukun kata berikutnya.",
-            sharaf: "Akar kata: و - ق - ع (jatuh/terjadi). Pola dasar (Wazan): فَعَلَ (fa'ala) → وَقَعَ, lalu ditambah تْ penanda pelaku perempuan (muannats)."
-          },
-          {
-            arab: "الْوَاقِعَةُ",
-            colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">وَا</span>قِعَ<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">ةُ</span>',
-            latin: "Al-Wāqi'ah",
-            arti: "hari Kiamat (peristiwa yang pasti terjadi)",
-            roleTag: "Subjek / Pelaku (Fa'il)",
-            nahwu: "Fa'il (subjek/pelaku dari kata kerja وَقَعَتْ). Karena menjadi subjek, hukumnya Marfu' dengan tanda Dhammah (ـُ) di akhir kata.",
-            sharaf: "Akar kata: و - ق - ع. Pola Isim Fa'il (pelaku): فَاعِلٌ → وَاقِعٌ, ditambah ة (Ta' Marbuthah) menjadi وَاقِعَةٌ (peristiwa besar)."
-          }
+          { arab: "إِذَا", colored: '<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">إِذَا</span>', latin: "Idzā", arti: "Apabila", roleTag: "Zharaf", nahwu: "Zharaf Zaman Mabni Sukun.", sharaf: "Isim Mabni." },
+          { arab: "وَقَعَتِ", colored: 'وَقَعَ<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">تِ</span>', latin: "Waqa'at(i)", arti: "telah terjadi", roleTag: "Fi'il Madhi", nahwu: "Fi'il Madhi bermakna masa depan yang pasti terjadi.", sharaf: "Akar kata: و - ق - ع." },
+          { arab: "الْوَاقِعَةُ", colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">وَا</span>قِعَةُ', latin: "Al-Wāqi'ah", arti: "hari Kiamat", roleTag: "Fa'il", nahwu: "Fa'il Marfu' dengan Dhammah.", sharaf: "Akar kata: و - ق - ع (فَاعِلَةٌ)." }
         ],
         tajwid: [
-          { rule: "Mad Thabi'i (Mad Asli)", color: "rose", snippet: "إِذَا", desc: "Alif mati didahului huruf Dzal berharakat fathah. Dibaca panjang tepat 2 harakat." },
-          { rule: "Kasrah 'Aridhah (Iltiqa'us Sakinain)", color: "amber", snippet: "وَقَعَتِ الْـ", desc: "Asalnya huruf Ta' sukun (وَقَعَتْ), dikasrahkan menjadi (تِ) agar tidak bertemu dua sukun saat disambung ke Alif Lam." },
-          { rule: "Alif Lam Qamariyah", color: "sky", snippet: "الْوَاقِعَةُ", desc: "Alif lam bertemu huruf Wau (و). Huruf Lam dibaca jelas/terang." },
-          { rule: "Mad Thabi'i & Waqaf Ta' Marbuthah", color: "rose", snippet: "الْوَاقِعَةُ", desc: "Pada وَاقِعَةُ terdapat Mad Thabi'i 2 harakat (وَا). Jika berhenti (waqaf) di akhir ayat, huruf ة berubah bunyi menjadi Ha' sukun (Al-Wāqi'ah)." }
-        ]
-      },
-      {
-        ayah: 2,
-        topic: "Tidak Ada yang Dapat Mendustakan Kiamat",
-        translit: "Laisa liwaq'atihā kādzibah",
-        translation: "tidak ada seorang pun yang dapat mendustakan terjadinya.",
-        tip: "Ayat 2 menyambung akar kata ayat 1: لِوَقْعَتِهَا (terjadinya) berasal dari و - ق - ع. Begitu Kiamat tiba, tak ada satu jiwa pun bisa menyangkalnya.",
-        tafsir: "Ketika hari Kiamat itu benar-benar terjadi, tidak ada satu pun jiwa yang mampu mendustakan, mengingkari, atau menolak kedatangannya. Semua orang yang dahulu meragukan hari kebangkitan akan menyaksikan kebenarannya secara langsung dengan mata kepala mereka sendiri.",
-        tadabbur: "Jangan menunda taubat hingga kebenaran terlihat jelas di akhirat, karena pada saat itu pengakuan tidak lagi bermanfaat bagi orang yang lalai.",
-        words: [
-          {
-            arab: "لَيْسَ",
-            colored: "لَيْسَ",
-            latin: "Laisa",
-            arti: "Tidak ada / bukanlah",
-            roleTag: "Kata Kerja Penafi (Fi'il Naqish)",
-            nahwu: "Fi'il Madhi Naqish (saudara Kāna) yang berfungsi meniadakan. Tugasnya merafa'kan isim-nya (كَاذِبَةٌ) dan menashabkan khabar-nya (لِوَقْعَتِهَا).",
-            sharaf: "Fi'il Jamid (kata kerja beku yang hanya punya bentuk madhi dan tidak ditashrif)."
-          },
-          {
-            arab: "لِوَقْعَتِهَا",
-            colored: 'لِ<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">وَقْ</span>عَتِ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">هَا</span>',
-            latin: "Liwaq'atihā",
-            arti: "bagi terjadinya (Kiamat itu)",
-            roleTag: "Keterangan Tambahan (Jar Majrur)",
-            nahwu: "Susunan Jar-Majrur (لِ huruf jar + وَقْعَةِ majrur dengan kasrah) yang menduduki posisi Khabar Laisa yang didahulukan. Kata هَا adalah Dhomir (kata ganti) kembali ke الْوَاقِعَةُ.",
-            sharaf: "Akar kata: و - ق - ع. Pola Mashdar Marrah (sekali kejadian): فَعْلَةٌ → وَقْعَةٌ (satu kali kejadian dahsyat)."
-          },
-          {
-            arab: "كَاذِبَةٌ",
-            colored: '<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">كَا</span>ذِبَ<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">ةٌ</span>',
-            latin: "Kādzibah",
-            arti: "jiwa yang mendustakan / penyangkalan",
-            roleTag: "Subjek Laysa (Ism Laysa)",
-            nahwu: "Isim Laisa yang diakhirkan (Muakhkhar). Hukumnya Marfu' dengan tanda Dhammatain (ـٌ).",
-            sharaf: "Akar kata: ك - ذ - ب (dusta). Pola Isim Fa'il: فَاعِلَةٌ → كَاذِبَةٌ (pihak/jiwa yang mendustakan)."
-          }
-        ],
-        tajwid: [
-          { rule: "Harf Lin (Mad Layyin)", color: "sky", snippet: "لَيْسَ", desc: "Ya' sukun didahului fathah. Dibaca lunak dan lembut tanpa dipanjangkan berlebih saat washal." },
-          { rule: "Qalqalah Sughra", color: "sky", snippet: "لِوَقْعَتِهَا", desc: "Huruf Qaf (قْ) berharakat sukun asli di tengah kata. Dipantulkan ringan." },
-          { rule: "Mad Thabi'i", color: "rose", snippet: "ـهَا / كَا", desc: "Alif mati setelah Ha' dan Kaf dibaca panjang 2 harakat." },
-          { rule: "Waqaf Ta' Marbuthah", color: "amber", snippet: "كَاذِبَةٌ", desc: "Jika berhenti di akhir ayat, tanwin dhammah pada ة berubah menjadi bunyi Ha' sukun (Kādzibah)." }
-        ]
-      },
-      {
-        ayah: 3,
-        topic: "Kiamat Merendahkan dan Meninggikan Derajat",
-        translit: "Khāfiḍatur rāfi'ah",
-        translation: "(Kejadian itu) merendahkan (satu golongan) dan meninggikan (golongan yang lain).",
-        tip: "Dua kata antonim berpola kembar (فَاعِلَةٌ): Khāfiḍah (merendahkan) dan Rāfi'ah (meninggikan).",
-        tafsir: "Peristiwa Kiamat akan membalikkan ukuran kemuliaan duniawi: ia merendahkan dan menghinakan golongan orang-orang kafir serta para pendurhaka yang dahulu sombong di dunia, dan sebaliknya meninggikan derajat orang-orang yang beriman dan taat kepada Allah menuju surga.",
-        tadabbur: "Kemuliaan sejati bukan pada pangkat atau harta di dunia, melainkan pada ketaatan yang akan mengangkat derajat kita di hadapan Allah pada hari Kiamat.",
-        words: [
-          {
-            arab: "خَافِضَةٌ",
-            colored: '<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">خَا</span>فِضَ<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">ةٌ</span>',
-            latin: "Khāfiḍatun",
-            arti: "(Ia) merendahkan",
-            roleTag: "Predikat Pertama (Khabar)",
-            nahwu: "Khabar dari Mubtada' yang disembunyikan (تقديره: هِيَ خَافِضَةٌ = Ia merendahkan). Hukumnya Marfu' dengan Dhammatain.",
-            sharaf: "Akar kata: خ - ف - ض (rendah/turun). Pola Isim Fa'il: فَاعِلَةٌ → خَافِضَةٌ."
-          },
-          {
-            arab: "رَافِعَةٌ",
-            colored: '<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">رَ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ا</span>فِعَ<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">ةٌ</span>',
-            latin: "Rāfi'ah",
-            arti: "(dan) meninggikan",
-            roleTag: "Predikat Kedua (Khabar Tsani)",
-            nahwu: "Khabar kedua yang juga Marfu' dengan Dhammatain.",
-            sharaf: "Akar kata: ر - ف - ع (tinggi/angkat). Pola Isim Fa'il: فَاعِلَةٌ → رَافِعَةٌ."
-          }
-        ],
-        tajwid: [
-          { rule: "Mad Thabi'i", color: "rose", snippet: "خَا / رَا", desc: "Alif mati setelah huruf Kha' dan Ra' dibaca panjang 2 harakat." },
-          { rule: "Idgham Bilaghunnah", color: "purple", snippet: "خَافِضَةٌ رَافِعَةٌ", desc: "Tanwin dhammah (ـٌ) pada huruf Ta' bertemu huruf Ra' (ر). Bunyi 'n' melebur penuh ke huruf Ra' tanpa dengung (Khāfiḍatur-rāfi'ah)." },
-          { rule: "Waqaf Ta' Marbuthah", color: "amber", snippet: "رَافِعَةٌ", desc: "Berhenti pada ة dibaca menjadi Ha' sukun (Rāfi'ah)." }
-        ]
-      },
-      {
-        ayah: 4,
-        topic: "Guncangan Bumi yang Dahsyat",
-        translit: "Idzā rujjatil-arḍu rajjā",
-        translation: "Apabila bumi diguncangkan sedahsyat-dahsyatnya,",
-        tip: "Pengulangan akar kata ر - ج - ج pada رُجَّتِ dan رَجًّا berfungsi menguatkan makna guncangan yang luar biasa dahsyat.",
-        tafsir: "Ayat ini merinci tanda-tanda dimulainya Kiamat, yaitu ketika seluruh permukaan bumi diguncangkan dan digetarkan dengan guncangan yang sangat hebat hingga meruntuhkan segala bangunan dan peradaban di atasnya.",
-        tadabbur: "Bumi yang terasa kokoh kita pijak setiap hari pun tunduk sepenuhnya pada perintah Allah; tak ada tempat bersandar selain kepada-Nya.",
-        words: [
-          {
-            arab: "إِذَا",
-            colored: 'إِ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ذَا</span>',
-            latin: "Idzā",
-            arti: "Apabila",
-            roleTag: "Keterangan Waktu Syarat",
-            nahwu: "Zharaf Zaman (keterangan waktu syarat) Mabni Sukun.",
-            sharaf: "Isim Mabni (tidak berubah bentuk)."
-          },
-          {
-            arab: "رُجَّتِ",
-            colored: 'رُجَّ<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">تِ</span>',
-            latin: "Rujjat(i)",
-            arti: "diguncangkan",
-            roleTag: "Kata Kerja Pasif (Fi'il Majhul)",
-            nahwu: "Fi'il Madhi Majhul (kata kerja pasif: 'diguncangkan'). Huruf تْ dikasrahkan karena bertemu Alif Lam sukun.",
-            sharaf: "Akar kata: ر - ج - ج (guncang). Pola Pasif (Majhul): فُعِلَ → رُجَّ (huruf Jim bertasydid karena dua Jim bertemu)."
-          },
-          {
-            arab: "الْأَرْضُ",
-            colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span>أَرْضُ',
-            latin: "Al-Arḍu",
-            arti: "bumi",
-            roleTag: "Pengganti Subjek (Na'ibul Fa'il)",
-            nahwu: "Na'ibul Fa'il (pengganti subjek pada kalimat pasif 'bumi diguncangkan'). Hukumnya Marfu' dengan Dhammah.",
-            sharaf: "Isim Jamid (kata benda asli yang tidak diturunkan dari kata kerja)."
-          },
-          {
-            arab: "رَجًّا",
-            colored: 'رَجًّ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ا</span>',
-            latin: "Rajjā",
-            arti: "dengan guncangan yang dahsyat",
-            roleTag: "Objek Penegas (Maf'ul Muthlaq)",
-            nahwu: "Maf'ul Muthlaq (objek penegas dari kata kerja رُجَّتْ, bermakna 'sedahsyat-dahsyatnya'). Hukumnya Manshub dengan Fathatain.",
-            sharaf: "Akar kata: ر - ج - ج. Pola Mashdar: فَعْلًا → رَجًّا."
-          }
-        ],
-        tajwid: [
-          { rule: "Alif Lam Qamariyah", color: "sky", snippet: "الْأَرْضُ", desc: "Alif lam bertemu Hamzah (أ). Lam dibaca sukun dengan jelas." },
-          { rule: "Mad 'Iwadh (Saat Waqaf)", color: "rose", snippet: "رَجًّا", desc: "Tanwin fathah (ـً) di akhir ayat saat berhenti (waqaf) diganti menjadi bacaan mad panjang 2 harakat (Rajjā)." }
-        ]
-      },
-      {
-        ayah: 5,
-        topic: "Gunung-Gunung Dihancurkan Sehancur-hancurnya",
-        translit: "Wa bussatil-jibālu bassā",
-        translation: "dan gunung-gunung dihancurluluhkan sehancur-hancurnya,",
-        tip: "Pola ayat 5 persis kembar dengan ayat 4: Fi'il Pasif + Na'ibul Fa'il + Maf'ul Muthlaq.",
-        tafsir: "Bersamaan dengan guncangan bumi, gunung-gunung yang besar dan kokoh dihancurluluhkan hingga lumat seperti adonan tepung yang halus.",
-        tadabbur: "Jika gunung-gunung yang begitu kokoh saja hancur lebur pada hari Kiamat, maka kesombongan manusia tidak memiliki arti apa-apa.",
-        words: [
-          {
-            arab: "وَبُسَّتِ",
-            colored: 'وَبُسَّ<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">تِ</span>',
-            latin: "Wa bussat(i)",
-            arti: "dan dihancurluluhkan",
-            roleTag: "Kata Kerja Pasif",
-            nahwu: "و (huruf athaf/penyambung 'dan') + بُسَّتْ (Fi'il Madhi Majhul/pasif). Kasrah pada تِ karena washal ke Alif Lam.",
-            sharaf: "Akar kata: ب - س - س (menghancurkan hingga jadi tepung/debu). Pola Pasif: فُعِلَ → بُسَّ."
-          },
-          {
-            arab: "الْجِبَالُ",
-            colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span>جِ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">بَا</span>لُ',
-            latin: "Al-Jibālu",
-            arti: "gunung-gunung",
-            roleTag: "Pengganti Subjek (Na'ibul Fa'il)",
-            nahwu: "Na'ibul Fa'il (pengganti subjek dari kata kerja pasif بُسَّتْ). Marfu' dengan Dhammah.",
-            sharaf: "Bentuk jamak (Jamak Taksir) dari kata tunggal جَبَلٌ (Jabal = gunung), akar kata ج - ب - ل."
-          },
-          {
-            arab: "بَسًّا",
-            colored: 'بَسًّ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ا</span>',
-            latin: "Bassā",
-            arti: "sehancur-hancurnya",
-            roleTag: "Objek Penegas (Maf'ul Muthlaq)",
-            nahwu: "Maf'ul Muthlaq (penegas makna kata kerja بُسَّتْ). Manshub dengan Fathatain.",
-            sharaf: "Akar kata: ب - س - س. Pola Mashdar: فَعْلًا → بَسًّا."
-          }
-        ],
-        tajwid: [
-          { rule: "Alif Lam Qamariyah", color: "sky", snippet: "الْجِبَالُ", desc: "Alif lam bertemu huruf Jim (ج). Lam dibaca jelas." },
-          { rule: "Mad Thabi'i", color: "rose", snippet: "الْجِبَالُ", desc: "Alif mati setelah huruf Ba' dibaca 2 harakat." },
-          { rule: "Mad 'Iwadh", color: "rose", snippet: "بَسًّا", desc: "Tanwin fathah di akhir ayat saat waqaf dibaca panjang 2 harakat (Bassā)." }
-        ]
-      },
-      {
-        ayah: 6,
-        topic: "Gunung Menjadi Debu yang Beterbangan",
-        translit: "Fakānat habā'am mumbatstsā",
-        translation: "maka jadilah ia debu yang beterbangan,",
-        tip: "Ayat 6 diawali huruf ف (maka) sebagai hasil langsung dari hancurnya gunung-gunung di ayat 5.",
-        tafsir: "Setelah gunung-gunung itu hancur lumat, wujudnya berubah menjadi partikel-partikel debu yang sangat ringan dan beterbangan tertiup angin ke segala penjuru, tak menyisakan bentuk aslinya.",
-        tadabbur: "Segala kemegahan fisik dunia bersifat sementara; hanya amal saleh yang ikhlas yang akan kekal menemani manusia.",
-        words: [
-          {
-            arab: "فَكَانَتْ",
-            colored: 'فَ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">كَا</span>نَتْ',
-            latin: "Fakānat",
-            arti: "maka jadilah ia (gunung-gunung itu)",
-            roleTag: "Kata Kerja Penghubung (Fi'il Naqish)",
-            nahwu: "فَ (huruf sambung akibat 'maka') + كَانَتْ (Fi'il Madhi Naqish). Isim-nya tersembunyi (هِيَ = kembali ke الْجِبَالُ).",
-            sharaf: "Akar kata: ك - و - ن (ada/menjadi). Pola: فَعَلَ → كَانَ + تْ (penanda muannats)."
-          },
-          {
-            arab: "هَبَاءً",
-            colored: 'هَ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">بَا</span><span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">ءً</span>',
-            latin: "Habā'am",
-            arti: "debu (partikel halus)",
-            roleTag: "Pelengkap Kāna (Khabar Kāna)",
-            nahwu: "Khabar Kāna (pelengkap dari كَانَتْ). Hukumnya Manshub dengan Fathatain.",
-            sharaf: "Akar kata: ه - ب - و (debu halus yang terlihat di cahaya matahari)."
-          },
-          {
-            arab: "مُنْبَثًّا",
-            colored: '<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">مُنْبَ</span>ثًّ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ا</span>',
-            latin: "Mumbatstsā",
-            arti: "yang beterbangan / berhamburan",
-            roleTag: "Kata Sifat (Na'at)",
-            nahwu: "Na'at (kata sifat) bagi هَبَاءً. Karena هَبَاءً berharakat Manshub, maka sifatnya ikut Manshub.",
-            sharaf: "Akar kata: ب - ث - ث (tersebar/berhamburan). Pola Isim Fa'il dari اِنْفَعَلَ → مُنْفَعِلٌ → مُنْبَثٌّ."
-          }
-        ],
-        tajwid: [
-          { rule: "Mad Wajib Muttashil", color: "rose", snippet: "هَبَاءً", desc: "Mad Thabi'i (بَا) bertemu huruf Hamzah (ء) dalam satu kata. Dibaca panjang 4 sampai 5 harakat." },
-          { rule: "Idgham Bighunnah", color: "purple", snippet: "هَبَاءً مُنْبَثًّا", desc: "Tanwin fathah (ءً) bertemu huruf Mim (م). Dilebur disertai dengung 2 harakat (Habā'am-mumbatstsā)." },
-          { rule: "Iqlab", color: "amber", snippet: "مُنْبَثًّا", desc: "Nun sukun (نْ) bertemu huruf Ba' (ب). Bunyi 'n' berubah menjadi 'm' disertai dengung (Mumbatstsā)." },
-          { rule: "Mad 'Iwadh", color: "rose", snippet: "مُنْبَثًّا", desc: "Tanwin fathah saat waqaf di akhir ayat dibaca panjang 2 harakat." }
-        ]
-      },
-      {
-        ayah: 7,
-        topic: "Manusia Terbagi Menjadi Tiga Golongan",
-        translit: "Wa kuntum azwājan tsalātsah",
-        translation: "dan kamu menjadi tiga golongan,",
-        tip: "Ayat 7 menjadi jembatan peralihan dari peristiwa alam (ayat 1–6) ke pembagian 3 golongan manusia (ayat 8–10).",
-        tafsir: "Pada hari pembalasan itu, seluruh umat manusia tidak lagi dikelompokkan berdasarkan suku, bangsa, atau kekayaan, melainkan terbagi menjadi tiga golongan besar sesuai dengan iman dan amal mereka selama di dunia.",
-        tadabbur: "Saat membaca ayat ini, tanyakan pada diri sendiri: di barisan golongan manakah kita sedang melangkah hari ini?",
-        words: [
-          {
-            arab: "وَكُنْتُمْ",
-            colored: 'وَ<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">كُنْتُ</span>مْ',
-            latin: "Wa kuntum",
-            arti: "dan kamu sekalian menjadi",
-            roleTag: "Fi'il Naqish + Subjek",
-            nahwu: "وَ (dan) + كُنْتُمْ (Fi'il Madhi Naqish + تُـمْ sebagai Isim Kāna yang berarti 'kalian').",
-            sharaf: "Akar kata: ك - و - ن. Tashrif untuk jamak laki-laki orang kedua (أَنْتُمْ): كُنْتُمْ."
-          },
-          {
-            arab: "أَزْوَاجًا",
-            colored: 'أَزْ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">وَا</span><span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">جًا</span>',
-            latin: "Azwājan",
-            arti: "golongan-golongan / kelompok",
-            roleTag: "Pelengkap Kāna (Khabar Kāna)",
-            nahwu: "Khabar Kāna (pelengkap dari 'kalian menjadi...'). Hukumnya Manshub dengan Fathatain.",
-            sharaf: "Jamak Taksir dari kata زَوْجٌ (Zauj = pasangan/jenis/golongan), akar kata ز - و - ج."
-          },
-          {
-            arab: "ثَلَاثَةً",
-            colored: 'ثَ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">لَا</span>ثَ<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">ةً</span>',
-            latin: "Tsalātsah",
-            arti: "tiga",
-            roleTag: "Kata Sifat Bilangan (Na'at)",
-            nahwu: "Na'at (kata sifat/bilangan) untuk أَزْوَاجًا, sehingga ikut Manshub.",
-            sharaf: "Isim 'Adad (kata bilangan) dari akar kata ث - ل - ث."
-          }
-        ],
-        tajwid: [
-          { rule: "Ikhfa' Haqiqi", color: "amber", snippet: "وَكُنْتُمْ", desc: "Nun sukun (نْ) bertemu huruf Ta' (ت). Dibaca samar menuju bunyi 't' disertai dengung 2 harakat." },
-          { rule: "Idzhar Syafawi", color: "sky", snippet: "وَكُنْتُمْ أَزْوَاجًا", desc: "Mim sukun (مْ) bertemu huruf Hamzah (أ). Dibaca jelas tanpa dengung." },
-          { rule: "Ikhfa' Haqiqi", color: "amber", snippet: "أَزْوَاجًا ثَلَاثَةً", desc: "Tanwin fathah (جًا) bertemu huruf Tsa' (ث). Dibaca samar disertai dengung 2 harakat." },
-          { rule: "Waqaf Ta' Marbuthah", color: "amber", snippet: "ثَلَاثَةً", desc: "Berhenti pada ة dibaca menjadi Ha' sukun (Tsalātsah)." }
-        ]
-      },
-      {
-        ayah: 8,
-        topic: "Golongan Pertama: Golongan Kanan",
-        translit: "Fa'aṣḥābul-maimanati mā aṣḥābul-maimanah",
-        translation: "yaitu golongan kanan, alangkah mulianya golongan kanan itu,",
-        tip: "Pengulangan frasa أَصْحَابُ الْمَيْمَنَةِ dengan kata tanya مَا berfungsi mengagungkan kemuliaan mereka.",
-        tafsir: "Golongan pertama adalah Ashabul Maimanah (golongan kanan), yaitu orang-orang beriman yang menerima catatan amal mereka dengan tangan kanan. Allah mengagungkan kedudukan mereka dengan ungkapan kekaguman atas betapa mulia dan bahagianya nasib mereka.",
-        tadabbur: "Menjaga shalat, menjauhi dosa besar, dan berbuat baik kepada sesama adalah jalan menuju barisan golongan kanan.",
-        words: [
-          {
-            arab: "فَأَصْحَابُ",
-            colored: 'فَأَصْ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">حَا</span>بُ',
-            latin: "Fa'aṣḥābu",
-            arti: "Maka golongan / pemilik",
-            roleTag: "Pokok Kalimat (Mubtada')",
-            nahwu: "فَ (huruf perinci) + أَصْحَابُ sebagai Mubtada' (pokok kalimat), hukumnya Marfu' dengan Dhammah, sekaligus Mudhaf (disandarkan ke kata setelahnya).",
-            sharaf: "Jamak Taksir dari صَاحِبٌ (teman/golongan), akar kata ص - ح - ب."
-          },
-          {
-            arab: "الْمَيْمَنَةِ",
-            colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span>مَيْمَنَةِ',
-            latin: "Al-Maimanati",
-            arti: "kanan (keberkahan)",
-            roleTag: "Kata Sandaran (Mudhaf Ilaih)",
-            nahwu: "Mudhaf Ilaih (kata sandaran bagi أَصْحَابُ). Hukumnya Majrur dengan tanda Kasrah (ـِ).",
-            sharaf: "Akar kata: ي - م - ن (kanan/berkah). Pola: مَفْعَلَةٌ → مَيْمَنَةٌ."
-          },
-          {
-            arab: "مَا",
-            colored: '<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">مَا</span>',
-            latin: "Mā",
-            arti: "alangkah (mulianya) / apakah",
-            roleTag: "Kata Tanya Pengagungan",
-            nahwu: "Isim Istifham (kata tanya) bermakna Ta'ajjub (kekaguman/pengagungan), berkedudukan sebagai Mubtada' kedua.",
-            sharaf: "Isim Mabni."
-          },
-          {
-            arab: "أَصْحَابُ",
-            colored: 'أَصْ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">حَا</span>بُ',
-            latin: "Aṣḥābu",
-            arti: "golongan",
-            roleTag: "Predikat Kedua (Khabar)",
-            nahwu: "Khabar bagi مَا (Marfu' dengan Dhammah), sekaligus Mudhaf.",
-            sharaf: "Jamak Taksir dari صَاحِبٌ."
-          },
-          {
-            arab: "الْمَيْمَنَةِ",
-            colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span>مَيْمَنَ<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">ةِ</span>',
-            latin: "Al-Maimanah",
-            arti: "kanan itu",
-            roleTag: "Kata Sandaran (Mudhaf Ilaih)",
-            nahwu: "Mudhaf Ilaih, Majrur dengan Kasrah.",
-            sharaf: "Akar kata: ي - م - ن."
-          }
-        ],
-        tajwid: [
-          { rule: "Alif Lam Qamariyah", color: "sky", snippet: "الْمَيْمَنَةِ", desc: "Alif lam bertemu huruf Mim (م). Lam dibaca jelas." },
-          { rule: "Harf Lin", color: "sky", snippet: "الْمَيْمَنَةِ", desc: "Ya' sukun setelah fathah pada مَيْـ dibaca lunak." },
-          { rule: "Mad Thabi'i", color: "rose", snippet: "ـحَا / مَا", desc: "Alif mati dibaca panjang 2 harakat." }
-        ]
-      },
-      {
-        ayah: 9,
-        topic: "Golongan Kedua: Golongan Kiri",
-        translit: "Wa aṣḥābul-masy'amati mā aṣḥābul-masy'amah",
-        translation: "dan golongan kiri, alangkah sengsaranya golongan kiri itu,",
-        tip: "Struktur Nahwu-Sharaf ayat 9 identik dengan ayat 8; hanya lawan katanya berubah dari الْمَيْمَنَةِ menjadi الْمَشْأَمَةِ.",
-        tafsir: "Golongan kedua adalah Ashabul Masy'amah (golongan kiri), yaitu orang-orang kafir dan ingkar yang menerima catatan amal dari arah kiri/belakang. Ungkapan pertanyaan pada ayat ini menggambarkan betapa mengerikan dan sengsaranya nasib mereka.",
-        tadabbur: "Ayat ini menjadi peringatan lembut agar kita menjauhi kesyirikan, kezaliman, dan sikap meremehkan perintah Allah.",
-        words: [
-          {
-            arab: "وَأَصْحَابُ",
-            colored: 'وَأَصْ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">حَا</span>بُ',
-            latin: "Wa aṣḥābu",
-            arti: "Dan golongan",
-            roleTag: "Pokok Kalimat (Mubtada')",
-            nahwu: "وَ (dan) + أَصْحَابُ (Mubtada', Marfu' dengan Dhammah, sekaligus Mudhaf).",
-            sharaf: "Jamak Taksir dari صَاحِبٌ (ص - ح - ب)."
-          },
-          {
-            arab: "الْمَشْأَمَةِ",
-            colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span>مَشْأَمَةِ',
-            latin: "Al-Masy'amati",
-            arti: "kiri (kesialan/kesengsaraan)",
-            roleTag: "Kata Sandaran (Mudhaf Ilaih)",
-            nahwu: "Mudhaf Ilaih, Majrur dengan tanda Kasrah.",
-            sharaf: "Akar kata: ش - أ - م (kiri/sial). Pola: مَفْعَلَةٌ → مَشْأَمَةٌ."
-          },
-          {
-            arab: "مَا",
-            colored: '<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">مَا</span>',
-            latin: "Mā",
-            arti: "alangkah (sengsaranya)",
-            roleTag: "Kata Tanya Kengerian",
-            nahwu: "Isim Istifham bermakna keheranan/kengerian (Mubtada' kedua).",
-            sharaf: "Isim Mabni."
-          },
-          {
-            arab: "أَصْحَابُ",
-            colored: 'أَصْ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">حَا</span>بُ',
-            latin: "Aṣḥābu",
-            arti: "golongan",
-            roleTag: "Predikat Kedua (Khabar)",
-            nahwu: "Khabar dari مَا, Marfu' dengan Dhammah.",
-            sharaf: "Jamak Taksir dari صَاحِبٌ."
-          },
-          {
-            arab: "الْمَشْأَمَةِ",
-            colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span>مَشْأَمَ<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">ةِ</span>',
-            latin: "Al-Masy'amah",
-            arti: "kiri itu",
-            roleTag: "Kata Sandaran (Mudhaf Ilaih)",
-            nahwu: "Mudhaf Ilaih, Majrur dengan Kasrah.",
-            sharaf: "Akar kata: ش - أ - م."
-          }
-        ],
-        tajwid: [
-          { rule: "Alif Lam Qamariyah", color: "sky", snippet: "الْمَشْأَمَةِ", desc: "Alif lam bertemu Mim (م), dibaca jelas." },
-          { rule: "Mad Thabi'i", color: "rose", snippet: "ـحَا / مَا", desc: "Dibaca panjang 2 harakat." },
-          { rule: "Waqaf Ta' Marbuthah", color: "amber", snippet: "الْمَشْأَمَةِ", desc: "Di akhir ayat, kasrah pada ة disukunkan menjadi Ha' sukun (Al-Masy'amah)." }
-        ]
-      },
-      {
-        ayah: 10,
-        topic: "Golongan Ketiga: Orang-Orang Paling Dahulu Beriman",
-        translit: "Was-sābiqūnas-sābiqūn",
-        translation: "dan orang-orang yang paling dahulu (beriman), merekalah yang paling dahulu (masuk surga).",
-        tip: "Pengulangan kata السَّابِقُونَ (subjek dan predikat sama) menegaskan: yang terdepan dalam kebaikan di dunia, merekalah yang terdepan masuk surga.",
-        tafsir: "Golongan ketiga yang paling istimewa adalah As-Sabiqun, yakni para nabi, rasul, dan orang-orang yang bergegas paling depan dalam beriman serta beramal saleh di dunia. Sebagaimana mereka terdepan dalam kebaikan di dunia, mereka pula yang terdepan masuk ke dalam surga.",
-        tadabbur: "Bersegera dalam kebaikan—seperti shalat di awal waktu dan cepat membantu orang lain—adalah ciri golongan As-Sabiqun.",
-        words: [
-          {
-            arab: "وَالسَّابِقُونَ",
-            colored: 'وَ<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">السَّ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ابِقُ</span>ونَ',
-            latin: "Was-sābiqūna",
-            arti: "Dan orang-orang yang paling dahulu (beriman)",
-            roleTag: "Pokok Kalimat (Mubtada')",
-            nahwu: "وَ (dan) + السَّابِقُونَ sebagai Mubtada' (pokok kalimat). Karena Jamak Mudzakkar Salim, tanda Rafa'-nya adalah huruf Wau (و).",
-            sharaf: "Akar kata: س - ب - ق (mendahului). Pola Isim Fa'il Jamak: فَاعِلُونَ → سَابِقُونَ."
-          },
-          {
-            arab: "السَّابِقُونَ",
-            colored: '<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">السَّ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ابِقُ</span>ونَ',
-            latin: "As-Sābiqūn",
-            arti: "merekalah yang paling dahulu (masuk surga)",
-            roleTag: "Predikat (Khabar)",
-            nahwu: "Khabar (predikat) dari Mubtada' pertama. Hukumnya Marfu' dengan tanda huruf Wau (و).",
-            sharaf: "Akar kata: س - ب - ق. Pola: فَاعِلُونَ."
-          }
-        ],
-        tajwid: [
-          { rule: "Alif Lam Syamsiyah", color: "purple", snippet: "وَالسَّابِقُونَ", desc: "Alif lam bertemu huruf Sin (س). Huruf lam tidak dibaca dan langsung melebur ke Sin bertasydid." },
-          { rule: "Mad Thabi'i", color: "rose", snippet: "السَّابِقُونَ", desc: "Alif setelah Sin dan Wau sukun setelah Qaf dibaca 2 harakat (pada kata pertama)." },
-          { rule: "Mad 'Aridh Lissukun", color: "rose", snippet: "السَّابِقُونَ (akhir)", desc: "Mad Thabi'i (قُو) bertemu huruf hidup (نَ) yang disukunkan karena berhenti di akhir ayat. Dibaca 2, 4, atau 6 harakat." }
-        ]
-      },
-      {
-        ayah: 11,
-        topic: "Kedudukan As-Sabiqun: Didekatkan kepada Allah",
-        translit: "Ulā'ikal-muqarrabūn",
-        translation: "Mereka itulah orang-orang yang didekatkan (kepada Allah),",
-        tip: "Ayat pendek 2 kata dengan susunan Mubtada' + Khabar yang sangat mudah diingat.",
-        tafsir: "Orang-orang yang terdepan dalam kebaikan itu memperoleh derajat tertinggi di sisi Allah, yaitu menjadi Al-Muqarrabun—hamba-hamba pilihan yang didekatkan kedudukannya kepada Allah penuh kemuliaan.",
-        tadabbur: "Semakin kita mendekatkan diri kepada Allah melalui ibadah wajib dan sunnah di dunia, semakin dekat pula kedudukan kita dengan-Nya di akhirat.",
-        words: [
-          {
-            arab: "أُولَٰئِكَ",
-            colored: 'أُو<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">لَٰئِ</span>كَ',
-            latin: "Ulā'ika",
-            arti: "Mereka itulah",
-            roleTag: "Kata Tunjuk (Mubtada')",
-            nahwu: "Isim Isyarah (kata tunjuk jauh jamak) berkedudukan sebagai Mubtada'. Hukumnya Mabni Fathah.",
-            sharaf: "Isim Isyarah jamak (menunjuk kelompok mulia yang tinggi derajatnya)."
-          },
-          {
-            arab: "الْمُقَرَّبُونَ",
-            colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span>مُقَرَّ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">بُونَ</span>',
-            latin: "Al-Muqarrabūn",
-            arti: "orang-orang yang didekatkan",
-            roleTag: "Predikat (Khabar)",
-            nahwu: "Khabar (predikat) dari أُولَٰئِكَ. Hukumnya Marfu' dengan tanda huruf Wau (و) karena Jamak Mudzakkar Salim.",
-            sharaf: "Akar kata: ق - ر - ب (dekat). Pola Isim Maf'ul (objek yang dikenai perbuatan) dari فَعَّلَ → مُفَعَّلُونَ → مُقَرَّبُونَ."
-          }
-        ],
-        tajwid: [
-          { rule: "Mad Wajib Muttashil", color: "rose", snippet: "أُولَٰئِكَ", desc: "Mad pada لَٰ bertemu Hamzah dalam satu kata dibaca panjang 4–5 harakat (huruf Wau setelah hamzah pertama tidak dipanjangkan)." },
-          { rule: "Alif Lam Qamariyah", color: "sky", snippet: "الْمُقَرَّبُونَ", desc: "Alif lam bertemu Mim (م), dibaca jelas." },
-          { rule: "Mad 'Aridh Lissukun", color: "rose", snippet: "الْمُقَرَّبُونَ", desc: "Wau sukun setelah Ba' bertemu Nun yang diwaqafkan. Dibaca 2, 4, atau 6 harakat." }
-        ]
-      },
-      {
-        ayah: 12,
-        topic: "Tempat Tinggal Mereka: Surga Penuh Kenikmatan",
-        translit: "Fī jannātin-na'īm",
-        translation: "berada dalam surga-surga yang penuh kenikmatan,",
-        tip: "Ayat 12 menjelaskan lokasi kemuliaan orang-orang yang didekatkan pada ayat 11.",
-        tafsir: "Allah menempatkan golongan Al-Muqarrabun ini di dalam taman-taman surga yang dipenuhi berbagai kenikmatan abadi, ketenangan jiwa, dan kegembiraan yang tiada putus.",
-        tadabbur: "Lelahnya menahan diri dari maksiat di dunia hanya sementara, sedangkan kenikmatan surga berlangsung selamanya.",
-        words: [
-          {
-            arab: "فِي",
-            colored: '<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">فِي</span>',
-            latin: "Fī",
-            arti: "di dalam",
-            roleTag: "Kata Depan (Huruf Jar)",
-            nahwu: "Huruf Jar (kata depan) Mabni Sukun yang memajrurkan kata setelahnya.",
-            sharaf: "Huruf Ma'ani (kata tugas)."
-          },
-          {
-            arab: "جَنَّاتِ",
-            colored: 'جَ<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">نَّ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ا</span>تِ',
-            latin: "Jannāti",
-            arti: "surga-surga (taman-taman)",
-            roleTag: "Isim Majrur & Mudhaf",
-            nahwu: "Majrur karena didahului فِي. Karena Jamak Muannats Salim, tanda Jar-nya adalah Kasrah (ـِ), sekaligus menjadi Mudhaf.",
-            sharaf: "Akar kata: ج - ن - ن (tertutup rimbun). Jamak Muannats Salim dari جَنَّةٌ → جَنَّاتٌ."
-          },
-          {
-            arab: "النَّعِيمِ",
-            colored: '<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">النَّ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">عِيمِ</span>',
-            latin: "An-Na'īm",
-            arti: "yang penuh kenikmatan",
-            roleTag: "Kata Sandaran (Mudhaf Ilaih)",
-            nahwu: "Mudhaf Ilaih (kata sandaran bagi جَنَّاتِ). Hukumnya Majrur dengan tanda Kasrah.",
-            sharaf: "Akar kata: ن - ع - م (nikmat/lembut). Pola: فَعِيلٌ → نَعِيمٌ."
-          }
-        ],
-        tajwid: [
-          { rule: "Mad Thabi'i", color: "rose", snippet: "فِي / جَنَّاتِ", desc: "Ya' sukun setelah Fa' dan Alif setelah Nun dibaca 2 harakat." },
-          { rule: "Ghunnah Musyaddadah", color: "purple", snippet: "جَنَّاتِ / النَّعِيمِ", desc: "Huruf Nun bertasydid (نّ) wajib dibaca mendengung 2 harakat." },
-          { rule: "Alif Lam Syamsiyah", color: "purple", snippet: "النَّعِيمِ", desc: "Alif lam bertemu Nun (ن), lam dilebur langsung ke Nun bertasydid." },
-          { rule: "Mad 'Aridh Lissukun", color: "rose", snippet: "النَّعِيمِ", desc: "Ya' sukun setelah 'Ain bertemu Mim yang disukunkan karena waqaf (2, 4, atau 6 harakat)." }
-        ]
-      },
-      {
-        ayah: 13,
-        topic: "Jumlah As-Sabiqun dari Umat Terdahulu",
-        translit: "Tsullatum minal-awwalīn",
-        translation: "segolongan besar dari orang-orang yang terdahulu,",
-        tip: "Kata ثُلَّةٌ berarti kelompok besar—kabar gembira bahwa golongan terdepan ini berjumlah banyak.",
-        tafsir: "Para penghuni surga derajat tertinggi (As-Sabiqun) ini terdiri atas kelompok yang sangat besar dari umat-umat terdahulu sejak masa Nabi Adam hingga sebelum diutusnya Nabi Muhammad ﷺ.",
-        tadabbur: "Kita dipersaudarakan oleh iman dengan orang-orang saleh sepanjang sejarah manusia.",
-        words: [
-          {
-            arab: "ثُلَّةٌ",
-            colored: 'ثُلَّ<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">ةٌ</span>',
-            latin: "Tsullatum",
-            arti: "Segolongan besar",
-            roleTag: "Predikat (Khabar)",
-            nahwu: "Khabar dari Mubtada' yang disembunyikan (تقديره: هُمْ ثُلَّةٌ = Mereka adalah segolongan besar). Marfu' dengan Dhammatain.",
-            sharaf: "Akar kata: ث - ل - ل (kumpulan/kelompok besar). Pola: فُعْلَةٌ → ثُلَّةٌ."
-          },
-          {
-            arab: "مِنَ",
-            colored: "مِنَ",
-            latin: "Mina",
-            arti: "dari",
-            roleTag: "Kata Depan (Huruf Jar)",
-            nahwu: "Huruf Jar. Asalnya مِنْ (sukun), namun difathahkan (مِنَ) agar mudah menyambung ke Alif Lam.",
-            sharaf: "Huruf Ma'ani."
-          },
-          {
-            arab: "الْأَوَّلِينَ",
-            colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span>أَوَّ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">لِينَ</span>',
-            latin: "Al-Awwalīn",
-            arti: "orang-orang yang terdahulu",
-            roleTag: "Isim Majrur",
-            nahwu: "Majrur oleh مِنْ. Karena Jamak Mudzakkar Salim, tanda Jar-nya adalah huruf Ya' (ي).",
-            sharaf: "Akar kata: أ - و - ل (pertama/awal). Bentuk jamak dari أَوَّلُ → أَوَّلُونَ / أَوَّلِينَ."
-          }
-        ],
-        tajwid: [
-          { rule: "Idgham Bighunnah", color: "purple", snippet: "ثُلَّةٌ مِنَ", desc: "Tanwin dhammah (ـٌ) bertemu huruf Mim (م). Dilebur disertai dengung 2 harakat (Tsullatum-mina)." },
-          { rule: "Alif Lam Qamariyah", color: "sky", snippet: "الْأَوَّلِينَ", desc: "Alif lam bertemu Hamzah (أ), lam dibaca jelas." },
-          { rule: "Mad 'Aridh Lissukun", color: "rose", snippet: "الْأَوَّلِينَ", desc: "Ya' sukun setelah Lam bertemu Nun yang diwaqafkan (2, 4, atau 6 harakat)." }
-        ]
-      },
-      {
-        ayah: 14,
-        topic: "Jumlah As-Sabiqun dari Umat Kemudian",
-        translit: "Wa qalīlum minal-ākhirīn",
-        translation: "dan segolongan kecil dari orang-orang yang kemudian.",
-        tip: "Ayat 14 berpasangan kontras dengan ayat 13: ثُلَّةٌ (golongan besar dari terdahulu) vs قَلِيلٌ (golongan kecil dari kemudian).",
-        tafsir: "Selain kelompok besar dari umat terdahulu, terdapat pula segolongan dari umat Nabi Muhammad ﷺ yang masuk ke jajaran terdepan (As-Sabiqun) ini, meskipun jumlahnya lebih sedikit dibandingkan seluruh umat terdahulu yang berabad-abad lamanya.",
-        tadabbur: "Pintu menuju barisan As-Sabiqun tetap terbuka bagi umat akhir zaman yang bersungguh-sungguh menjaga keimanan dan ketakwaannya.",
-        words: [
-          {
-            arab: "وَقَلِيلٌ",
-            colored: 'وَقَ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">لِي</span><span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">لٌ</span>',
-            latin: "Wa qalīlum",
-            arti: "dan segolongan kecil / sedikit",
-            roleTag: "Kata Sambung (Ma'thuf)",
-            nahwu: "وَ (dan) + قَلِيلٌ di-'athaf-kan (disambungkan) ke ثُلَّةٌ di ayat 13, sehingga ikut Marfu' dengan Dhammatain.",
-            sharaf: "Akar kata: ق - ل - ل (sedikit). Pola sifat musyabbahah: فَعِيلٌ → قَلِيلٌ."
-          },
-          {
-            arab: "مِنَ",
-            colored: "مِنَ",
-            latin: "Mina",
-            arti: "dari",
-            roleTag: "Kata Depan (Huruf Jar)",
-            nahwu: "Huruf Jar yang difathahkan karena bertemu Alif Lam sukun.",
-            sharaf: "Huruf Ma'ani."
-          },
-          {
-            arab: "الْآخِرِينَ",
-            colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">آ</span>خِ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">رِينَ</span>',
-            latin: "Al-Ākhirīn",
-            arti: "orang-orang yang kemudian",
-            roleTag: "Isim Majrur",
-            nahwu: "Majrur oleh مِنْ dengan tanda huruf Ya' (ي) karena Jamak Mudzakkar Salim.",
-            sharaf: "Akar kata: أ - خ - ر (akhir/belakang). Pola Isim Fa'il Jamak: فَاعِلِينَ → آخِرِينَ."
-          }
-        ],
-        tajwid: [
-          { rule: "Idgham Bighunnah", color: "purple", snippet: "وَقَلِيلٌ مِنَ", desc: "Tanwin dhammah (لٌ) bertemu huruf Mim (م), dibaca mendengung 2 harakat (Wa qalīlum-mina)." },
-          { rule: "Alif Lam Qamariyah", color: "sky", snippet: "الْآخِرِينَ", desc: "Alif lam bertemu Hamzah (آ), lam dibaca jelas." },
-          { rule: "Mad Badal", color: "rose", snippet: "الْآخِرِينَ", desc: "Huruf Hamzah berharakat fathah bertemu alif (آ). Dibaca panjang 2 harakat." },
-          { rule: "Mad 'Aridh Lissukun", color: "rose", snippet: "الْآخِرِينَ (akhir)", desc: "Ya' sukun setelah Ra' di akhir ayat saat waqaf dibaca 2, 4, atau 6 harakat." }
-        ]
-      },
-      {
-        ayah: 15,
-        topic: "Fasilitas Surga: Dipan-Dipan Bertahtakan Emas & Permata",
-        translit: "'Alā sururim mauḍūnah",
-        translation: "Mereka berada di atas dipan-dipan yang bertahtakan emas dan permata,",
-        tip: "Ayat 15–16 menggambarkan kenyamanan tempat duduk penghuni surga As-Sabiqun.",
-        tafsir: "Allah menggambarkan sebagian kemuliaan fasilitas surga bagi As-Sabiqun: mereka duduk beristirahat dengan penuh kehormatan di atas dipan-dipan megah yang teranyam rapi dengan emas dan bertaburan permata indah.",
-        tadabbur: "Kesenangan surga digambarkan dengan bahasa yang akrab agar hati manusia rindu berjuang menggapainya.",
-        words: [
-          {
-            arab: "عَلَىٰ",
-            colored: 'عَ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">لَىٰ</span>',
-            latin: "'Alā",
-            arti: "di atas",
-            roleTag: "Kata Depan (Huruf Jar)",
-            nahwu: "Huruf Jar Mabni Sukun yang membuat kata setelahnya Majrur.",
-            sharaf: "Huruf Ma'ani."
-          },
-          {
-            arab: "سُرُرٍ",
-            colored: 'سُرُ<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">رٍ</span>',
-            latin: "Sururim",
-            arti: "dipan-dipan / ranjang-ranjang kebesaran",
-            roleTag: "Isim Majrur",
-            nahwu: "Majrur oleh عَلَىٰ dengan tanda Kasratain (ـٍ).",
-            sharaf: "Jamak Taksir dari سَرِيرٌ (Sarīr = ranjang/dipan), akar kata س - ر - ر."
-          },
-          {
-            arab: "مَوْضُونَةٍ",
-            colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">مَوْ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ضُو</span>نَ<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">ةٍ</span>',
-            latin: "Mauḍūnah",
-            arti: "yang bertahtakan emas dan permata (tertenun indah)",
-            roleTag: "Kata Sifat (Na'at)",
-            nahwu: "Na'at (kata sifat) bagi سُرُرٍ. Karena سُرُرٍ berharakat Majrur, sifatnya ikut Majrur dengan Kasratain.",
-            sharaf: "Akar kata: و - ض - ن (menenun/merangkai permata). Pola Isim Maf'ul: مَفْعُولَةٌ → مَوْضُونَةٌ."
-          }
-        ],
-        tajwid: [
-          { rule: "Mad Thabi'i", color: "rose", snippet: "عَلَىٰ / مَوْضُونَةٍ", desc: "Alif maqshurah pada عَلَىٰ dan Wau sukun pada ضُو dibaca panjang 2 harakat." },
-          { rule: "Idgham Bighunnah", color: "purple", snippet: "سُرُرٍ مَوْضُونَةٍ", desc: "Tanwin kasrah (رٍ) bertemu huruf Mim (م). Dilebur disertai dengung 2 harakat (Sururim-mauḍūnah)." },
-          { rule: "Harf Lin", color: "sky", snippet: "مَوْضُونَةٍ", desc: "Wau sukun setelah fathah pada مَوْ dibaca lunak." },
-          { rule: "Waqaf Ta' Marbuthah", color: "amber", snippet: "مَوْضُونَةٍ", desc: "Berhenti di akhir ayat mengubah ة menjadi Ha' sukun (Mauḍūnah)." }
-        ]
-      },
-      {
-        ayah: 16,
-        topic: "Posisi Duduk Mereka: Bertelekan dan Berhadapan",
-        translit: "Muttaki'īna 'alaihā mutaqābilīn",
-        translation: "mereka bertelekan di atasnya berhadap-hadapan.",
-        tip: "Ayat penutup Gelombang 1! Dua kata berpola serupa (مُتَّكِئِينَ dan مُتَقَابِلِينَ) menggambarkan suasana santai penuh keakraban.",
-        tafsir: "Di atas dipan-dipan megah tersebut, mereka bersandar santai penuh kenyamanan sambil duduk saling berhadap-hadapan dalam suasana persaudaraan, kasih sayang, dan kegembiraan tanpa ada rasa iri atau permusuhan sedikit pun di hati mereka.",
-        tadabbur: "Kebahagiaan sejati bukan hanya fasilitas yang indah, melainkan kebersamaan yang hangat dengan saudara seiman di surga.",
-        words: [
-          {
-            arab: "مُتَّكِئِينَ",
-            colored: 'مُتَّكِ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ئِينَ</span>',
-            latin: "Muttaki'īna",
-            arti: "(dalam keadaan) bertelekan / bersandar santai",
-            roleTag: "Keterangan Keadaan (Hal)",
-            nahwu: "Hal (keterangan keadaan penghuni surga saat duduk di atas dipan). Karena Jamak Mudzakkar Salim, tanda Nashab-nya adalah huruf Ya' (ي).",
-            sharaf: "Akar kata: و - ك - أ (bersandar). Pola Isim Fa'il dari اِفْتَعَلَ → مُفْتَعِلِينَ → مُتَّكِئِينَ."
-          },
-          {
-            arab: "عَلَيْهَا",
-            colored: 'عَ<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">لَيْ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">هَا</span>',
-            latin: "'Alaihā",
-            arti: "di atasnya (dipan-dipan itu)",
-            roleTag: "Jar Majrur",
-            nahwu: "عَلَى (huruf jar) + هَا (dhomir majrur yang kembali ke سُرُرٍ).",
-            sharaf: "Susunan huruf jar dan kata ganti."
-          },
-          {
-            arab: "مُتَقَابِلِينَ",
-            colored: 'مُتَ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">قَا</span>بِ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">لِينَ</span>',
-            latin: "Mutaqābilīn",
-            arti: "berhadap-hadapan (saling berbincang akrab)",
-            roleTag: "Keterangan Keadaan Kedua (Hal)",
-            nahwu: "Hal kedua (keterangan keadaan tambahan), juga Manshub dengan tanda huruf Ya' (ي).",
-            sharaf: "Akar kata: ق - ب - ل (menghadap). Pola Isim Fa'il saling berinteraksi (تَفَاعَلَ) → مُتَفَاعِلِينَ → مُتَقَابِلِينَ."
-          }
-        ],
-        tajwid: [
-          { rule: "Mad Badal", color: "rose", snippet: "مُتَّكِئِينَ", desc: "Hamzah kasrah bertemu Ya' sukun (ئِي) dibaca panjang 2 harakat." },
-          { rule: "Harf Lin & Mad Thabi'i", color: "sky", snippet: "عَلَيْهَا", desc: "Ya' sukun setelah fathah pada لَيْ dibaca lunak; Alif setelah Ha' dibaca panjang 2 harakat." },
-          { rule: "Mad 'Aridh Lissukun", color: "rose", snippet: "مُتَقَابِلِينَ", desc: "Ya' sukun setelah Lam bertemu Nun yang disukunkan karena berhenti di akhir ayat (2, 4, atau 6 harakat)." }
+          { rule: "Mad Thabi'i", color: "rose", snippet: "إِذَا / الْوَاقِعَةُ", desc: "Dibaca panjang 2 harakat." }
         ]
       }
     ];
@@ -1334,7 +669,7 @@
     // 3. STATE MULTI-SURAH & PEMUATAN DINAMIS (DYNAMIC SCRIPT LOADER)
     // =========================================================================
     const STORAGE_KEY = "tahfidz_tadabbur_30juz_v1";
-    let ACTIVE_SURAH_DATA = window.QURAN_REGISTRY[56];
+    let ACTIVE_SURAH_DATA = FALLBACK_SAMPLE_AYAH;
 
     let appState = {
       activeSurah: 56,
@@ -1427,15 +762,24 @@
         const meta = SURAH_CATALOG.find(s => s.number === surahNum);
         showToast(`Membuka Surah ${meta.number}. ${meta.name}`);
       } catch (err) {
+        if (surahNum === 56) {
+          ACTIVE_SURAH_DATA = FALLBACK_SAMPLE_AYAH;
+          appState.activeSurah = 56;
+          renderAll();
+        }
         showToast(err.message);
       }
     }
 
-    function initApp() {
+    async function initApp() {
       loadAppState();
       const qariSelect = document.getElementById("qari-select");
       if (qariSelect && appState.qari) qariSelect.value = appState.qari;
-      ACTIVE_SURAH_DATA = window.QURAN_REGISTRY[appState.activeSurah] || window.QURAN_REGISTRY[56];
+      try {
+        ACTIVE_SURAH_DATA = await loadSurahModule(appState.activeSurah);
+      } catch (e) {
+        ACTIVE_SURAH_DATA = FALLBACK_SAMPLE_AYAH;
+      }
       renderAll();
     }
 
