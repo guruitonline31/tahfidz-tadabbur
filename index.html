@@ -1,1 +1,2122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tahfidz & Tadabbur 30 Juz — Hafalan Berantai & Bedah Ayat</title>
 
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter, Amiri & Scheherazade New -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            arabic: ['"Scheherazade New"', 'Amiri', 'serif'],
+          },
+          colors: {
+            mushaf: {
+              bg: '#FAF7F0',
+              card: '#FFFDF9',
+              border: '#E7DFCE',
+              emerald: '#134E4A',
+              emeraldLight: '#CCFBF1',
+              gold: '#B45309',
+              goldBg: '#FEF3C7',
+              ink: '#1C1917',
+              muted: '#57534E'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F0;
+      color: #1C1917;
+    }
+
+    .arabic-text {
+      font-family: 'Scheherazade New', 'Amiri', serif;
+      line-height: 2.15;
+      direction: rtl;
+    }
+
+    .blur-mode {
+      filter: blur(8px);
+      user-select: none;
+      transition: filter 0.3s ease;
+    }
+
+    .blur-mode:hover {
+      filter: blur(2px);
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #D6CEBF;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #A89F8D;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .speaking-active {
+      animation: softPulse 1.2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col bg-mushaf-bg text-mushaf-ink selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- HEADER COMPACT -->
+  <header class="bg-mushaf-card border-b border-mushaf-border px-4 py-2.5 shrink-0 shadow-xs">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Pemilih Surah & Identitas -->
+      <div class="flex items-center gap-2.5">
+        <div id="surah-num-badge" class="w-10 h-10 rounded-xl bg-emerald-900 text-amber-300 flex items-center justify-center font-arabic text-2xl font-bold shadow-xs shrink-0">
+          ٥٦
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="openSurahModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-950 font-bold text-sm sm:text-base transition cursor-pointer" title="Ganti Surah (Persiapan 30 Juz)">
+              <span id="header-surah-name">56. Al-Wāqi'ah</span>
+              <i data-lucide="chevrons-up-down" class="w-4 h-4 text-emerald-700"></i>
+            </button>
+            <span id="header-surah-meta" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+              Juz 27 • 16 / 96 Ayat Tersedia
+            </span>
+          </div>
+          <p class="text-xs text-mushaf-muted mt-0.5">Arsitektur 30 Juz • Kunci hafalan berantai, nahwu-sharaf, tajwid & tafsir</p>
+        </div>
+      </div>
+
+      <!-- Progress Bar & Backup/Restore 30 Juz -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl" title="Progres surah aktif">
+          <span id="progress-label" class="text-xs font-bold text-emerald-900">0 / 16 Hafal</span>
+          <div class="w-16 sm:w-20 h-2 bg-emerald-200/80 rounded-full overflow-hidden">
+            <div id="progress-bar-fill" class="h-full bg-emerald-700 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <button onclick="exportAllProgress()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-mushaf-border bg-white hover:bg-stone-100 text-xs font-semibold text-stone-700 transition cursor-pointer" title="Unduh backup seluruh progres 30 Juz (JSON)">
+          <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-800"></i>
+          <span class="hidden sm:inline">Backup 30 Juz</span>
+        </button>
+        <button onclick="document.getElementById('import-json-input').click()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-mushaf-border bg-white hover:bg-stone-100 text-xs font-semibold text-stone-700 transition cursor-pointer" title="Pulihkan progres dari file JSON">
+          <i data-lucide="upload" class="w-3.5 h-3.5 text-amber-700"></i>
+          <span class="hidden sm:inline">Restore</span>
+        </button>
+        <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importAllProgress(event)" />
+      </div>
+    </div>
+
+    <!-- JALUR HAFALAN BERANTAI PER AYAT -->
+    <div class="max-w-7xl mx-auto mt-2.5 pt-2 border-t border-stone-200/70 flex items-center gap-1.5 overflow-x-auto custom-scroll pb-1" id="ayah-stepper-bar" role="tablist" aria-label="Jalur Hafalan Ayat">
+      <!-- Diisi dinamis oleh JS -->
+    </div>
+  </header>
+
+  <!-- MODAL PEMILIH SURAH (PERSIAPAN 30 JUZ) -->
+  <div id="surah-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-2xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-mushaf-card border border-mushaf-border rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-xl overflow-hidden">
+      <div class="p-4 border-b border-mushaf-border bg-stone-50 flex items-center justify-between gap-2">
+        <div>
+          <h2 class="font-bold text-base text-emerald-950 flex items-center gap-2">
+            <i data-lucide="library" class="w-4 h-4 text-emerald-800"></i>
+            <span>Pilih Surah (Katalog 30 Juz)</span>
+          </h2>
+          <p class="text-xs text-mushaf-muted">Memuat otomatis file <code class="bg-stone-200/70 px-1 rounded">data/XXX-nama-surah.js</code> saat dipilih</p>
+        </div>
+        <button onclick="closeSurahModal()" class="p-1.5 rounded-xl hover:bg-stone-200 text-stone-600 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-3 border-b border-mushaf-border bg-white flex flex-wrap gap-2">
+        <input type="text" id="surah-search-input" oninput="renderSurahCatalog()" placeholder="Cari nomor, nama surah, atau juz (mis. Al-Mulk, 56, Juz 30)..." class="flex-1 min-w-[200px] px-3 py-1.5 rounded-xl border border-mushaf-border text-xs sm:text-sm focus:outline-none focus:border-emerald-700" />
+        <select id="surah-filter-status" onchange="renderSurahCatalog()" class="px-2.5 py-1.5 rounded-xl border border-mushaf-border text-xs font-semibold text-stone-700 bg-stone-50">
+          <option value="all">Semua Surah</option>
+          <option value="ready">Siap Dihafal (Data Tersedia)</option>
+          <option value="planned">Slot Rencana (Belum Diisi)</option>
+        </select>
+      </div>
+
+      <div id="surah-catalog-list" class="p-3 overflow-y-auto custom-scroll space-y-2 flex-1">
+        <!-- Diisi dinamis -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE: 2 KOLOM DI DESKTOP (TANPA SCROLL PANJANG) -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:overflow-hidden">
+
+    <!-- KOLOM KIRI: KARTU AYAT, AUDIO, TASBIH & GERBANG KUNCI (5 KOLOM) -->
+    <section class="lg:col-span-5 flex flex-col gap-3 lg:overflow-y-auto custom-scroll pr-0.5">
+
+      <!-- Kartu Tampilan Ayat Utama -->
+      <div class="bg-mushaf-card rounded-2xl border border-mushaf-border p-4 shadow-xs flex flex-col justify-between">
+        <!-- Toolbar Atas Kartu Ayat -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-stone-200/80">
+          <div class="flex items-center gap-1.5">
+            <span id="verse-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-900 text-white text-xs font-bold">
+              Ayat 1
+            </span>
+            <button onclick="toggleTajwidColors()" id="btn-tajwid-color" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border border-mushaf-border bg-stone-50 hover:bg-amber-50 text-stone-700 transition cursor-pointer">
+              <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+              <span>Tajwid: <strong id="tajwid-status-text">Mati</strong></span>
+            </button>
+          </div>
+
+          <!-- Toggle Uji Hafalan -->
+          <div class="flex items-center gap-1">
+            <button onclick="toggleHideArabic()" id="btn-hide-arabic" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium border border-mushaf-border bg-stone-50 hover:bg-emerald-50 text-stone-700 transition cursor-pointer" title="Kaburkan teks Arab untuk menguji hafalan">
+              <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
+              <span>Uji Arab</span>
+            </button>
+            <button onclick="toggleHideMeaning()" id="btn-hide-meaning" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium border border-mushaf-border bg-stone-50 hover:bg-emerald-50 text-stone-700 transition cursor-pointer" title="Kaburkan arti untuk menguji pemahaman">
+              <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+              <span>Uji Arti</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tema Ayat & Status -->
+        <div class="flex items-center justify-between gap-2 mt-2.5 text-xs">
+          <span id="verse-topic" class="font-semibold text-stone-600 truncate">Tema: Kepastian Terjadinya Kiamat</span>
+          <span id="verse-status-pill" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 shrink-0">
+            Sedang Dihafal
+          </span>
+        </div>
+
+        <!-- Area Teks Arab Interaktif -->
+        <div class="my-3 py-3.5 px-3 rounded-2xl bg-gradient-to-b from-amber-50/60 to-stone-50/90 border border-amber-200/60 text-center">
+          <p class="text-[11px] text-amber-800/80 font-medium mb-1.5 flex items-center justify-center gap-1">
+            <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5"></i>
+            <span>Ketuk kata Arab untuk membedah perkata & tajwid</span>
+          </p>
+
+          <div id="arabic-words-container" class="arabic-text text-3xl sm:text-4xl font-bold text-emerald-950 flex flex-wrap justify-center items-center gap-x-2.5 gap-y-2 py-1.5 transition-all">
+            <!-- Diisi dinamis oleh JS -->
+          </div>
+
+          <!-- Legenda Warna Tajwid -->
+          <div id="tajwid-legend-mini" class="hidden mt-2.5 pt-2 border-t border-amber-200/70 flex flex-wrap justify-center gap-1.5 text-[10.5px]">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-medium">
+              <span class="w-2 h-2 rounded-full bg-rose-600"></span> Mad
+            </span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 font-medium">
+              <span class="w-2 h-2 rounded-full bg-sky-600"></span> Qamariyah/Qalqalah/Idzhar
+            </span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 font-medium">
+              <span class="w-2 h-2 rounded-full bg-purple-600"></span> Idgham/Ghunnah/Syamsiyah
+            </span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-medium">
+              <span class="w-2 h-2 rounded-full bg-amber-600"></span> Ikhfa/Iqlab/Waqaf
+            </span>
+          </div>
+        </div>
+
+        <!-- Transliterasi & Terjemahan Indonesia -->
+        <div id="meaning-container" class="space-y-1 text-center transition-all">
+          <p id="verse-transliteration" class="text-xs sm:text-sm font-semibold italic text-emerald-800">
+            Idzā waqa'atil-wāqi'ah
+          </p>
+          <p id="verse-translation" class="text-xs sm:text-sm font-medium text-stone-800 bg-stone-50 px-3 py-2 rounded-xl border border-stone-200/70">
+            "Apabila terjadi hari Kiamat,"
+          </p>
+        </div>
+
+        <!-- Kontrol Audio & Tasbih Pengulangan -->
+        <div class="mt-3 pt-3 border-t border-stone-200/80 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button onclick="playMurottalVerse()" id="btn-play-verse" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 active:scale-95 text-white text-xs font-semibold shadow-xs transition cursor-pointer">
+                <i id="icon-play-verse" data-lucide="play" class="w-3.5 h-3.5"></i>
+                <span id="label-play-verse">Murottal Ayat</span>
+              </button>
+              <button onclick="speakSelectedWord()" id="btn-play-word" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-semibold transition cursor-pointer" title="Eja kata yang dipilih">
+                <i data-lucide="ear" class="w-3.5 h-3.5"></i>
+                <span>Kata</span>
+              </button>
+              <select id="qari-select" onchange="changeQari(this.value)" class="px-2 py-1.5 rounded-xl border border-mushaf-border bg-white text-[11.5px] font-semibold text-stone-700 cursor-pointer focus:outline-none focus:border-emerald-700" title="Pilih Qari Murottal">
+                <option value="Alafasy_128kbps">Mishary Alafasy</option>
+                <option value="Husary_128kbps">Mahmoud Al-Husary (Tartil)</option>
+                <option value="Abdurrahmaan_As-Sudais_192kbps">Abdurrahman As-Sudais</option>
+              </select>
+            </div>
+
+            <button onclick="toggleLoopVerse()" id="btn-loop-verse" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-mushaf-border bg-stone-50 hover:bg-amber-50 text-stone-700 text-xs font-semibold transition cursor-pointer">
+              <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+              <span id="loop-status-label">Loop: Mati</span>
+            </button>
+          </div>
+          <audio id="murottal-audio" preload="none"></audio>
+
+          <!-- Tasbih Penghitung Pengulangan -->
+          <div class="bg-stone-100/90 rounded-xl p-2.5 border border-mushaf-border flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-bold text-stone-700">Tasbih Ulang</span>
+                <span id="repeat-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">
+                  0 / 5x
+                </span>
+              </div>
+              <div class="flex items-center gap-1 mt-1">
+                <span class="text-[10.5px] text-stone-500">Target:</span>
+                <button onclick="setRepeatTarget(3)" class="target-btn px-1.5 py-0.5 rounded text-[10.5px] font-semibold border transition cursor-pointer" data-target="3">3x</button>
+                <button onclick="setRepeatTarget(5)" class="target-btn px-1.5 py-0.5 rounded text-[10.5px] font-semibold border transition cursor-pointer" data-target="5">5x</button>
+                <button onclick="setRepeatTarget(7)" class="target-btn px-1.5 py-0.5 rounded text-[10.5px] font-semibold border transition cursor-pointer" data-target="7">7x</button>
+                <button onclick="setRepeatTarget(10)" class="target-btn px-1.5 py-0.5 rounded text-[10.5px] font-semibold border transition cursor-pointer" data-target="10">10x</button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <button onclick="resetRepeatCount()" class="p-2 rounded-xl bg-white hover:bg-stone-200 border border-stone-300 text-stone-600 transition cursor-pointer" title="Reset hitungan">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              </button>
+              <button onclick="incrementRepeatCount()" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 active:scale-95 text-white font-bold text-xs shadow-xs transition cursor-pointer flex items-center gap-1">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>Ulang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KARTU GERBANG KUNCI HAFALAN BERANTAI -->
+      <div id="mastery-gate-card" class="rounded-2xl p-3.5 border-2 border-amber-400 bg-gradient-to-r from-amber-50 to-orange-50/80 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="space-y-0.5">
+          <div class="flex items-center gap-1.5">
+            <i id="gate-icon" data-lucide="lock" class="w-4 h-4 text-amber-700 shrink-0"></i>
+            <h3 id="gate-title" class="text-xs sm:text-sm font-extrabold text-amber-950">Ayat 2 Masih Terkunci</h3>
+          </div>
+          <p id="gate-desc" class="text-[11.5px] text-amber-900/90 leading-snug">
+            Tandai Ayat 1 sudah hafal untuk membuka kunci Ayat 2.
+          </p>
+        </div>
+        <div id="gate-cta-wrap" class="w-full sm:w-auto shrink-0">
+          <!-- Tombol diisi dinamis -->
+        </div>
+      </div>
+    </section>
+
+    <!-- KOLOM KANAN: PANEL BEDAH PERKATA, NAHWU-SHARAF & TAJWID (7 KOLOM) -->
+    <section class="lg:col-span-7 bg-mushaf-card rounded-2xl border border-mushaf-border shadow-xs flex flex-col lg:overflow-hidden">
+
+      <!-- Tab Navigasi Panel Bedah -->
+      <div class="p-2.5 border-b border-mushaf-border bg-stone-50/80 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-1 w-full sm:w-auto overflow-x-auto" role="tablist">
+          <button onclick="switchDetailTab('perkata')" id="tab-btn-perkata" class="detail-tab-btn inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer shrink-0">
+            <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
+            <span>Perkata & Nahwu</span>
+          </button>
+          <button onclick="switchDetailTab('tajwid')" id="tab-btn-tajwid" class="detail-tab-btn inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer shrink-0">
+            <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+            <span>Tajwid</span>
+          </button>
+          <button onclick="switchDetailTab('tafsir')" id="tab-btn-tafsir" class="detail-tab-btn inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer shrink-0">
+            <i data-lucide="scroll-text" class="w-3.5 h-3.5"></i>
+            <span>Tafsir Ringkas</span>
+          </button>
+          <button onclick="switchDetailTab('tabel')" id="tab-btn-tabel" class="detail-tab-btn inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer shrink-0">
+            <i data-lucide="table" class="w-3.5 h-3.5"></i>
+            <span>Tabel</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KONTEN PANEL KANAN -->
+      <div class="p-4 sm:p-5 flex-1 overflow-y-auto custom-scroll">
+
+        <!-- TAB 1: BEDAH PERKATA + NAHWU & SHARAF -->
+        <div id="panel-perkata" class="space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-mushaf-muted uppercase tracking-wide">Pilih Kata pada Ayat Ini:</span>
+              <span id="word-position-indicator" class="text-xs font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+                Kata ke-1 dari 3
+              </span>
+            </div>
+            <div id="word-pills-container" class="flex flex-wrap gap-1.5">
+              <!-- Diisi dinamis oleh JS -->
+            </div>
+          </div>
+
+          <!-- Kartu Sorotan Kata Terpilih -->
+          <div class="rounded-2xl bg-gradient-to-r from-emerald-900 to-emerald-800 text-white p-4 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span id="detail-word-role-tag" class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 mb-1">
+                  Keterangan Waktu
+                </span>
+                <h3 id="detail-word-meaning" class="text-lg sm:text-xl font-bold text-white">
+                  Apabila / Ketika
+                </h3>
+                <p id="detail-word-translit" class="text-xs sm:text-sm text-emerald-200 italic mt-0.5">
+                  Idzā
+                </p>
+              </div>
+
+              <div class="flex items-center gap-2.5">
+                <button onclick="speakSelectedWord()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-300 transition cursor-pointer" title="Dengarkan pelafalan kata ini">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+                <div id="detail-word-arabic" class="arabic-text text-3xl sm:text-4xl font-bold text-amber-300 px-3 py-1 bg-black/20 rounded-xl">
+                  إِذَا
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grid 2 Kartu: Nahwu Sederhana & Sharaf Sederhana -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <!-- Kartu Nahwu -->
+            <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 mb-2.5">
+                  <div class="w-8 h-8 rounded-lg bg-sky-600 text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="git-merge" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-sm text-sky-950">Tata Bahasa Nahwu</h4>
+                    <p class="text-[11px] text-sky-700">Kedudukan kata & alasan harakat</p>
+                  </div>
+                </div>
+                <div class="bg-white/90 rounded-xl p-3 border border-sky-100 text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  <p id="detail-nahwu-text"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kartu Sharaf -->
+            <div class="rounded-2xl border border-amber-200 bg-amber-50/50 p-4 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 mb-2.5">
+                  <div class="w-8 h-8 rounded-lg bg-amber-600 text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="sprout" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-sm text-amber-950">Tata Bahasa Sharaf</h4>
+                    <p class="text-[11px] text-amber-800">Akar huruf & pola pembentukan kata</p>
+                  </div>
+                </div>
+                <div class="bg-white/90 rounded-xl p-3 border border-amber-100 text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  <p id="detail-sharaf-text"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pengunci Hafalan Ayat -->
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 flex items-start gap-2.5">
+            <i data-lucide="lightbulb" class="w-5 h-5 text-emerald-700 shrink-0 mt-0.5"></i>
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-0.5">Jembatan Hafalan Ayat Ini</h4>
+              <p id="detail-verse-tip" class="text-xs sm:text-sm text-stone-700 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: BEDAH TAJWID INTERAKTIF -->
+        <div id="panel-tajwid" class="hidden space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-50 border border-amber-200 rounded-xl p-3">
+            <div class="flex items-center gap-2">
+              <i data-lucide="palette" class="w-4 h-4 text-amber-700 shrink-0"></i>
+              <p class="text-xs sm:text-sm text-amber-950">
+                Nyalakan <strong>Warna Tajwid</strong> untuk menyorot huruf pada ayat di sebelah kiri.
+              </p>
+            </div>
+            <button onclick="toggleTajwidColors()" id="btn-tajwid-sync" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition cursor-pointer shrink-0">
+              Nyalakan Warna
+            </button>
+          </div>
+
+          <div id="tajwid-cards-container" class="space-y-2.5">
+            <!-- Diisi dinamis oleh JS -->
+          </div>
+        </div>
+
+        <!-- TAB 3: TAFSIR RINGKAS & TADABBUR -->
+        <div id="panel-tafsir" class="hidden space-y-3.5">
+          <div class="rounded-2xl bg-gradient-to-r from-emerald-900 to-teal-900 text-white p-4 shadow-xs">
+            <div class="flex items-center gap-2 text-amber-300 text-xs font-bold uppercase tracking-wider mb-1">
+              <i data-lucide="book-marked" class="w-4 h-4"></i>
+              <span>Tafsir Ringkas (Al-Muyassar / Kemenag)</span>
+            </div>
+            <h3 id="tafsir-title" class="text-base sm:text-lg font-bold">Tafsir Ayat 1</h3>
+          </div>
+
+          <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-2xs space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-900 flex items-center gap-1.5">
+              <i data-lucide="align-left" class="w-3.5 h-3.5"></i>
+              <span>Penjelasan Makna Ayat</span>
+            </h4>
+            <p id="tafsir-body-text" class="text-xs sm:text-sm text-stone-800 leading-relaxed"></p>
+          </div>
+
+          <div class="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 space-y-1.5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
+              <i data-lucide="heart-handshake" class="w-3.5 h-3.5"></i>
+              <span>Poin Tadabbur & Pelajaran Hidup</span>
+            </h4>
+            <p id="tafsir-tadabbur-text" class="text-xs sm:text-sm text-amber-950 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- TAB 4: RINGKASAN TABEL PERKATA -->
+        <div id="panel-tabel" class="hidden space-y-3">
+          <p class="text-xs text-mushaf-muted">Klik baris mana saja untuk membuka rincian Nahwu & Sharaf kata tersebut.</p>
+          <div class="overflow-x-auto rounded-xl border border-mushaf-border">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-stone-100 text-emerald-950 border-b border-mushaf-border">
+                  <th class="py-2.5 px-3 text-right font-bold">Lafaz Arab</th>
+                  <th class="py-2.5 px-3 font-bold">Bacaan</th>
+                  <th class="py-2.5 px-3 font-bold">Arti Perkata</th>
+                </tr>
+              </thead>
+              <tbody id="word-table-body" class="divide-y divide-stone-200/80 bg-white">
+                <!-- Diisi dinamis -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast-box" class="fixed bottom-4 right-4 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-emerald-950 text-white px-4 py-2.5 rounded-xl shadow-lg border border-emerald-700 flex items-center gap-2 text-xs sm:text-sm font-medium">
+      <i data-lucide="sparkles" class="w-4 h-4 text-amber-300 shrink-0"></i>
+      <span id="toast-message">Notifikasi</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. KATALOG METADATA SURAH (PERSIAPAN 30 JUZ - DI GITHUB: data/index-surah.js)
+    // =========================================================================
+    // Setiap surah merujuk ke file eksternal: data/{file}
+    // Saat Anda menambah file baru di folder GitHub `data/`, cukup ubah `ready: true`.
+    window.QURAN_REGISTRY = window.QURAN_REGISTRY || {};
+
+    const SURAH_CATALOG = [
+      { number: 1,   name: "Al-Fātiḥah",   arabic: "الفاتحة",  juz: "Juz 1",     totalAyah: 7,   file: "data/001-al-fatihah.js", ready: true },
+      { number: 2,   name: "Al-Baqarah",   arabic: "البقرة",   juz: "Juz 1–3",   totalAyah: 286, file: "data/002-al-baqarah.js", ready: false },
+      { number: 36,  name: "Yāsīn",        arabic: "يس",       juz: "Juz 22–23", totalAyah: 83,  file: "data/036-yasin.js",      ready: false },
+      { number: 55,  name: "Ar-Raḥmān",    arabic: "الرحمن",   juz: "Juz 27",    totalAyah: 78,  file: "data/055-ar-rahman.js",  ready: false },
+      { number: 56,  name: "Al-Wāqi'ah",   arabic: "الواقعة",  juz: "Juz 27",    totalAyah: 96,  file: "data/056-al-waqiah.js",  ready: true },
+      { number: 67,  name: "Al-Mulk",      arabic: "الملك",    juz: "Juz 29",    totalAyah: 30,  file: "data/067-al-mulk.js",    ready: true },
+      { number: 78,  name: "An-Naba'",     arabic: "النبأ",    juz: "Juz 30",    totalAyah: 40,  file: "data/078-an-naba.js",    ready: false },
+      { number: 112, name: "Al-Ikhlāṣ",    arabic: "الإخلاص",  juz: "Juz 30",    totalAyah: 4,   file: "data/112-al-ikhlas.js",  ready: false },
+      { number: 113, name: "Al-Falaq",     arabic: "الفلق",    juz: "Juz 30",    totalAyah: 5,   file: "data/113-al-falaq.js",   ready: false },
+      { number: 114, name: "An-Nās",       arabic: "الناس",    juz: "Juz 30",    totalAyah: 6,   file: "data/114-an-nas.js",     ready: false }
+    ];
+
+    // =========================================================================
+    // 2. DATA BAWAAN (FALLBACK IN-MEMORY UNTUK PREVIEW + TEMPLATE FILE MODULAR)
+    // =========================================================================
+    // Di repositori GitHub Pages, isi masing-masing surah disimpan di file terpisah:
+    // - data/001-al-fatihah.js -> window.QURAN_REGISTRY[1] = [ ... ];
+    // - data/056-al-waqiah.js  -> window.QURAN_REGISTRY[56] = [ ... ];
+    // - data/067-al-mulk.js    -> window.QURAN_REGISTRY[67] = [ ... ];
+    window.QURAN_REGISTRY[1] = [
+      {
+        ayah: 1,
+        topic: "Basmalah: Memulai dengan Nama Allah",
+        translit: "Bismillāhir-raḥmānir-raḥīm",
+        translation: "Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.",
+        tip: "Setiap kata dalam Basmalah adalah fondasi akidah: memohon pertolongan Allah yang rahmat-Nya meliputi seluruh makhluk.",
+        tafsir: "Aku memulai bacaan Al-Qur'an ini dengan menyebut nama Allah semata, memohon keberkahan dan pertolongan-Nya. Allah adalah Tuhan yang berhak disembah, Ar-Rahman (Yang memiliki rahmat sangat luas bagi seluruh makhluk), dan Ar-Rahim (Yang mencurahkan rahmat khusus bagi orang-orang beriman).",
+        tadabbur: "Biasakan mengawali setiap amal baik dengan Basmalah agar pekerjaan bernilai ibadah dan diberkahi Allah.",
+        words: [
+          { arab: "بِسْمِ", colored: "بِسْمِ", latin: "Bismi", arti: "Dengan nama", roleTag: "Jar Majrur", nahwu: "بِ (huruf jar) + اسْمِ (majrur dengan kasrah, sekaligus mudhaf).", sharaf: "Akar kata: س - م - و (tinggi/tanda)." },
+          { arab: "اللَّهِ", colored: '<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">اللَّهِ</span>', latin: "Allāhi", arti: "Allah", roleTag: "Mudhaf Ilaih (Lafzhul Jalalah)", nahwu: "Mudhaf ilaih yang dimajrurkan dengan kasrah. Lam pada lafaz Allah dibaca tipis (Tarqiq) karena didahului kasrah.", sharaf: "Nama Agung Dzat Allah." },
+          { arab: "الرَّحْمَٰنِ", colored: '<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">الرَّ</span>حْ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">مَٰ</span>نِ', latin: "Ar-Raḥmāni", arti: "Yang Maha Pengasih", roleTag: "Sifat Pertama (Na'at)", nahwu: "Na'at (sifat) bagi lafaz Allah, ikut majrur dengan kasrah.", sharaf: "Akar kata: ر - ح - م (kasih sayang). Pola: فَعْلَانُ (menunjukkan keluasan sifat)." },
+          { arab: "الرَّحِيمِ", colored: '<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">الرَّ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">حِيمِ</span>', latin: "Ar-Raḥīm", arti: "Yang Maha Penyayang", roleTag: "Sifat Kedua (Na'at)", nahwu: "Na'at kedua bagi lafaz Allah, majrur dengan kasrah.", sharaf: "Akar kata: ر - ح - م. Pola: فَعِيلٌ (menunjukkan sifat yang melekat tetap)." }
+        ],
+        tajwid: [
+          { rule: "Lam Jalalah Tarqiq (Tipis)", color: "sky", snippet: "بِسْمِ اللَّهِ", desc: "Huruf Lam pada lafaz Allah didahului harakat kasrah (مِ), sehingga dibaca tipis." },
+          { rule: "Alif Lam Syamsiyah", color: "purple", snippet: "الرَّحْمَٰنِ / الرَّحِيمِ", desc: "Alif lam bertemu huruf Ra' (ر), lam melebur langsung ke Ra' bertasydid." },
+          { rule: "Mad 'Aridh Lissukun", color: "rose", snippet: "الرَّحِيمِ", desc: "Ya' sukun setelah Ha' bertemu Mim yang diwaqafkan di akhir ayat (2, 4, atau 6 harakat)." }
+        ]
+      },
+      {
+        ayah: 2,
+        topic: "Segala Puji Hanya Milik Allah",
+        translit: "Al-ḥamdu lillāhi rabbil-'ālamīn",
+        translation: "Segala puji bagi Allah, Tuhan seluruh alam,",
+        tip: "Alif Lam pada الْحَمْدُ bermakna cakupan menyeluruh: segala bentuk pujian sempurna hanyalah milik Allah.",
+        tafsir: "Segala jenis pujian yang sempurna hanya milik Allah semata, karena Dialah Pencipta, Pemelihara, Pengatur, dan Pemberi nikmat bagi seluruh alam semesta.",
+        tadabbur: "Saat mendapat nikmat, kembalikan pujian kepada Allah; saat diuji, tetaplah memuji-Nya atas hikmah di balik ketetapan-Nya.",
+        words: [
+          { arab: "الْحَمْدُ", colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span>حَمْدُ', latin: "Al-Ḥamdu", arti: "Segala puji", roleTag: "Pokok Kalimat (Mubtada')", nahwu: "Mubtada' (subjek kalimat nominal), hukumnya Marfu' dengan tanda Dhammah.", sharaf: "Akar kata: ح - م - د (memuji). Pola mashdar: فَعْلٌ." },
+          { arab: "لِلَّهِ", colored: "لِلَّهِ", latin: "Lillāhi", arti: "bagi/milik Allah", roleTag: "Predikat (Khabar Jar-Majrur)", nahwu: "لِ (huruf jar) + اللَّهِ (majrur), menempati posisi Khabar dari الْحَمْدُ.", sharaf: "Lafzhul Jalalah didahului huruf jar Lam." },
+          { arab: "رَبِّ", colored: "رَبِّ", latin: "Rabbi", arti: "Tuhan (Pemelihara)", roleTag: "Badal / Na'at", nahwu: "Badal (pengganti/penjelas) bagi lafaz Allah, ikut majrur dengan kasrah, sekaligus mudhaf.", sharaf: "Akar kata: ر - ب - ب (mengurus/memelihara)." },
+          { arab: "الْعَالَمِينَ", colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">عَا</span>لَ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">مِينَ</span>', latin: "Al-'Ālamīn", arti: "seluruh alam", roleTag: "Mudhaf Ilaih", nahwu: "Mudhaf ilaih, majrur dengan tanda huruf Ya' (ي) karena mulhaq jamak mudzakkar salim.", sharaf: "Akar kata: ع - ل - م (tanda/alam ciptaan)." }
+        ],
+        tajwid: [
+          { rule: "Alif Lam Qamariyah", color: "sky", snippet: "الْحَمْدُ / الْعَالَمِينَ", desc: "Alif lam bertemu Ha' (ح) dan 'Ain (ع), dibaca jelas." },
+          { rule: "Mad 'Aridh Lissukun", color: "rose", snippet: "الْعَالَمِينَ", desc: "Ya' sukun setelah Mim bertemu Nun yang diwaqafkan (2, 4, atau 6 harakat)." }
+        ]
+      }
+    ];
+
+    window.QURAN_REGISTRY[67] = [
+      {
+        ayah: 1,
+        topic: "Mahasuci Allah Pemilik Segala Kerajaan",
+        translit: "Tabārakal-ladzī biyadihil-mulku wa huwa 'alā kulli syai'in qadīr",
+        translation: "Mahasuci Allah yang menguasai (segala) kerajaan, dan Dia Mahakuasa atas segala sesuatu.",
+        tip: "Ayat pembuka Surah Al-Mulk (30 ayat) yang menanamkan kesadaran bahwa seluruh kekuasaan alam semesta berada di genggaman Allah.",
+        tafsir: "Mahaberkah dan Mahaagung Allah yang di tangan-Nya segala kekuasaan langit dan bumi; Dia memuliakan dan merendahkan siapa saja yang Dia kehendaki, serta Mahakuasa melakukan segala sesuatu tanpa ada yang mampu menghalangi.",
+        tadabbur: "Kekuasaan manusia hanyalah titipan sementara; sandarkan harapan hanya kepada Pemilik Kerajaan yang sejati.",
+        words: [
+          { arab: "تَبَارَكَ", colored: 'تَ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">بَا</span>رَكَ', latin: "Tabāraka", arti: "Mahasuci / Mahaberkah", roleTag: "Kata Kerja (Fi'il Madhi)", nahwu: "Fi'il Madhi Mabni Fathah yang khusus dipakai untuk mengagungkan Allah.", sharaf: "Akar kata: ب - ر - ك (berkah/tetap). Pola: تَفَاعَلَ." },
+          { arab: "الَّذِي", colored: '<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">الَّ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ذِي</span>', latin: "Alladzī", arti: "Yang", roleTag: "Subjek (Fa'il Isim Maushul)", nahwu: "Isim Maushul (kata sambung) berkedudukan sebagai Fa'il dari تَبَارَكَ.", sharaf: "Isim Mabni." },
+          { arab: "بِيَدِهِ", colored: "بِيَدِهِ", latin: "Biyadihi", arti: "di tangan-Nya (kekuasaan-Nya)", roleTag: "Jar Majrur", nahwu: "بِ (huruf jar) + يَدِ (majrur) + هِ (dhomir kembali kepada Allah).", sharaf: "Akar kata: ي - د - ي." },
+          { arab: "الْمُلْكُ", colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span>مُلْكُ', latin: "Al-Mulku", arti: "segala kerajaan", roleTag: "Mubtada' Muakhkhar", nahwu: "Mubtada' yang diakhirkan, Marfu' dengan Dhammah.", sharaf: "Akar kata: م - ل - ك (menguasai)." },
+          { arab: "وَهُوَ", colored: "وَهُوَ", latin: "Wa huwa", arti: "dan Dia", roleTag: "Mubtada'", nahwu: "وَ (dan) + هُوَ (dhomir munfashil sebagai Mubtada').", sharaf: "Isim Dhomir." },
+          { arab: "عَلَىٰ", colored: 'عَ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">لَىٰ</span>', latin: "'Alā", arti: "atas", roleTag: "Huruf Jar", nahwu: "Huruf jar Mabni Sukun.", sharaf: "Huruf Ma'ani." },
+          { arab: "كُلِّ", colored: "كُلِّ", latin: "Kulli", arti: "segala", roleTag: "Isim Majrur & Mudhaf", nahwu: "Majrur oleh عَلَىٰ dengan kasrah.", sharaf: "Akar kata: ك - ل - ل." },
+          { arab: "شَيْءٍ", colored: 'شَ<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">يْ</span><span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">ءٍ</span>', latin: "Syai'in", arti: "sesuatu", roleTag: "Mudhaf Ilaih", nahwu: "Mudhaf ilaih, majrur dengan kasratain.", sharaf: "Akar kata: ش - ي - أ." },
+          { arab: "قَدِيرٌ", colored: 'قَ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">دِيرٌ</span>', latin: "Qadīr", arti: "Mahakuasa", roleTag: "Predikat (Khabar)", nahwu: "Khabar dari هُوَ, Marfu' dengan Dhammatain.", sharaf: "Akar kata: ق - د - ر (kuasa). Pola: فَعِيلٌ." }
+        ],
+        tajwid: [
+          { rule: "Ikhfa' Haqiqi", color: "amber", snippet: "شَيْءٍ قَدِيرٌ", desc: "Tanwin kasrah (ءٍ) bertemu huruf Qaf (ق). Dibaca samar menuju bunyi 'q' disertai dengung 2 harakat." },
+          { rule: "Mad 'Aridh Lissukun", color: "rose", snippet: "قَدِيرٌ", desc: "Ya' sukun setelah Dal bertemu Ra' yang diwaqafkan di akhir ayat (2, 4, atau 6 harakat)." }
+        ]
+      }
+    ];
+
+    // Data Surah Al-Waqi'ah Ayat 1-16
+    window.QURAN_REGISTRY[56] = [
+      {
+        ayah: 1,
+        topic: "Kepastian Terjadinya Kiamat",
+        translit: "Idzā waqa'atil-wāqi'ah",
+        translation: "Apabila terjadi hari Kiamat,",
+        tip: "Kata وَقَعَتِ dan الْوَاقِعَةُ berasal dari satu akar kata (و - ق - ع) sehingga bunyi dan maknanya saling mengunci: 'Apabila telah terjadi peristiwa yang pasti terjadi'.",
+        tafsir: "Allah memulai Surah Al-Waqi'ah dengan menegaskan kepastian datangnya hari Kiamat (Al-Waqi'ah—peristiwa besar yang pasti terjadi). Penggunaan kata 'idza' (apabila) dan kata kerja lampau 'waqa'at' menunjukkan bahwa kedatangan hari perhitungan itu merupakan ketetapan mutlak yang waktunya kian mendekat.",
+        tadabbur: "Keyakinan bahwa Kiamat pasti terjadi membuat seorang mukmin tidak terlena oleh dunia dan lebih bersungguh-sungguh menyiapkan bekal amal saleh.",
+        words: [
+          {
+            arab: "إِذَا",
+            colored: 'إِ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ذَا</span>',
+            latin: "Idzā",
+            arti: "Apabila / ketika",
+            roleTag: "Keterangan Waktu Bersyarat",
+            nahwu: "Zharaf Zaman (keterangan waktu) yang mengandung makna syarat untuk masa depan yang pasti datang. Hukumnya Mabni Sukun (harakat akhirnya selalu tetap).",
+            sharaf: "Isim Mabni (kata tugas baku yang tidak mengalami perubahan bentuk/tashrif)."
+          },
+          {
+            arab: "وَقَعَتِ",
+            colored: 'وَقَعَ<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">تِ</span>',
+            latin: "Waqa'at(i)",
+            arti: "telah terjadi",
+            roleTag: "Kata Kerja (Fi'il Madhi)",
+            nahwu: "Fi'il Madhi (kata kerja lampau) bermakna masa depan karena didahului إِذَا—memberi kesan kejadian itu sudah pasti tak terelakkan. Huruf تْ (Ta' Ta'nits) diberi kasrah (تِ) agar mudah disambung (washal) ke huruf sukun kata berikutnya.",
+            sharaf: "Akar kata: و - ق - ع (jatuh/terjadi). Pola dasar (Wazan): فَعَلَ (fa'ala) → وَقَعَ, lalu ditambah تْ penanda pelaku perempuan (muannats)."
+          },
+          {
+            arab: "الْوَاقِعَةُ",
+            colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">وَا</span>قِعَ<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">ةُ</span>',
+            latin: "Al-Wāqi'ah",
+            arti: "hari Kiamat (peristiwa yang pasti terjadi)",
+            roleTag: "Subjek / Pelaku (Fa'il)",
+            nahwu: "Fa'il (subjek/pelaku dari kata kerja وَقَعَتْ). Karena menjadi subjek, hukumnya Marfu' dengan tanda Dhammah (ـُ) di akhir kata.",
+            sharaf: "Akar kata: و - ق - ع. Pola Isim Fa'il (pelaku): فَاعِلٌ → وَاقِعٌ, ditambah ة (Ta' Marbuthah) menjadi وَاقِعَةٌ (peristiwa besar)."
+          }
+        ],
+        tajwid: [
+          { rule: "Mad Thabi'i (Mad Asli)", color: "rose", snippet: "إِذَا", desc: "Alif mati didahului huruf Dzal berharakat fathah. Dibaca panjang tepat 2 harakat." },
+          { rule: "Kasrah 'Aridhah (Iltiqa'us Sakinain)", color: "amber", snippet: "وَقَعَتِ الْـ", desc: "Asalnya huruf Ta' sukun (وَقَعَتْ), dikasrahkan menjadi (تِ) agar tidak bertemu dua sukun saat disambung ke Alif Lam." },
+          { rule: "Alif Lam Qamariyah", color: "sky", snippet: "الْوَاقِعَةُ", desc: "Alif lam bertemu huruf Wau (و). Huruf Lam dibaca jelas/terang." },
+          { rule: "Mad Thabi'i & Waqaf Ta' Marbuthah", color: "rose", snippet: "الْوَاقِعَةُ", desc: "Pada وَاقِعَةُ terdapat Mad Thabi'i 2 harakat (وَا). Jika berhenti (waqaf) di akhir ayat, huruf ة berubah bunyi menjadi Ha' sukun (Al-Wāqi'ah)." }
+        ]
+      },
+      {
+        ayah: 2,
+        topic: "Tidak Ada yang Dapat Mendustakan Kiamat",
+        translit: "Laisa liwaq'atihā kādzibah",
+        translation: "tidak ada seorang pun yang dapat mendustakan terjadinya.",
+        tip: "Ayat 2 menyambung akar kata ayat 1: لِوَقْعَتِهَا (terjadinya) berasal dari و - ق - ع. Begitu Kiamat tiba, tak ada satu jiwa pun bisa menyangkalnya.",
+        tafsir: "Ketika hari Kiamat itu benar-benar terjadi, tidak ada satu pun jiwa yang mampu mendustakan, mengingkari, atau menolak kedatangannya. Semua orang yang dahulu meragukan hari kebangkitan akan menyaksikan kebenarannya secara langsung dengan mata kepala mereka sendiri.",
+        tadabbur: "Jangan menunda taubat hingga kebenaran terlihat jelas di akhirat, karena pada saat itu pengakuan tidak lagi bermanfaat bagi orang yang lalai.",
+        words: [
+          {
+            arab: "لَيْسَ",
+            colored: "لَيْسَ",
+            latin: "Laisa",
+            arti: "Tidak ada / bukanlah",
+            roleTag: "Kata Kerja Penafi (Fi'il Naqish)",
+            nahwu: "Fi'il Madhi Naqish (saudara Kāna) yang berfungsi meniadakan. Tugasnya merafa'kan isim-nya (كَاذِبَةٌ) dan menashabkan khabar-nya (لِوَقْعَتِهَا).",
+            sharaf: "Fi'il Jamid (kata kerja beku yang hanya punya bentuk madhi dan tidak ditashrif)."
+          },
+          {
+            arab: "لِوَقْعَتِهَا",
+            colored: 'لِ<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">وَقْ</span>عَتِ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">هَا</span>',
+            latin: "Liwaq'atihā",
+            arti: "bagi terjadinya (Kiamat itu)",
+            roleTag: "Keterangan Tambahan (Jar Majrur)",
+            nahwu: "Susunan Jar-Majrur (لِ huruf jar + وَقْعَةِ majrur dengan kasrah) yang menduduki posisi Khabar Laisa yang didahulukan. Kata هَا adalah Dhomir (kata ganti) kembali ke الْوَاقِعَةُ.",
+            sharaf: "Akar kata: و - ق - ع. Pola Mashdar Marrah (sekali kejadian): فَعْلَةٌ → وَقْعَةٌ (satu kali kejadian dahsyat)."
+          },
+          {
+            arab: "كَاذِبَةٌ",
+            colored: '<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">كَا</span>ذِبَ<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">ةٌ</span>',
+            latin: "Kādzibah",
+            arti: "jiwa yang mendustakan / penyangkalan",
+            roleTag: "Subjek Laysa (Ism Laysa)",
+            nahwu: "Isim Laisa yang diakhirkan (Muakhkhar). Hukumnya Marfu' dengan tanda Dhammatain (ـٌ).",
+            sharaf: "Akar kata: ك - ذ - ب (dusta). Pola Isim Fa'il: فَاعِلَةٌ → كَاذِبَةٌ (pihak/jiwa yang mendustakan)."
+          }
+        ],
+        tajwid: [
+          { rule: "Harf Lin (Mad Layyin)", color: "sky", snippet: "لَيْسَ", desc: "Ya' sukun didahului fathah. Dibaca lunak dan lembut tanpa dipanjangkan berlebih saat washal." },
+          { rule: "Qalqalah Sughra", color: "sky", snippet: "لِوَقْعَتِهَا", desc: "Huruf Qaf (قْ) berharakat sukun asli di tengah kata. Dipantulkan ringan." },
+          { rule: "Mad Thabi'i", color: "rose", snippet: "ـهَا / كَا", desc: "Alif mati setelah Ha' dan Kaf dibaca panjang 2 harakat." },
+          { rule: "Waqaf Ta' Marbuthah", color: "amber", snippet: "كَاذِبَةٌ", desc: "Jika berhenti di akhir ayat, tanwin dhammah pada ة berubah menjadi bunyi Ha' sukun (Kādzibah)." }
+        ]
+      },
+      {
+        ayah: 3,
+        topic: "Kiamat Merendahkan dan Meninggikan Derajat",
+        translit: "Khāfiḍatur rāfi'ah",
+        translation: "(Kejadian itu) merendahkan (satu golongan) dan meninggikan (golongan yang lain).",
+        tip: "Dua kata antonim berpola kembar (فَاعِلَةٌ): Khāfiḍah (merendahkan) dan Rāfi'ah (meninggikan).",
+        tafsir: "Peristiwa Kiamat akan membalikkan ukuran kemuliaan duniawi: ia merendahkan dan menghinakan golongan orang-orang kafir serta para pendurhaka yang dahulu sombong di dunia, dan sebaliknya meninggikan derajat orang-orang yang beriman dan taat kepada Allah menuju surga.",
+        tadabbur: "Kemuliaan sejati bukan pada pangkat atau harta di dunia, melainkan pada ketaatan yang akan mengangkat derajat kita di hadapan Allah pada hari Kiamat.",
+        words: [
+          {
+            arab: "خَافِضَةٌ",
+            colored: '<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">خَا</span>فِضَ<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">ةٌ</span>',
+            latin: "Khāfiḍatun",
+            arti: "(Ia) merendahkan",
+            roleTag: "Predikat Pertama (Khabar)",
+            nahwu: "Khabar dari Mubtada' yang disembunyikan (تقديره: هِيَ خَافِضَةٌ = Ia merendahkan). Hukumnya Marfu' dengan Dhammatain.",
+            sharaf: "Akar kata: خ - ف - ض (rendah/turun). Pola Isim Fa'il: فَاعِلَةٌ → خَافِضَةٌ."
+          },
+          {
+            arab: "رَافِعَةٌ",
+            colored: '<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">رَ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ا</span>فِعَ<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">ةٌ</span>',
+            latin: "Rāfi'ah",
+            arti: "(dan) meninggikan",
+            roleTag: "Predikat Kedua (Khabar Tsani)",
+            nahwu: "Khabar kedua yang juga Marfu' dengan Dhammatain.",
+            sharaf: "Akar kata: ر - ف - ع (tinggi/angkat). Pola Isim Fa'il: فَاعِلَةٌ → رَافِعَةٌ."
+          }
+        ],
+        tajwid: [
+          { rule: "Mad Thabi'i", color: "rose", snippet: "خَا / رَا", desc: "Alif mati setelah huruf Kha' dan Ra' dibaca panjang 2 harakat." },
+          { rule: "Idgham Bilaghunnah", color: "purple", snippet: "خَافِضَةٌ رَافِعَةٌ", desc: "Tanwin dhammah (ـٌ) pada huruf Ta' bertemu huruf Ra' (ر). Bunyi 'n' melebur penuh ke huruf Ra' tanpa dengung (Khāfiḍatur-rāfi'ah)." },
+          { rule: "Waqaf Ta' Marbuthah", color: "amber", snippet: "رَافِعَةٌ", desc: "Berhenti pada ة dibaca menjadi Ha' sukun (Rāfi'ah)." }
+        ]
+      },
+      {
+        ayah: 4,
+        topic: "Guncangan Bumi yang Dahsyat",
+        translit: "Idzā rujjatil-arḍu rajjā",
+        translation: "Apabila bumi diguncangkan sedahsyat-dahsyatnya,",
+        tip: "Pengulangan akar kata ر - ج - ج pada رُجَّتِ dan رَجًّا berfungsi menguatkan makna guncangan yang luar biasa dahsyat.",
+        tafsir: "Ayat ini merinci tanda-tanda dimulainya Kiamat, yaitu ketika seluruh permukaan bumi diguncangkan dan digetarkan dengan guncangan yang sangat hebat hingga meruntuhkan segala bangunan dan peradaban di atasnya.",
+        tadabbur: "Bumi yang terasa kokoh kita pijak setiap hari pun tunduk sepenuhnya pada perintah Allah; tak ada tempat bersandar selain kepada-Nya.",
+        words: [
+          {
+            arab: "إِذَا",
+            colored: 'إِ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ذَا</span>',
+            latin: "Idzā",
+            arti: "Apabila",
+            roleTag: "Keterangan Waktu Syarat",
+            nahwu: "Zharaf Zaman (keterangan waktu syarat) Mabni Sukun.",
+            sharaf: "Isim Mabni (tidak berubah bentuk)."
+          },
+          {
+            arab: "رُجَّتِ",
+            colored: 'رُجَّ<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">تِ</span>',
+            latin: "Rujjat(i)",
+            arti: "diguncangkan",
+            roleTag: "Kata Kerja Pasif (Fi'il Majhul)",
+            nahwu: "Fi'il Madhi Majhul (kata kerja pasif: 'diguncangkan'). Huruf تْ dikasrahkan karena bertemu Alif Lam sukun.",
+            sharaf: "Akar kata: ر - ج - ج (guncang). Pola Pasif (Majhul): فُعِلَ → رُجَّ (huruf Jim bertasydid karena dua Jim bertemu)."
+          },
+          {
+            arab: "الْأَرْضُ",
+            colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span>أَرْضُ',
+            latin: "Al-Arḍu",
+            arti: "bumi",
+            roleTag: "Pengganti Subjek (Na'ibul Fa'il)",
+            nahwu: "Na'ibul Fa'il (pengganti subjek pada kalimat pasif 'bumi diguncangkan'). Hukumnya Marfu' dengan Dhammah.",
+            sharaf: "Isim Jamid (kata benda asli yang tidak diturunkan dari kata kerja)."
+          },
+          {
+            arab: "رَجًّا",
+            colored: 'رَجًّ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ا</span>',
+            latin: "Rajjā",
+            arti: "dengan guncangan yang dahsyat",
+            roleTag: "Objek Penegas (Maf'ul Muthlaq)",
+            nahwu: "Maf'ul Muthlaq (objek penegas dari kata kerja رُجَّتْ, bermakna 'sedahsyat-dahsyatnya'). Hukumnya Manshub dengan Fathatain.",
+            sharaf: "Akar kata: ر - ج - ج. Pola Mashdar: فَعْلًا → رَجًّا."
+          }
+        ],
+        tajwid: [
+          { rule: "Alif Lam Qamariyah", color: "sky", snippet: "الْأَرْضُ", desc: "Alif lam bertemu Hamzah (أ). Lam dibaca sukun dengan jelas." },
+          { rule: "Mad 'Iwadh (Saat Waqaf)", color: "rose", snippet: "رَجًّا", desc: "Tanwin fathah (ـً) di akhir ayat saat berhenti (waqaf) diganti menjadi bacaan mad panjang 2 harakat (Rajjā)." }
+        ]
+      },
+      {
+        ayah: 5,
+        topic: "Gunung-Gunung Dihancurkan Sehancur-hancurnya",
+        translit: "Wa bussatil-jibālu bassā",
+        translation: "dan gunung-gunung dihancurluluhkan sehancur-hancurnya,",
+        tip: "Pola ayat 5 persis kembar dengan ayat 4: Fi'il Pasif + Na'ibul Fa'il + Maf'ul Muthlaq.",
+        tafsir: "Bersamaan dengan guncangan bumi, gunung-gunung yang besar dan kokoh dihancurluluhkan hingga lumat seperti adonan tepung yang halus.",
+        tadabbur: "Jika gunung-gunung yang begitu kokoh saja hancur lebur pada hari Kiamat, maka kesombongan manusia tidak memiliki arti apa-apa.",
+        words: [
+          {
+            arab: "وَبُسَّتِ",
+            colored: 'وَبُسَّ<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">تِ</span>',
+            latin: "Wa bussat(i)",
+            arti: "dan dihancurluluhkan",
+            roleTag: "Kata Kerja Pasif",
+            nahwu: "و (huruf athaf/penyambung 'dan') + بُسَّتْ (Fi'il Madhi Majhul/pasif). Kasrah pada تِ karena washal ke Alif Lam.",
+            sharaf: "Akar kata: ب - س - س (menghancurkan hingga jadi tepung/debu). Pola Pasif: فُعِلَ → بُسَّ."
+          },
+          {
+            arab: "الْجِبَالُ",
+            colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span>جِ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">بَا</span>لُ',
+            latin: "Al-Jibālu",
+            arti: "gunung-gunung",
+            roleTag: "Pengganti Subjek (Na'ibul Fa'il)",
+            nahwu: "Na'ibul Fa'il (pengganti subjek dari kata kerja pasif بُسَّتْ). Marfu' dengan Dhammah.",
+            sharaf: "Bentuk jamak (Jamak Taksir) dari kata tunggal جَبَلٌ (Jabal = gunung), akar kata ج - ب - ل."
+          },
+          {
+            arab: "بَسًّا",
+            colored: 'بَسًّ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ا</span>',
+            latin: "Bassā",
+            arti: "sehancur-hancurnya",
+            roleTag: "Objek Penegas (Maf'ul Muthlaq)",
+            nahwu: "Maf'ul Muthlaq (penegas makna kata kerja بُسَّتْ). Manshub dengan Fathatain.",
+            sharaf: "Akar kata: ب - س - س. Pola Mashdar: فَعْلًا → بَسًّا."
+          }
+        ],
+        tajwid: [
+          { rule: "Alif Lam Qamariyah", color: "sky", snippet: "الْجِبَالُ", desc: "Alif lam bertemu huruf Jim (ج). Lam dibaca jelas." },
+          { rule: "Mad Thabi'i", color: "rose", snippet: "الْجِبَالُ", desc: "Alif mati setelah huruf Ba' dibaca 2 harakat." },
+          { rule: "Mad 'Iwadh", color: "rose", snippet: "بَسًّا", desc: "Tanwin fathah di akhir ayat saat waqaf dibaca panjang 2 harakat (Bassā)." }
+        ]
+      },
+      {
+        ayah: 6,
+        topic: "Gunung Menjadi Debu yang Beterbangan",
+        translit: "Fakānat habā'am mumbatstsā",
+        translation: "maka jadilah ia debu yang beterbangan,",
+        tip: "Ayat 6 diawali huruf ف (maka) sebagai hasil langsung dari hancurnya gunung-gunung di ayat 5.",
+        tafsir: "Setelah gunung-gunung itu hancur lumat, wujudnya berubah menjadi partikel-partikel debu yang sangat ringan dan beterbangan tertiup angin ke segala penjuru, tak menyisakan bentuk aslinya.",
+        tadabbur: "Segala kemegahan fisik dunia bersifat sementara; hanya amal saleh yang ikhlas yang akan kekal menemani manusia.",
+        words: [
+          {
+            arab: "فَكَانَتْ",
+            colored: 'فَ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">كَا</span>نَتْ',
+            latin: "Fakānat",
+            arti: "maka jadilah ia (gunung-gunung itu)",
+            roleTag: "Kata Kerja Penghubung (Fi'il Naqish)",
+            nahwu: "فَ (huruf sambung akibat 'maka') + كَانَتْ (Fi'il Madhi Naqish). Isim-nya tersembunyi (هِيَ = kembali ke الْجِبَالُ).",
+            sharaf: "Akar kata: ك - و - ن (ada/menjadi). Pola: فَعَلَ → كَانَ + تْ (penanda muannats)."
+          },
+          {
+            arab: "هَبَاءً",
+            colored: 'هَ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">بَا</span><span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">ءً</span>',
+            latin: "Habā'am",
+            arti: "debu (partikel halus)",
+            roleTag: "Pelengkap Kāna (Khabar Kāna)",
+            nahwu: "Khabar Kāna (pelengkap dari كَانَتْ). Hukumnya Manshub dengan Fathatain.",
+            sharaf: "Akar kata: ه - ب - و (debu halus yang terlihat di cahaya matahari)."
+          },
+          {
+            arab: "مُنْبَثًّا",
+            colored: '<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">مُنْبَ</span>ثًّ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ا</span>',
+            latin: "Mumbatstsā",
+            arti: "yang beterbangan / berhamburan",
+            roleTag: "Kata Sifat (Na'at)",
+            nahwu: "Na'at (kata sifat) bagi هَبَاءً. Karena هَبَاءً berharakat Manshub, maka sifatnya ikut Manshub.",
+            sharaf: "Akar kata: ب - ث - ث (tersebar/berhamburan). Pola Isim Fa'il dari اِنْفَعَلَ → مُنْفَعِلٌ → مُنْبَثٌّ."
+          }
+        ],
+        tajwid: [
+          { rule: "Mad Wajib Muttashil", color: "rose", snippet: "هَبَاءً", desc: "Mad Thabi'i (بَا) bertemu huruf Hamzah (ء) dalam satu kata. Dibaca panjang 4 sampai 5 harakat." },
+          { rule: "Idgham Bighunnah", color: "purple", snippet: "هَبَاءً مُنْبَثًّا", desc: "Tanwin fathah (ءً) bertemu huruf Mim (م). Dilebur disertai dengung 2 harakat (Habā'am-mumbatstsā)." },
+          { rule: "Iqlab", color: "amber", snippet: "مُنْبَثًّا", desc: "Nun sukun (نْ) bertemu huruf Ba' (ب). Bunyi 'n' berubah menjadi 'm' disertai dengung (Mumbatstsā)." },
+          { rule: "Mad 'Iwadh", color: "rose", snippet: "مُنْبَثًّا", desc: "Tanwin fathah saat waqaf di akhir ayat dibaca panjang 2 harakat." }
+        ]
+      },
+      {
+        ayah: 7,
+        topic: "Manusia Terbagi Menjadi Tiga Golongan",
+        translit: "Wa kuntum azwājan tsalātsah",
+        translation: "dan kamu menjadi tiga golongan,",
+        tip: "Ayat 7 menjadi jembatan peralihan dari peristiwa alam (ayat 1–6) ke pembagian 3 golongan manusia (ayat 8–10).",
+        tafsir: "Pada hari pembalasan itu, seluruh umat manusia tidak lagi dikelompokkan berdasarkan suku, bangsa, atau kekayaan, melainkan terbagi menjadi tiga golongan besar sesuai dengan iman dan amal mereka selama di dunia.",
+        tadabbur: "Saat membaca ayat ini, tanyakan pada diri sendiri: di barisan golongan manakah kita sedang melangkah hari ini?",
+        words: [
+          {
+            arab: "وَكُنْتُمْ",
+            colored: 'وَ<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">كُنْتُ</span>مْ',
+            latin: "Wa kuntum",
+            arti: "dan kamu sekalian menjadi",
+            roleTag: "Fi'il Naqish + Subjek",
+            nahwu: "وَ (dan) + كُنْتُمْ (Fi'il Madhi Naqish + تُـمْ sebagai Isim Kāna yang berarti 'kalian').",
+            sharaf: "Akar kata: ك - و - ن. Tashrif untuk jamak laki-laki orang kedua (أَنْتُمْ): كُنْتُمْ."
+          },
+          {
+            arab: "أَزْوَاجًا",
+            colored: 'أَزْ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">وَا</span><span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">جًا</span>',
+            latin: "Azwājan",
+            arti: "golongan-golongan / kelompok",
+            roleTag: "Pelengkap Kāna (Khabar Kāna)",
+            nahwu: "Khabar Kāna (pelengkap dari 'kalian menjadi...'). Hukumnya Manshub dengan Fathatain.",
+            sharaf: "Jamak Taksir dari kata زَوْجٌ (Zauj = pasangan/jenis/golongan), akar kata ز - و - ج."
+          },
+          {
+            arab: "ثَلَاثَةً",
+            colored: 'ثَ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">لَا</span>ثَ<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">ةً</span>',
+            latin: "Tsalātsah",
+            arti: "tiga",
+            roleTag: "Kata Sifat Bilangan (Na'at)",
+            nahwu: "Na'at (kata sifat/bilangan) untuk أَزْوَاجًا, sehingga ikut Manshub.",
+            sharaf: "Isim 'Adad (kata bilangan) dari akar kata ث - ل - ث."
+          }
+        ],
+        tajwid: [
+          { rule: "Ikhfa' Haqiqi", color: "amber", snippet: "وَكُنْتُمْ", desc: "Nun sukun (نْ) bertemu huruf Ta' (ت). Dibaca samar menuju bunyi 't' disertai dengung 2 harakat." },
+          { rule: "Idzhar Syafawi", color: "sky", snippet: "وَكُنْتُمْ أَزْوَاجًا", desc: "Mim sukun (مْ) bertemu huruf Hamzah (أ). Dibaca jelas tanpa dengung." },
+          { rule: "Ikhfa' Haqiqi", color: "amber", snippet: "أَزْوَاجًا ثَلَاثَةً", desc: "Tanwin fathah (جًا) bertemu huruf Tsa' (ث). Dibaca samar disertai dengung 2 harakat." },
+          { rule: "Waqaf Ta' Marbuthah", color: "amber", snippet: "ثَلَاثَةً", desc: "Berhenti pada ة dibaca menjadi Ha' sukun (Tsalātsah)." }
+        ]
+      },
+      {
+        ayah: 8,
+        topic: "Golongan Pertama: Golongan Kanan",
+        translit: "Fa'aṣḥābul-maimanati mā aṣḥābul-maimanah",
+        translation: "yaitu golongan kanan, alangkah mulianya golongan kanan itu,",
+        tip: "Pengulangan frasa أَصْحَابُ الْمَيْمَنَةِ dengan kata tanya مَا berfungsi mengagungkan kemuliaan mereka.",
+        tafsir: "Golongan pertama adalah Ashabul Maimanah (golongan kanan), yaitu orang-orang beriman yang menerima catatan amal mereka dengan tangan kanan. Allah mengagungkan kedudukan mereka dengan ungkapan kekaguman atas betapa mulia dan bahagianya nasib mereka.",
+        tadabbur: "Menjaga shalat, menjauhi dosa besar, dan berbuat baik kepada sesama adalah jalan menuju barisan golongan kanan.",
+        words: [
+          {
+            arab: "فَأَصْحَابُ",
+            colored: 'فَأَصْ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">حَا</span>بُ',
+            latin: "Fa'aṣḥābu",
+            arti: "Maka golongan / pemilik",
+            roleTag: "Pokok Kalimat (Mubtada')",
+            nahwu: "فَ (huruf perinci) + أَصْحَابُ sebagai Mubtada' (pokok kalimat), hukumnya Marfu' dengan Dhammah, sekaligus Mudhaf (disandarkan ke kata setelahnya).",
+            sharaf: "Jamak Taksir dari صَاحِبٌ (teman/golongan), akar kata ص - ح - ب."
+          },
+          {
+            arab: "الْمَيْمَنَةِ",
+            colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span>مَيْمَنَةِ',
+            latin: "Al-Maimanati",
+            arti: "kanan (keberkahan)",
+            roleTag: "Kata Sandaran (Mudhaf Ilaih)",
+            nahwu: "Mudhaf Ilaih (kata sandaran bagi أَصْحَابُ). Hukumnya Majrur dengan tanda Kasrah (ـِ).",
+            sharaf: "Akar kata: ي - م - ن (kanan/berkah). Pola: مَفْعَلَةٌ → مَيْمَنَةٌ."
+          },
+          {
+            arab: "مَا",
+            colored: '<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">مَا</span>',
+            latin: "Mā",
+            arti: "alangkah (mulianya) / apakah",
+            roleTag: "Kata Tanya Pengagungan",
+            nahwu: "Isim Istifham (kata tanya) bermakna Ta'ajjub (kekaguman/pengagungan), berkedudukan sebagai Mubtada' kedua.",
+            sharaf: "Isim Mabni."
+          },
+          {
+            arab: "أَصْحَابُ",
+            colored: 'أَصْ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">حَا</span>بُ',
+            latin: "Aṣḥābu",
+            arti: "golongan",
+            roleTag: "Predikat Kedua (Khabar)",
+            nahwu: "Khabar bagi مَا (Marfu' dengan Dhammah), sekaligus Mudhaf.",
+            sharaf: "Jamak Taksir dari صَاحِبٌ."
+          },
+          {
+            arab: "الْمَيْمَنَةِ",
+            colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span>مَيْمَنَ<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">ةِ</span>',
+            latin: "Al-Maimanah",
+            arti: "kanan itu",
+            roleTag: "Kata Sandaran (Mudhaf Ilaih)",
+            nahwu: "Mudhaf Ilaih, Majrur dengan Kasrah.",
+            sharaf: "Akar kata: ي - م - ن."
+          }
+        ],
+        tajwid: [
+          { rule: "Alif Lam Qamariyah", color: "sky", snippet: "الْمَيْمَنَةِ", desc: "Alif lam bertemu huruf Mim (م). Lam dibaca jelas." },
+          { rule: "Harf Lin", color: "sky", snippet: "الْمَيْمَنَةِ", desc: "Ya' sukun setelah fathah pada مَيْـ dibaca lunak." },
+          { rule: "Mad Thabi'i", color: "rose", snippet: "ـحَا / مَا", desc: "Alif mati dibaca panjang 2 harakat." }
+        ]
+      },
+      {
+        ayah: 9,
+        topic: "Golongan Kedua: Golongan Kiri",
+        translit: "Wa aṣḥābul-masy'amati mā aṣḥābul-masy'amah",
+        translation: "dan golongan kiri, alangkah sengsaranya golongan kiri itu,",
+        tip: "Struktur Nahwu-Sharaf ayat 9 identik dengan ayat 8; hanya lawan katanya berubah dari الْمَيْمَنَةِ menjadi الْمَشْأَمَةِ.",
+        tafsir: "Golongan kedua adalah Ashabul Masy'amah (golongan kiri), yaitu orang-orang kafir dan ingkar yang menerima catatan amal dari arah kiri/belakang. Ungkapan pertanyaan pada ayat ini menggambarkan betapa mengerikan dan sengsaranya nasib mereka.",
+        tadabbur: "Ayat ini menjadi peringatan lembut agar kita menjauhi kesyirikan, kezaliman, dan sikap meremehkan perintah Allah.",
+        words: [
+          {
+            arab: "وَأَصْحَابُ",
+            colored: 'وَأَصْ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">حَا</span>بُ',
+            latin: "Wa aṣḥābu",
+            arti: "Dan golongan",
+            roleTag: "Pokok Kalimat (Mubtada')",
+            nahwu: "وَ (dan) + أَصْحَابُ (Mubtada', Marfu' dengan Dhammah, sekaligus Mudhaf).",
+            sharaf: "Jamak Taksir dari صَاحِبٌ (ص - ح - ب)."
+          },
+          {
+            arab: "الْمَشْأَمَةِ",
+            colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span>مَشْأَمَةِ',
+            latin: "Al-Masy'amati",
+            arti: "kiri (kesialan/kesengsaraan)",
+            roleTag: "Kata Sandaran (Mudhaf Ilaih)",
+            nahwu: "Mudhaf Ilaih, Majrur dengan tanda Kasrah.",
+            sharaf: "Akar kata: ش - أ - م (kiri/sial). Pola: مَفْعَلَةٌ → مَشْأَمَةٌ."
+          },
+          {
+            arab: "مَا",
+            colored: '<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">مَا</span>',
+            latin: "Mā",
+            arti: "alangkah (sengsaranya)",
+            roleTag: "Kata Tanya Kengerian",
+            nahwu: "Isim Istifham bermakna keheranan/kengerian (Mubtada' kedua).",
+            sharaf: "Isim Mabni."
+          },
+          {
+            arab: "أَصْحَابُ",
+            colored: 'أَصْ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">حَا</span>بُ',
+            latin: "Aṣḥābu",
+            arti: "golongan",
+            roleTag: "Predikat Kedua (Khabar)",
+            nahwu: "Khabar dari مَا, Marfu' dengan Dhammah.",
+            sharaf: "Jamak Taksir dari صَاحِبٌ."
+          },
+          {
+            arab: "الْمَشْأَمَةِ",
+            colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span>مَشْأَمَ<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">ةِ</span>',
+            latin: "Al-Masy'amah",
+            arti: "kiri itu",
+            roleTag: "Kata Sandaran (Mudhaf Ilaih)",
+            nahwu: "Mudhaf Ilaih, Majrur dengan Kasrah.",
+            sharaf: "Akar kata: ش - أ - م."
+          }
+        ],
+        tajwid: [
+          { rule: "Alif Lam Qamariyah", color: "sky", snippet: "الْمَشْأَمَةِ", desc: "Alif lam bertemu Mim (م), dibaca jelas." },
+          { rule: "Mad Thabi'i", color: "rose", snippet: "ـحَا / مَا", desc: "Dibaca panjang 2 harakat." },
+          { rule: "Waqaf Ta' Marbuthah", color: "amber", snippet: "الْمَشْأَمَةِ", desc: "Di akhir ayat, kasrah pada ة disukunkan menjadi Ha' sukun (Al-Masy'amah)." }
+        ]
+      },
+      {
+        ayah: 10,
+        topic: "Golongan Ketiga: Orang-Orang Paling Dahulu Beriman",
+        translit: "Was-sābiqūnas-sābiqūn",
+        translation: "dan orang-orang yang paling dahulu (beriman), merekalah yang paling dahulu (masuk surga).",
+        tip: "Pengulangan kata السَّابِقُونَ (subjek dan predikat sama) menegaskan: yang terdepan dalam kebaikan di dunia, merekalah yang terdepan masuk surga.",
+        tafsir: "Golongan ketiga yang paling istimewa adalah As-Sabiqun, yakni para nabi, rasul, dan orang-orang yang bergegas paling depan dalam beriman serta beramal saleh di dunia. Sebagaimana mereka terdepan dalam kebaikan di dunia, mereka pula yang terdepan masuk ke dalam surga.",
+        tadabbur: "Bersegera dalam kebaikan—seperti shalat di awal waktu dan cepat membantu orang lain—adalah ciri golongan As-Sabiqun.",
+        words: [
+          {
+            arab: "وَالسَّابِقُونَ",
+            colored: 'وَ<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">السَّ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ابِقُ</span>ونَ',
+            latin: "Was-sābiqūna",
+            arti: "Dan orang-orang yang paling dahulu (beriman)",
+            roleTag: "Pokok Kalimat (Mubtada')",
+            nahwu: "وَ (dan) + السَّابِقُونَ sebagai Mubtada' (pokok kalimat). Karena Jamak Mudzakkar Salim, tanda Rafa'-nya adalah huruf Wau (و).",
+            sharaf: "Akar kata: س - ب - ق (mendahului). Pola Isim Fa'il Jamak: فَاعِلُونَ → سَابِقُونَ."
+          },
+          {
+            arab: "السَّابِقُونَ",
+            colored: '<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">السَّ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ابِقُ</span>ونَ',
+            latin: "As-Sābiqūn",
+            arti: "merekalah yang paling dahulu (masuk surga)",
+            roleTag: "Predikat (Khabar)",
+            nahwu: "Khabar (predikat) dari Mubtada' pertama. Hukumnya Marfu' dengan tanda huruf Wau (و).",
+            sharaf: "Akar kata: س - ب - ق. Pola: فَاعِلُونَ."
+          }
+        ],
+        tajwid: [
+          { rule: "Alif Lam Syamsiyah", color: "purple", snippet: "وَالسَّابِقُونَ", desc: "Alif lam bertemu huruf Sin (س). Huruf lam tidak dibaca dan langsung melebur ke Sin bertasydid." },
+          { rule: "Mad Thabi'i", color: "rose", snippet: "السَّابِقُونَ", desc: "Alif setelah Sin dan Wau sukun setelah Qaf dibaca 2 harakat (pada kata pertama)." },
+          { rule: "Mad 'Aridh Lissukun", color: "rose", snippet: "السَّابِقُونَ (akhir)", desc: "Mad Thabi'i (قُو) bertemu huruf hidup (نَ) yang disukunkan karena berhenti di akhir ayat. Dibaca 2, 4, atau 6 harakat." }
+        ]
+      },
+      {
+        ayah: 11,
+        topic: "Kedudukan As-Sabiqun: Didekatkan kepada Allah",
+        translit: "Ulā'ikal-muqarrabūn",
+        translation: "Mereka itulah orang-orang yang didekatkan (kepada Allah),",
+        tip: "Ayat pendek 2 kata dengan susunan Mubtada' + Khabar yang sangat mudah diingat.",
+        tafsir: "Orang-orang yang terdepan dalam kebaikan itu memperoleh derajat tertinggi di sisi Allah, yaitu menjadi Al-Muqarrabun—hamba-hamba pilihan yang didekatkan kedudukannya kepada Allah penuh kemuliaan.",
+        tadabbur: "Semakin kita mendekatkan diri kepada Allah melalui ibadah wajib dan sunnah di dunia, semakin dekat pula kedudukan kita dengan-Nya di akhirat.",
+        words: [
+          {
+            arab: "أُولَٰئِكَ",
+            colored: 'أُو<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">لَٰئِ</span>كَ',
+            latin: "Ulā'ika",
+            arti: "Mereka itulah",
+            roleTag: "Kata Tunjuk (Mubtada')",
+            nahwu: "Isim Isyarah (kata tunjuk jauh jamak) berkedudukan sebagai Mubtada'. Hukumnya Mabni Fathah.",
+            sharaf: "Isim Isyarah jamak (menunjuk kelompok mulia yang tinggi derajatnya)."
+          },
+          {
+            arab: "الْمُقَرَّبُونَ",
+            colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span>مُقَرَّ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">بُونَ</span>',
+            latin: "Al-Muqarrabūn",
+            arti: "orang-orang yang didekatkan",
+            roleTag: "Predikat (Khabar)",
+            nahwu: "Khabar (predikat) dari أُولَٰئِكَ. Hukumnya Marfu' dengan tanda huruf Wau (و) karena Jamak Mudzakkar Salim.",
+            sharaf: "Akar kata: ق - ر - ب (dekat). Pola Isim Maf'ul (objek yang dikenai perbuatan) dari فَعَّلَ → مُفَعَّلُونَ → مُقَرَّبُونَ."
+          }
+        ],
+        tajwid: [
+          { rule: "Mad Wajib Muttashil", color: "rose", snippet: "أُولَٰئِكَ", desc: "Mad pada لَٰ bertemu Hamzah dalam satu kata dibaca panjang 4–5 harakat (huruf Wau setelah hamzah pertama tidak dipanjangkan)." },
+          { rule: "Alif Lam Qamariyah", color: "sky", snippet: "الْمُقَرَّبُونَ", desc: "Alif lam bertemu Mim (م), dibaca jelas." },
+          { rule: "Mad 'Aridh Lissukun", color: "rose", snippet: "الْمُقَرَّبُونَ", desc: "Wau sukun setelah Ba' bertemu Nun yang diwaqafkan. Dibaca 2, 4, atau 6 harakat." }
+        ]
+      },
+      {
+        ayah: 12,
+        topic: "Tempat Tinggal Mereka: Surga Penuh Kenikmatan",
+        translit: "Fī jannātin-na'īm",
+        translation: "berada dalam surga-surga yang penuh kenikmatan,",
+        tip: "Ayat 12 menjelaskan lokasi kemuliaan orang-orang yang didekatkan pada ayat 11.",
+        tafsir: "Allah menempatkan golongan Al-Muqarrabun ini di dalam taman-taman surga yang dipenuhi berbagai kenikmatan abadi, ketenangan jiwa, dan kegembiraan yang tiada putus.",
+        tadabbur: "Lelahnya menahan diri dari maksiat di dunia hanya sementara, sedangkan kenikmatan surga berlangsung selamanya.",
+        words: [
+          {
+            arab: "فِي",
+            colored: '<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">فِي</span>',
+            latin: "Fī",
+            arti: "di dalam",
+            roleTag: "Kata Depan (Huruf Jar)",
+            nahwu: "Huruf Jar (kata depan) Mabni Sukun yang memajrurkan kata setelahnya.",
+            sharaf: "Huruf Ma'ani (kata tugas)."
+          },
+          {
+            arab: "جَنَّاتِ",
+            colored: 'جَ<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">نَّ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ا</span>تِ',
+            latin: "Jannāti",
+            arti: "surga-surga (taman-taman)",
+            roleTag: "Isim Majrur & Mudhaf",
+            nahwu: "Majrur karena didahului فِي. Karena Jamak Muannats Salim, tanda Jar-nya adalah Kasrah (ـِ), sekaligus menjadi Mudhaf.",
+            sharaf: "Akar kata: ج - ن - ن (tertutup rimbun). Jamak Muannats Salim dari جَنَّةٌ → جَنَّاتٌ."
+          },
+          {
+            arab: "النَّعِيمِ",
+            colored: '<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">النَّ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">عِيمِ</span>',
+            latin: "An-Na'īm",
+            arti: "yang penuh kenikmatan",
+            roleTag: "Kata Sandaran (Mudhaf Ilaih)",
+            nahwu: "Mudhaf Ilaih (kata sandaran bagi جَنَّاتِ). Hukumnya Majrur dengan tanda Kasrah.",
+            sharaf: "Akar kata: ن - ع - م (nikmat/lembut). Pola: فَعِيلٌ → نَعِيمٌ."
+          }
+        ],
+        tajwid: [
+          { rule: "Mad Thabi'i", color: "rose", snippet: "فِي / جَنَّاتِ", desc: "Ya' sukun setelah Fa' dan Alif setelah Nun dibaca 2 harakat." },
+          { rule: "Ghunnah Musyaddadah", color: "purple", snippet: "جَنَّاتِ / النَّعِيمِ", desc: "Huruf Nun bertasydid (نّ) wajib dibaca mendengung 2 harakat." },
+          { rule: "Alif Lam Syamsiyah", color: "purple", snippet: "النَّعِيمِ", desc: "Alif lam bertemu Nun (ن), lam dilebur langsung ke Nun bertasydid." },
+          { rule: "Mad 'Aridh Lissukun", color: "rose", snippet: "النَّعِيمِ", desc: "Ya' sukun setelah 'Ain bertemu Mim yang disukunkan karena waqaf (2, 4, atau 6 harakat)." }
+        ]
+      },
+      {
+        ayah: 13,
+        topic: "Jumlah As-Sabiqun dari Umat Terdahulu",
+        translit: "Tsullatum minal-awwalīn",
+        translation: "segolongan besar dari orang-orang yang terdahulu,",
+        tip: "Kata ثُلَّةٌ berarti kelompok besar—kabar gembira bahwa golongan terdepan ini berjumlah banyak.",
+        tafsir: "Para penghuni surga derajat tertinggi (As-Sabiqun) ini terdiri atas kelompok yang sangat besar dari umat-umat terdahulu sejak masa Nabi Adam hingga sebelum diutusnya Nabi Muhammad ﷺ.",
+        tadabbur: "Kita dipersaudarakan oleh iman dengan orang-orang saleh sepanjang sejarah manusia.",
+        words: [
+          {
+            arab: "ثُلَّةٌ",
+            colored: 'ثُلَّ<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">ةٌ</span>',
+            latin: "Tsullatum",
+            arti: "Segolongan besar",
+            roleTag: "Predikat (Khabar)",
+            nahwu: "Khabar dari Mubtada' yang disembunyikan (تقديره: هُمْ ثُلَّةٌ = Mereka adalah segolongan besar). Marfu' dengan Dhammatain.",
+            sharaf: "Akar kata: ث - ل - ل (kumpulan/kelompok besar). Pola: فُعْلَةٌ → ثُلَّةٌ."
+          },
+          {
+            arab: "مِنَ",
+            colored: "مِنَ",
+            latin: "Mina",
+            arti: "dari",
+            roleTag: "Kata Depan (Huruf Jar)",
+            nahwu: "Huruf Jar. Asalnya مِنْ (sukun), namun difathahkan (مِنَ) agar mudah menyambung ke Alif Lam.",
+            sharaf: "Huruf Ma'ani."
+          },
+          {
+            arab: "الْأَوَّلِينَ",
+            colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span>أَوَّ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">لِينَ</span>',
+            latin: "Al-Awwalīn",
+            arti: "orang-orang yang terdahulu",
+            roleTag: "Isim Majrur",
+            nahwu: "Majrur oleh مِنْ. Karena Jamak Mudzakkar Salim, tanda Jar-nya adalah huruf Ya' (ي).",
+            sharaf: "Akar kata: أ - و - ل (pertama/awal). Bentuk jamak dari أَوَّلُ → أَوَّلُونَ / أَوَّلِينَ."
+          }
+        ],
+        tajwid: [
+          { rule: "Idgham Bighunnah", color: "purple", snippet: "ثُلَّةٌ مِنَ", desc: "Tanwin dhammah (ـٌ) bertemu huruf Mim (م). Dilebur disertai dengung 2 harakat (Tsullatum-mina)." },
+          { rule: "Alif Lam Qamariyah", color: "sky", snippet: "الْأَوَّلِينَ", desc: "Alif lam bertemu Hamzah (أ), lam dibaca jelas." },
+          { rule: "Mad 'Aridh Lissukun", color: "rose", snippet: "الْأَوَّلِينَ", desc: "Ya' sukun setelah Lam bertemu Nun yang diwaqafkan (2, 4, atau 6 harakat)." }
+        ]
+      },
+      {
+        ayah: 14,
+        topic: "Jumlah As-Sabiqun dari Umat Kemudian",
+        translit: "Wa qalīlum minal-ākhirīn",
+        translation: "dan segolongan kecil dari orang-orang yang kemudian.",
+        tip: "Ayat 14 berpasangan kontras dengan ayat 13: ثُلَّةٌ (golongan besar dari terdahulu) vs قَلِيلٌ (golongan kecil dari kemudian).",
+        tafsir: "Selain kelompok besar dari umat terdahulu, terdapat pula segolongan dari umat Nabi Muhammad ﷺ yang masuk ke jajaran terdepan (As-Sabiqun) ini, meskipun jumlahnya lebih sedikit dibandingkan seluruh umat terdahulu yang berabad-abad lamanya.",
+        tadabbur: "Pintu menuju barisan As-Sabiqun tetap terbuka bagi umat akhir zaman yang bersungguh-sungguh menjaga keimanan dan ketakwaannya.",
+        words: [
+          {
+            arab: "وَقَلِيلٌ",
+            colored: 'وَقَ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">لِي</span><span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">لٌ</span>',
+            latin: "Wa qalīlum",
+            arti: "dan segolongan kecil / sedikit",
+            roleTag: "Kata Sambung (Ma'thuf)",
+            nahwu: "وَ (dan) + قَلِيلٌ di-'athaf-kan (disambungkan) ke ثُلَّةٌ di ayat 13, sehingga ikut Marfu' dengan Dhammatain.",
+            sharaf: "Akar kata: ق - ل - ل (sedikit). Pola sifat musyabbahah: فَعِيلٌ → قَلِيلٌ."
+          },
+          {
+            arab: "مِنَ",
+            colored: "مِنَ",
+            latin: "Mina",
+            arti: "dari",
+            roleTag: "Kata Depan (Huruf Jar)",
+            nahwu: "Huruf Jar yang difathahkan karena bertemu Alif Lam sukun.",
+            sharaf: "Huruf Ma'ani."
+          },
+          {
+            arab: "الْآخِرِينَ",
+            colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">الْ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">آ</span>خِ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">رِينَ</span>',
+            latin: "Al-Ākhirīn",
+            arti: "orang-orang yang kemudian",
+            roleTag: "Isim Majrur",
+            nahwu: "Majrur oleh مِنْ dengan tanda huruf Ya' (ي) karena Jamak Mudzakkar Salim.",
+            sharaf: "Akar kata: أ - خ - ر (akhir/belakang). Pola Isim Fa'il Jamak: فَاعِلِينَ → آخِرِينَ."
+          }
+        ],
+        tajwid: [
+          { rule: "Idgham Bighunnah", color: "purple", snippet: "وَقَلِيلٌ مِنَ", desc: "Tanwin dhammah (لٌ) bertemu huruf Mim (م), dibaca mendengung 2 harakat (Wa qalīlum-mina)." },
+          { rule: "Alif Lam Qamariyah", color: "sky", snippet: "الْآخِرِينَ", desc: "Alif lam bertemu Hamzah (آ), lam dibaca jelas." },
+          { rule: "Mad Badal", color: "rose", snippet: "الْآخِرِينَ", desc: "Huruf Hamzah berharakat fathah bertemu alif (آ). Dibaca panjang 2 harakat." },
+          { rule: "Mad 'Aridh Lissukun", color: "rose", snippet: "الْآخِرِينَ (akhir)", desc: "Ya' sukun setelah Ra' di akhir ayat saat waqaf dibaca 2, 4, atau 6 harakat." }
+        ]
+      },
+      {
+        ayah: 15,
+        topic: "Fasilitas Surga: Dipan-Dipan Bertahtakan Emas & Permata",
+        translit: "'Alā sururim mauḍūnah",
+        translation: "Mereka berada di atas dipan-dipan yang bertahtakan emas dan permata,",
+        tip: "Ayat 15–16 menggambarkan kenyamanan tempat duduk penghuni surga As-Sabiqun.",
+        tafsir: "Allah menggambarkan sebagian kemuliaan fasilitas surga bagi As-Sabiqun: mereka duduk beristirahat dengan penuh kehormatan di atas dipan-dipan megah yang teranyam rapi dengan emas dan bertaburan permata indah.",
+        tadabbur: "Kesenangan surga digambarkan dengan bahasa yang akrab agar hati manusia rindu berjuang menggapainya.",
+        words: [
+          {
+            arab: "عَلَىٰ",
+            colored: 'عَ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">لَىٰ</span>',
+            latin: "'Alā",
+            arti: "di atas",
+            roleTag: "Kata Depan (Huruf Jar)",
+            nahwu: "Huruf Jar Mabni Sukun yang membuat kata setelahnya Majrur.",
+            sharaf: "Huruf Ma'ani."
+          },
+          {
+            arab: "سُرُرٍ",
+            colored: 'سُرُ<span class="text-purple-600 underline decoration-purple-400 decoration-2 underline-offset-8">رٍ</span>',
+            latin: "Sururim",
+            arti: "dipan-dipan / ranjang-ranjang kebesaran",
+            roleTag: "Isim Majrur",
+            nahwu: "Majrur oleh عَلَىٰ dengan tanda Kasratain (ـٍ).",
+            sharaf: "Jamak Taksir dari سَرِيرٌ (Sarīr = ranjang/dipan), akar kata س - ر - ر."
+          },
+          {
+            arab: "مَوْضُونَةٍ",
+            colored: '<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">مَوْ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ضُو</span>نَ<span class="text-amber-600 underline decoration-amber-400 decoration-2 underline-offset-8">ةٍ</span>',
+            latin: "Mauḍūnah",
+            arti: "yang bertahtakan emas dan permata (tertenun indah)",
+            roleTag: "Kata Sifat (Na'at)",
+            nahwu: "Na'at (kata sifat) bagi سُرُرٍ. Karena سُرُرٍ berharakat Majrur, sifatnya ikut Majrur dengan Kasratain.",
+            sharaf: "Akar kata: و - ض - ن (menenun/merangkai permata). Pola Isim Maf'ul: مَفْعُولَةٌ → مَوْضُونَةٌ."
+          }
+        ],
+        tajwid: [
+          { rule: "Mad Thabi'i", color: "rose", snippet: "عَلَىٰ / مَوْضُونَةٍ", desc: "Alif maqshurah pada عَلَىٰ dan Wau sukun pada ضُو dibaca panjang 2 harakat." },
+          { rule: "Idgham Bighunnah", color: "purple", snippet: "سُرُرٍ مَوْضُونَةٍ", desc: "Tanwin kasrah (رٍ) bertemu huruf Mim (م). Dilebur disertai dengung 2 harakat (Sururim-mauḍūnah)." },
+          { rule: "Harf Lin", color: "sky", snippet: "مَوْضُونَةٍ", desc: "Wau sukun setelah fathah pada مَوْ dibaca lunak." },
+          { rule: "Waqaf Ta' Marbuthah", color: "amber", snippet: "مَوْضُونَةٍ", desc: "Berhenti di akhir ayat mengubah ة menjadi Ha' sukun (Mauḍūnah)." }
+        ]
+      },
+      {
+        ayah: 16,
+        topic: "Posisi Duduk Mereka: Bertelekan dan Berhadapan",
+        translit: "Muttaki'īna 'alaihā mutaqābilīn",
+        translation: "mereka bertelekan di atasnya berhadap-hadapan.",
+        tip: "Ayat penutup Gelombang 1! Dua kata berpola serupa (مُتَّكِئِينَ dan مُتَقَابِلِينَ) menggambarkan suasana santai penuh keakraban.",
+        tafsir: "Di atas dipan-dipan megah tersebut, mereka bersandar santai penuh kenyamanan sambil duduk saling berhadap-hadapan dalam suasana persaudaraan, kasih sayang, dan kegembiraan tanpa ada rasa iri atau permusuhan sedikit pun di hati mereka.",
+        tadabbur: "Kebahagiaan sejati bukan hanya fasilitas yang indah, melainkan kebersamaan yang hangat dengan saudara seiman di surga.",
+        words: [
+          {
+            arab: "مُتَّكِئِينَ",
+            colored: 'مُتَّكِ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">ئِينَ</span>',
+            latin: "Muttaki'īna",
+            arti: "(dalam keadaan) bertelekan / bersandar santai",
+            roleTag: "Keterangan Keadaan (Hal)",
+            nahwu: "Hal (keterangan keadaan penghuni surga saat duduk di atas dipan). Karena Jamak Mudzakkar Salim, tanda Nashab-nya adalah huruf Ya' (ي).",
+            sharaf: "Akar kata: و - ك - أ (bersandar). Pola Isim Fa'il dari اِفْتَعَلَ → مُفْتَعِلِينَ → مُتَّكِئِينَ."
+          },
+          {
+            arab: "عَلَيْهَا",
+            colored: 'عَ<span class="text-sky-600 underline decoration-sky-400 decoration-2 underline-offset-8">لَيْ</span><span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">هَا</span>',
+            latin: "'Alaihā",
+            arti: "di atasnya (dipan-dipan itu)",
+            roleTag: "Jar Majrur",
+            nahwu: "عَلَى (huruf jar) + هَا (dhomir majrur yang kembali ke سُرُرٍ).",
+            sharaf: "Susunan huruf jar dan kata ganti."
+          },
+          {
+            arab: "مُتَقَابِلِينَ",
+            colored: 'مُتَ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">قَا</span>بِ<span class="text-rose-600 underline decoration-rose-400 decoration-2 underline-offset-8">لِينَ</span>',
+            latin: "Mutaqābilīn",
+            arti: "berhadap-hadapan (saling berbincang akrab)",
+            roleTag: "Keterangan Keadaan Kedua (Hal)",
+            nahwu: "Hal kedua (keterangan keadaan tambahan), juga Manshub dengan tanda huruf Ya' (ي).",
+            sharaf: "Akar kata: ق - ب - ل (menghadap). Pola Isim Fa'il saling berinteraksi (تَفَاعَلَ) → مُتَفَاعِلِينَ → مُتَقَابِلِينَ."
+          }
+        ],
+        tajwid: [
+          { rule: "Mad Badal", color: "rose", snippet: "مُتَّكِئِينَ", desc: "Hamzah kasrah bertemu Ya' sukun (ئِي) dibaca panjang 2 harakat." },
+          { rule: "Harf Lin & Mad Thabi'i", color: "sky", snippet: "عَلَيْهَا", desc: "Ya' sukun setelah fathah pada لَيْ dibaca lunak; Alif setelah Ha' dibaca panjang 2 harakat." },
+          { rule: "Mad 'Aridh Lissukun", color: "rose", snippet: "مُتَقَابِلِينَ", desc: "Ya' sukun setelah Lam bertemu Nun yang disukunkan karena berhenti di akhir ayat (2, 4, atau 6 harakat)." }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE MULTI-SURAH & PEMUATAN DINAMIS (DYNAMIC SCRIPT LOADER)
+    // =========================================================================
+    const STORAGE_KEY = "tahfidz_tadabbur_30juz_v1";
+    let ACTIVE_SURAH_DATA = window.QURAN_REGISTRY[56];
+
+    let appState = {
+      activeSurah: 56,
+      qari: "Alafasy_128kbps",
+      repTarget: 5,
+      showTajwidColors: false,
+      activeTab: "perkata",
+      // Menyimpan progres terpisah per nomor surah: { "56": { currentAyah: 1, unlockedUpTo: 1, memorized: [], reps: {} } }
+      surahs: {}
+    };
+
+    let hideArabic = false;
+    let hideMeaning = false;
+    let selectedWordIdx = 0;
+    let isLooping = false;
+    let loopRemaining = 0;
+
+    function getSurahProgress(surahNum) {
+      if (!appState.surahs[surahNum]) {
+        appState.surahs[surahNum] = {
+          currentAyah: 1,
+          unlockedUpTo: 1,
+          memorized: [],
+          reps: {}
+        };
+      }
+      return appState.surahs[surahNum];
+    }
+
+    function loadAppState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved) {
+          appState = { ...appState, ...saved, surahs: saved.surahs || {} };
+        }
+        // Migrasi otomatis bila user sudah punya progres lama dari versi Gelombang 1
+        const legacy = JSON.parse(localStorage.getItem("waqiah_canvas_wave1_v1"));
+        if (legacy && !appState.surahs[56]) {
+          appState.surahs[56] = {
+            currentAyah: legacy.currentAyah || 1,
+            unlockedUpTo: legacy.unlockedUpTo || 1,
+            memorized: legacy.memorized || [],
+            reps: legacy.reps || {}
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    // Fungsi Pemuatan Dinamis untuk GitHub Pages (memuat data/056-al-waqiah.js, data/067-al-mulk.js, dst.)
+    function loadSurahModule(surahNum) {
+      return new Promise((resolve, reject) => {
+        if (window.QURAN_REGISTRY[surahNum] && window.QURAN_REGISTRY[surahNum].length > 0) {
+          resolve(window.QURAN_REGISTRY[surahNum]);
+          return;
+        }
+        const meta = SURAH_CATALOG.find(s => s.number === surahNum);
+        if (!meta) {
+          reject(new Error("Surah tidak ditemukan di katalog."));
+          return;
+        }
+        const script = document.createElement("script");
+        script.src = meta.file;
+        script.onload = () => {
+          if (window.QURAN_REGISTRY[surahNum]) resolve(window.QURAN_REGISTRY[surahNum]);
+          else reject(new Error(`File ${meta.file} dimuat tetapi data belum terdaftar.`));
+        };
+        script.onerror = () => reject(new Error(`File ${meta.file} belum tersedia di repositori.`));
+        document.head.appendChild(script);
+      });
+    }
+
+    async function selectSurah(surahNum) {
+      stopSpeech();
+      try {
+        const loadedData = await loadSurahModule(surahNum);
+        ACTIVE_SURAH_DATA = loadedData;
+        appState.activeSurah = surahNum;
+        selectedWordIdx = 0;
+        const prog = getSurahProgress(surahNum);
+        if (prog.currentAyah > ACTIVE_SURAH_DATA.length) prog.currentAyah = 1;
+        saveAppState();
+        closeSurahModal();
+        renderAll();
+        const meta = SURAH_CATALOG.find(s => s.number === surahNum);
+        showToast(`Membuka Surah ${meta.number}. ${meta.name}`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    function initApp() {
+      loadAppState();
+      const qariSelect = document.getElementById("qari-select");
+      if (qariSelect && appState.qari) qariSelect.value = appState.qari;
+      ACTIVE_SURAH_DATA = window.QURAN_REGISTRY[appState.activeSurah] || window.QURAN_REGISTRY[56];
+      renderAll();
+    }
+
+    function renderAll() {
+      renderHeaderMeta();
+      renderStepper();
+      renderLeftCard();
+      renderRightPanel();
+      updateTargetButtonsUI();
+      lucide.createIcons();
+    }
+
+    function renderHeaderMeta() {
+      const meta = SURAH_CATALOG.find(s => s.number === appState.activeSurah) || SURAH_CATALOG[4];
+      document.getElementById("surah-num-badge").textContent = toArabicNum(meta.number);
+      document.getElementById("header-surah-name").textContent = `${meta.number}. ${meta.name}`;
+      document.getElementById("header-surah-meta").textContent = `${meta.juz} • ${ACTIVE_SURAH_DATA.length} / ${meta.totalAyah} Ayat Tersedia`;
+    }
+
+    // =========================================================================
+    // MODAL PEMILIH SURAH (30 JUZ)
+    // =========================================================================
+    function openSurahModal() {
+      document.getElementById("surah-modal").classList.remove("hidden");
+      renderSurahCatalog();
+      lucide.createIcons();
+    }
+
+    function closeSurahModal() {
+      document.getElementById("surah-modal").classList.add("hidden");
+    }
+
+    function renderSurahCatalog() {
+      const query = (document.getElementById("surah-search-input").value || "").toLowerCase().trim();
+      const filter = document.getElementById("surah-filter-status").value;
+      const listEl = document.getElementById("surah-catalog-list");
+      listEl.innerHTML = "";
+
+      const filtered = SURAH_CATALOG.filter(s => {
+        const hasData = Boolean(window.QURAN_REGISTRY[s.number]) || s.ready;
+        if (filter === "ready" && !hasData) return false;
+        if (filter === "planned" && hasData) return false;
+        if (!query) return true;
+        return (
+          String(s.number).includes(query) ||
+          s.name.toLowerCase().includes(query) ||
+          s.juz.toLowerCase().includes(query)
+        );
+      });
+
+      filtered.forEach(s => {
+        const hasData = Boolean(window.QURAN_REGISTRY[s.number]) || s.ready;
+        const prog = getSurahProgress(s.number);
+        const memCount = prog.memorized.length;
+        const isCurrent = s.number === appState.activeSurah;
+
+        const card = document.createElement("div");
+        card.className = `p-3 rounded-xl border flex items-center justify-between gap-3 transition ${
+          isCurrent
+            ? "bg-emerald-50 border-emerald-500"
+            : hasData
+              ? "bg-white border-mushaf-border hover:border-emerald-400 cursor-pointer"
+              : "bg-stone-50 border-stone-200 opacity-75"
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-lg ${hasData ? "bg-emerald-900 text-amber-300" : "bg-stone-200 text-stone-500"} flex items-center justify-center font-bold text-xs shrink-0">
+              ${s.number}
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-sm text-stone-900 truncate">${s.name}</span>
+                <span class="arabic-text text-lg text-emerald-900 font-bold leading-none">${s.arabic}</span>
+              </div>
+              <p class="text-[11.5px] text-stone-500 truncate">${s.juz} • ${s.totalAyah} Ayat • File: <code>${s.file}</code></p>
+            </div>
+          </div>
+          <div class="shrink-0 text-right">
+            ${
+              hasData
+                ? `<span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-bold">${memCount} Hafal</span>`
+                : `<span class="inline-block px-2 py-0.5 rounded-lg bg-stone-200 text-stone-600 text-[11px] font-semibold">Slot Kosong</span>`
+            }
+          </div>
+        `;
+
+        if (hasData) {
+          card.onclick = () => selectSurah(s.number);
+        } else {
+          card.onclick = () => showToast(`Tambahkan file ${s.file} di folder GitHub untuk mengaktifkan surah ini.`);
+        }
+        listEl.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // RENDER STEPPER AYAT & PROGRESS
+    // =========================================================================
+    function renderStepper() {
+      const prog = getSurahProgress(appState.activeSurah);
+      const bar = document.getElementById("ayah-stepper-bar");
+      bar.innerHTML = `<span class="text-[11px] font-bold text-stone-500 uppercase tracking-wider mr-1 shrink-0">Jalur:</span>`;
+
+      ACTIVE_SURAH_DATA.forEach(item => {
+        const isMem = prog.memorized.includes(item.ayah);
+        const isUnlocked = item.ayah <= prog.unlockedUpTo;
+        const isActive = item.ayah === prog.currentAyah;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+
+        let baseClass = "px-2.5 py-1 rounded-lg text-xs font-bold border transition-all flex items-center gap-1 shrink-0 ";
+        if (isActive) {
+          baseClass += "bg-emerald-900 text-white border-emerald-900 shadow-xs scale-105 cursor-pointer";
+        } else if (isMem) {
+          baseClass += "bg-emerald-100/80 text-emerald-900 border-emerald-300 hover:bg-emerald-200/70 cursor-pointer";
+        } else if (isUnlocked) {
+          baseClass += "bg-white text-stone-800 border-amber-300 hover:bg-amber-50 cursor-pointer";
+        } else {
+          baseClass += "bg-stone-100 text-stone-400 border-stone-200 cursor-not-allowed";
+        }
+
+        btn.className = baseClass;
+        const iconName = isMem ? "check-circle-2" : (isUnlocked ? "book-open" : "lock");
+        btn.innerHTML = `<i data-lucide="${iconName}" class="w-3 h-3"></i><span>${item.ayah}</span>`;
+        btn.title = isUnlocked ? `Ayat ${item.ayah}: ${item.topic}` : `Terkunci! Selesaikan hafalan Ayat ${item.ayah - 1} terlebih dahulu.`;
+
+        btn.onclick = () => {
+          if (!isUnlocked) {
+            showToast(`Ayat ${item.ayah} terkunci. Hafalkan Ayat ${prog.unlockedUpTo} terlebih dahulu.`);
+            return;
+          }
+          stopSpeech();
+          prog.currentAyah = item.ayah;
+          selectedWordIdx = 0;
+          saveAppState();
+          renderAll();
+        };
+
+        bar.appendChild(btn);
+      });
+
+      const done = prog.memorized.length;
+      const total = ACTIVE_SURAH_DATA.length;
+      document.getElementById("progress-label").textContent = `${done} / ${total} Hafal`;
+      document.getElementById("progress-bar-fill").style.width = `${Math.round((done / total) * 100)}%`;
+    }
+
+    // =========================================================================
+    // RENDER KOLOM KIRI (AYAT, AUDIO, TASBIH, GERBANG HAFALAN)
+    // =========================================================================
+    function renderLeftCard() {
+      const prog = getSurahProgress(appState.activeSurah);
+      const data = ACTIVE_SURAH_DATA.find(d => d.ayah === prog.currentAyah) || ACTIVE_SURAH_DATA[0];
+      const isMem = prog.memorized.includes(data.ayah);
+
+      document.getElementById("verse-badge").textContent = `Ayat ${data.ayah}`;
+      document.getElementById("verse-topic").textContent = `Tema: ${data.topic}`;
+
+      const statusPill = document.getElementById("verse-status-pill");
+      if (isMem) {
+        statusPill.textContent = "Sudah Hafal";
+        statusPill.className = "px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0";
+      } else {
+        statusPill.textContent = "Sedang Dihafal";
+        statusPill.className = "px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 shrink-0";
+      }
+
+      document.getElementById("tajwid-status-text").textContent = appState.showTajwidColors ? "Aktif" : "Mati";
+      document.getElementById("btn-tajwid-sync").textContent = appState.showTajwidColors ? "Matikan Warna" : "Nyalakan Warna";
+      const tajwidBtn = document.getElementById("btn-tajwid-color");
+      const legendMini = document.getElementById("tajwid-legend-mini");
+      if (appState.showTajwidColors) {
+        tajwidBtn.classList.add("bg-amber-100", "border-amber-400", "text-amber-950");
+        legendMini.classList.remove("hidden");
+      } else {
+        tajwidBtn.classList.remove("bg-amber-100", "border-amber-400", "text-amber-950");
+        legendMini.classList.add("hidden");
+      }
+
+      document.getElementById("btn-hide-arabic").classList.toggle("bg-emerald-900", hideArabic);
+      document.getElementById("btn-hide-arabic").classList.toggle("text-white", hideArabic);
+      document.getElementById("btn-hide-meaning").classList.toggle("bg-emerald-900", hideMeaning);
+      document.getElementById("btn-hide-meaning").classList.toggle("text-white", hideMeaning);
+
+      const container = document.getElementById("arabic-words-container");
+      container.innerHTML = "";
+      data.words.forEach((w, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isSel = idx === selectedWordIdx;
+        btn.className = `px-2.5 py-1 rounded-xl transition-all cursor-pointer border ${
+          isSel
+            ? "bg-emerald-900/10 border-emerald-700/50 text-emerald-950 shadow-2xs scale-105"
+            : "border-transparent hover:bg-amber-100/70 hover:border-amber-300/60"
+        }`;
+        btn.innerHTML = appState.showTajwidColors ? w.colored : w.arab;
+        btn.title = `Klik untuk bedah: ${w.latin} (${w.arti})`;
+        btn.onclick = () => {
+          selectedWordIdx = idx;
+          if (appState.activeTab === "tabel") appState.activeTab = "perkata";
+          saveAppState();
+          renderAll();
+          speakArabicText(w.arab);
+        };
+        container.appendChild(btn);
+      });
+
+      const endMark = document.createElement("span");
+      endMark.className = "text-2xl text-amber-700 font-normal select-none mr-1";
+      endMark.textContent = `﴿${toArabicNum(data.ayah)}﴾`;
+      container.appendChild(endMark);
+
+      container.classList.toggle("blur-mode", hideArabic);
+      document.getElementById("meaning-container").classList.toggle("blur-mode", hideMeaning);
+
+      document.getElementById("verse-transliteration").textContent = data.translit;
+      document.getElementById("verse-translation").textContent = `"${data.translation}"`;
+
+      const rep = prog.reps[data.ayah] || 0;
+      const badge = document.getElementById("repeat-badge");
+      badge.textContent = `${rep} / ${appState.repTarget}x`;
+      badge.className = rep >= appState.repTarget
+        ? "text-[11px] px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 font-bold"
+        : "text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold";
+
+      const gateCard = document.getElementById("mastery-gate-card");
+      const gateIcon = document.getElementById("gate-icon");
+      const gateTitle = document.getElementById("gate-title");
+      const gateDesc = document.getElementById("gate-desc");
+      const gateCta = document.getElementById("gate-cta-wrap");
+      const nextAyah = data.ayah + 1;
+      const hasNext = nextAyah <= ACTIVE_SURAH_DATA.length;
+
+      if (isMem) {
+        gateCard.className = "rounded-2xl p-3.5 border-2 border-emerald-400 bg-gradient-to-r from-emerald-50 to-teal-50/80 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3";
+        gateIcon.setAttribute("data-lucide", "unlock");
+        gateIcon.className = "w-4 h-4 text-emerald-700 shrink-0";
+        gateTitle.className = "text-xs sm:text-sm font-extrabold text-emerald-950";
+        gateDesc.className = "text-[11.5px] text-emerald-900/90 leading-snug";
+
+        if (hasNext) {
+          gateTitle.textContent = `Ayat ${data.ayah} Sudah Hafal!`;
+          gateDesc.textContent = `Kunci Ayat ${nextAyah} sudah terbuka. Silakan lanjut atau ulangi ayat ini.`;
+          gateCta.innerHTML = `
+            <button onclick="goNextAyah()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5">
+              <span>Ayat ${nextAyah}</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          `;
+        } else {
+          gateTitle.textContent = `MasyaAllah! Semua Ayat Tersedia Tuntas!`;
+          gateDesc.textContent = `Anda dapat memilih surah lain atau menambah gelombang ayat berikutnya di GitHub.`;
+          gateCta.innerHTML = `
+            <button onclick="openSurahModal()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5">
+              <i data-lucide="library" class="w-3.5 h-3.5"></i>
+              <span>Pilih Surah Lain</span>
+            </button>
+          `;
+        }
+      } else {
+        gateCard.className = "rounded-2xl p-3.5 border-2 border-amber-400 bg-gradient-to-r from-amber-50 to-orange-50/80 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3";
+        gateIcon.setAttribute("data-lucide", "lock");
+        gateIcon.className = "w-4 h-4 text-amber-700 shrink-0";
+        gateTitle.className = "text-xs sm:text-sm font-extrabold text-amber-950";
+        gateDesc.className = "text-[11.5px] text-amber-900/90 leading-snug";
+
+        gateTitle.textContent = hasNext ? `Ayat ${nextAyah} Masih Terkunci` : `Gerbang Akhir Blok Ayat`;
+        gateDesc.textContent = `Uji hafalan Ayat ${data.ayah} tanpa melihat teks, lalu konfirmasi di samping.`;
+        gateCta.innerHTML = `
+          <button onclick="markMemorized()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 active:scale-95 text-white text-xs font-bold shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+            <span>Tandai Sudah Hafal</span>
+          </button>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // RENDER KOLOM KANAN (PERKATA, TAJWID, TAFSIR, TABEL)
+    // =========================================================================
+    function renderRightPanel() {
+      const prog = getSurahProgress(appState.activeSurah);
+      const meta = SURAH_CATALOG.find(s => s.number === appState.activeSurah) || SURAH_CATALOG[4];
+      const data = ACTIVE_SURAH_DATA.find(d => d.ayah === prog.currentAyah) || ACTIVE_SURAH_DATA[0];
+      const word = data.words[selectedWordIdx] || data.words[0];
+
+      ["perkata", "tajwid", "tafsir", "tabel"].forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === appState.activeTab) {
+          panel.classList.remove("hidden");
+          btn.className = "detail-tab-btn inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer shrink-0 bg-emerald-900 text-white shadow-2xs";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "detail-tab-btn inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer shrink-0 text-stone-600 hover:bg-stone-200/70";
+        }
+      });
+
+      document.getElementById("word-position-indicator").textContent = `Kata ke-${selectedWordIdx + 1} dari ${data.words.length}`;
+
+      const pillsContainer = document.getElementById("word-pills-container");
+      pillsContainer.innerHTML = "";
+      data.words.forEach((w, idx) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        const active = idx === selectedWordIdx;
+        pill.className = `inline-flex items-center gap-2 px-2.5 py-1 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+          active
+            ? "bg-emerald-900 text-white border-emerald-900 shadow-2xs"
+            : "bg-stone-50 text-stone-700 border-mushaf-border hover:bg-emerald-50"
+        }`;
+        pill.innerHTML = `<span class="arabic-text text-lg leading-none">${w.arab}</span> <span>${w.latin}</span>`;
+        pill.onclick = () => {
+          selectedWordIdx = idx;
+          renderAll();
+        };
+        pillsContainer.appendChild(pill);
+      });
+
+      document.getElementById("detail-word-role-tag").textContent = word.roleTag;
+      document.getElementById("detail-word-meaning").textContent = word.arti;
+      document.getElementById("detail-word-translit").textContent = word.latin;
+      document.getElementById("detail-word-arabic").innerHTML = appState.showTajwidColors ? word.colored : word.arab;
+      document.getElementById("detail-nahwu-text").textContent = word.nahwu;
+      document.getElementById("detail-sharaf-text").textContent = word.sharaf;
+      document.getElementById("detail-verse-tip").textContent = data.tip;
+
+      const tajwidContainer = document.getElementById("tajwid-cards-container");
+      tajwidContainer.innerHTML = "";
+      const colorMap = {
+        rose: { dot: "bg-rose-600", badge: "bg-rose-100 text-rose-800 border-rose-200" },
+        sky: { dot: "bg-sky-600", badge: "bg-sky-100 text-sky-800 border-sky-200" },
+        purple: { dot: "bg-purple-600", badge: "bg-purple-100 text-purple-800 border-purple-200" },
+        amber: { dot: "bg-amber-600", badge: "bg-amber-100 text-amber-800 border-amber-200" }
+      };
+
+      data.tajwid.forEach(t => {
+        const cm = colorMap[t.color] || colorMap.rose;
+        const card = document.createElement("div");
+        card.className = "rounded-2xl border border-stone-200 bg-white p-3.5 shadow-2xs";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full ${cm.dot}"></span>
+              <h4 class="font-bold text-xs sm:text-sm text-stone-900">${t.rule}</h4>
+            </div>
+            <span class="arabic-text text-xl font-bold px-2.5 py-0.5 rounded-lg border ${cm.badge}">${t.snippet}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${t.desc}</p>
+        `;
+        tajwidContainer.appendChild(card);
+      });
+
+      document.getElementById("tafsir-title").textContent = `Tafsir Surah ${meta.name} Ayat ${data.ayah} — ${data.topic}`;
+      document.getElementById("tafsir-body-text").textContent = data.tafsir || "Penjelasan tafsir ringkas untuk ayat ini.";
+      document.getElementById("tafsir-tadabbur-text").textContent = data.tadabbur || "Renungkan makna ayat dan amalkan dalam keseharian.";
+
+      const tbody = document.getElementById("word-table-body");
+      tbody.innerHTML = "";
+      data.words.forEach((w, idx) => {
+        const tr = document.createElement("tr");
+        tr.className = `cursor-pointer hover:bg-emerald-50/70 transition ${idx === selectedWordIdx ? "bg-emerald-50" : ""}`;
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 text-right arabic-text text-2xl font-bold text-emerald-950">${w.arab}</td>
+          <td class="py-2.5 px-3 font-semibold text-stone-800">${w.latin}</td>
+          <td class="py-2.5 px-3 text-stone-700">${w.arti}</td>
+        `;
+        tr.onclick = () => {
+          selectedWordIdx = idx;
+          appState.activeTab = "perkata";
+          saveAppState();
+          renderAll();
+        };
+        tbody.appendChild(tr);
+      });
+    }
+
+    // =========================================================================
+    // INTERAKSI & KONTROL
+    // =========================================================================
+    function switchDetailTab(tab) {
+      appState.activeTab = tab;
+      saveAppState();
+      renderRightPanel();
+    }
+
+    function toggleTajwidColors() {
+      appState.showTajwidColors = !appState.showTajwidColors;
+      saveAppState();
+      renderAll();
+    }
+
+    function toggleHideArabic() {
+      hideArabic = !hideArabic;
+      renderLeftCard();
+    }
+
+    function toggleHideMeaning() {
+      hideMeaning = !hideMeaning;
+      renderLeftCard();
+    }
+
+    function markMemorized() {
+      const prog = getSurahProgress(appState.activeSurah);
+      const a = prog.currentAyah;
+      if (!prog.memorized.includes(a)) {
+        prog.memorized.push(a);
+      }
+      if (a + 1 <= ACTIVE_SURAH_DATA.length && prog.unlockedUpTo < a + 1) {
+        prog.unlockedUpTo = a + 1;
+      }
+      saveAppState();
+      renderAll();
+      showToast(a < ACTIVE_SURAH_DATA.length
+        ? `MasyaAllah! Ayat ${a} hafal. Ayat ${a + 1} sekarang terbuka.`
+        : `Alhamdulillah! Seluruh ayat tersedia pada surah ini tuntas!`
+      );
+    }
+
+    function goNextAyah() {
+      const prog = getSurahProgress(appState.activeSurah);
+      if (prog.currentAyah + 1 <= prog.unlockedUpTo) {
+        stopSpeech();
+        prog.currentAyah++;
+        selectedWordIdx = 0;
+        saveAppState();
+        renderAll();
+      }
+    }
+
+    function setRepeatTarget(target) {
+      appState.repTarget = target;
+      saveAppState();
+      updateTargetButtonsUI();
+      renderLeftCard();
+    }
+
+    function updateTargetButtonsUI() {
+      document.querySelectorAll(".target-btn").forEach(btn => {
+        const val = Number(btn.dataset.target);
+        if (val === appState.repTarget) {
+          btn.className = "target-btn px-1.5 py-0.5 rounded text-[10.5px] font-bold border bg-emerald-900 text-white border-emerald-900 cursor-pointer";
+        } else {
+          btn.className = "target-btn px-1.5 py-0.5 rounded text-[10.5px] font-semibold border bg-white text-stone-600 border-stone-300 hover:bg-stone-100 cursor-pointer";
+        }
+      });
+    }
+
+    function incrementRepeatCount() {
+      const prog = getSurahProgress(appState.activeSurah);
+      const a = prog.currentAyah;
+      prog.reps[a] = (prog.reps[a] || 0) + 1;
+      saveAppState();
+      renderLeftCard();
+      if (prog.reps[a] === appState.repTarget) {
+        showToast(`Target ${appState.repTarget}x pengulangan Ayat ${a} tercapai!`);
+      }
+    }
+
+    function resetRepeatCount() {
+      const prog = getSurahProgress(appState.activeSurah);
+      prog.reps[prog.currentAyah] = 0;
+      saveAppState();
+      renderLeftCard();
+    }
+
+    // =========================================================================
+    // AUDIO MUROTTAL DINAMIS PER SURAH & AYAT (EVERYAYAH CDN)
+    // =========================================================================
+    function getMurottalUrl(surahNum, ayahNum) {
+      const qariFolder = appState.qari || "Alafasy_128kbps";
+      const paddedSurah = String(surahNum).padStart(3, "0");
+      const paddedAyah = String(ayahNum).padStart(3, "0");
+      return `https://everyayah.com/data/${qariFolder}/${paddedSurah}${paddedAyah}.mp3`;
+    }
+
+    function changeQari(qariVal) {
+      appState.qari = qariVal;
+      saveAppState();
+      stopSpeech();
+      showToast("Qari murottal diperbarui.");
+    }
+
+    function setPlayButtonState(playing) {
+      const playBtn = document.getElementById("btn-play-verse");
+      const iconEl = document.getElementById("icon-play-verse");
+      const labelEl = document.getElementById("label-play-verse");
+      if (playing) {
+        playBtn.classList.add("speaking-active", "bg-amber-700");
+        playBtn.classList.remove("bg-emerald-900");
+        iconEl.setAttribute("data-lucide", "square");
+        labelEl.textContent = "Hentikan";
+      } else {
+        playBtn.classList.remove("speaking-active", "bg-amber-700");
+        playBtn.classList.add("bg-emerald-900");
+        iconEl.setAttribute("data-lucide", "play");
+        labelEl.textContent = "Murottal Ayat";
+      }
+      lucide.createIcons();
+    }
+
+    function stopSpeech() {
+      const audioEl = document.getElementById("murottal-audio");
+      if (audioEl) {
+        audioEl.pause();
+        audioEl.currentTime = 0;
+        audioEl.onended = null;
+        audioEl.onerror = null;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      isLooping = false;
+      document.getElementById("loop-status-label").textContent = "Loop: Mati";
+      document.getElementById("btn-loop-verse").classList.remove("bg-amber-100", "border-amber-400", "text-amber-950");
+      setPlayButtonState(false);
+    }
+
+    function startMurottalPlayback(onFinished = null) {
+      const prog = getSurahProgress(appState.activeSurah);
+      const audioEl = document.getElementById("murottal-audio");
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+      audioEl.pause();
+      audioEl.src = getMurottalUrl(appState.activeSurah, prog.currentAyah);
+      setPlayButtonState(true);
+
+      audioEl.onended = () => {
+        setPlayButtonState(false);
+        if (onFinished) onFinished();
+      };
+
+      audioEl.onerror = () => {
+        setPlayButtonState(false);
+        showToast("Memakai suara cadangan perangkat...");
+        const data = ACTIVE_SURAH_DATA.find(d => d.ayah === prog.currentAyah) || ACTIVE_SURAH_DATA[0];
+        const fullText = data.words.map(w => w.arab).join(" ");
+        speakArabicText(fullText, onFinished);
+      };
+
+      const playPromise = audioEl.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          setPlayButtonState(false);
+          const data = ACTIVE_SURAH_DATA.find(d => d.ayah === prog.currentAyah) || ACTIVE_SURAH_DATA[0];
+          const fullText = data.words.map(w => w.arab).join(" ");
+          speakArabicText(fullText, onFinished);
+        });
+      }
+    }
+
+    function playMurottalVerse() {
+      const audioEl = document.getElementById("murottal-audio");
+      if (!audioEl.paused || ("speechSynthesis" in window && window.speechSynthesis.speaking)) {
+        stopSpeech();
+        return;
+      }
+      startMurottalPlayback(() => {
+        incrementRepeatCount();
+      });
+    }
+
+    function speakArabicText(text, onEndCallback = null) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Browser tidak mendukung suara otomatis.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "ar-SA";
+      utter.rate = 0.82;
+
+      const voices = window.speechSynthesis.getVoices();
+      const arVoice = voices.find(v => v.lang.includes("ar"));
+      if (arVoice) utter.voice = arVoice;
+
+      setPlayButtonState(true);
+
+      utter.onend = () => {
+        setPlayButtonState(false);
+        if (onEndCallback) onEndCallback();
+      };
+      utter.onerror = () => setPlayButtonState(false);
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakSelectedWord() {
+      const prog = getSurahProgress(appState.activeSurah);
+      const audioEl = document.getElementById("murottal-audio");
+      if (audioEl && !audioEl.paused) {
+        audioEl.pause();
+        setPlayButtonState(false);
+      }
+      const data = ACTIVE_SURAH_DATA.find(d => d.ayah === prog.currentAyah) || ACTIVE_SURAH_DATA[0];
+      const w = data.words[selectedWordIdx] || data.words[0];
+      speakArabicText(w.arab);
+    }
+
+    function toggleLoopVerse() {
+      if (isLooping) {
+        stopSpeech();
+        return;
+      }
+      const prog = getSurahProgress(appState.activeSurah);
+      const rep = prog.reps[prog.currentAyah] || 0;
+      isLooping = true;
+      loopRemaining = Math.max(1, appState.repTarget - rep);
+      document.getElementById("loop-status-label").textContent = `Loop: ${loopRemaining}x`;
+      document.getElementById("btn-loop-verse").classList.add("bg-amber-100", "border-amber-400", "text-amber-950");
+      runLoopCycle();
+    }
+
+    function runLoopCycle() {
+      if (!isLooping || loopRemaining <= 0) {
+        stopSpeech();
+        return;
+      }
+      startMurottalPlayback(() => {
+        if (!isLooping) return;
+        incrementRepeatCount();
+        loopRemaining--;
+        document.getElementById("loop-status-label").textContent = `Loop: ${loopRemaining}x`;
+        if (loopRemaining > 0) setTimeout(runLoopCycle, 800);
+        else stopSpeech();
+      });
+    }
+
+    function toArabicNum(num) {
+      const map = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+      return String(num).split("").map(d => map[Number(d)]).join("");
+    }
+
+    // Export / Import JSON Seluruh 30 Juz
+    function exportAllProgress() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `tahfidz-30juz-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup seluruh progres 30 Juz berhasil diunduh.");
+    }
+
+    function importAllProgress(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          appState = { ...appState, ...imported, surahs: imported.surahs || {} };
+          saveAppState();
+          selectSurah(appState.activeSurah);
+          showToast("Seluruh progres hafalan berhasil dipulihkan!");
+        } catch {
+          showToast("File JSON tidak valid.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-message").textContent = msg;
+      box.classList.remove("translate-y-20", "opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add("translate-y-20", "opacity-0");
+      }, 2800);
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => {};
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
