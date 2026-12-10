@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tahfidz & Tadabbur 30 Juz — Hafalan, Kamus Kosakata & Murojaah</title>
+  <title>Tahfidz & Tadabbur 30 Juz — Hafalan, Kamus, Murojaah & Nahwu Sharaf</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -98,7 +98,7 @@
 </head>
 <body class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col bg-mushaf-bg text-mushaf-ink selection:bg-emerald-200 selection:text-emerald-950">
 
-  <!-- HEADER COMPACT + NAVIGASI 3 MODE UTAMA -->
+  <!-- HEADER COMPACT + NAVIGASI 4 MODE UTAMA -->
   <header class="bg-mushaf-card border-b border-mushaf-border px-4 py-2.5 shrink-0 shadow-xs">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
       <!-- Pemilih Surah & Identitas -->
@@ -116,25 +116,30 @@
               Juz 30 • 6 / 6 Ayat Tersedia
             </span>
           </div>
-          <p class="text-xs text-mushaf-muted mt-0.5 hidden sm:block">Hafalan Berantai • Kamus Kosakata Otomatis • Murojaah & Rekam Suara</p>
+          <p class="text-xs text-mushaf-muted mt-0.5 hidden sm:block">Hafalan Berantai • Kamus Otomatis • Murojaah • Nahwu Sharaf Praktis</p>
         </div>
       </div>
 
-      <!-- NAVIGASI MODE UTAMA: HAFALAN | KAMUS KOSAKATA | MUROJAAH -->
-      <nav class="flex items-center gap-1 bg-stone-100 p-1 rounded-xl border border-mushaf-border order-3 lg:order-2 w-full lg:w-auto justify-between lg:justify-start" aria-label="Navigasi Utama">
-        <button onclick="switchMainView('hafalan')" id="nav-btn-hafalan" class="main-nav-btn flex-1 lg:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+      <!-- NAVIGASI MODE UTAMA: HAFALAN | KAMUS | MUROJAAH | NAHWU SHARAF -->
+      <nav class="flex items-center gap-1 bg-stone-100 p-1 rounded-xl border border-mushaf-border order-3 lg:order-2 w-full lg:w-auto justify-between lg:justify-start overflow-x-auto custom-scroll" aria-label="Navigasi Utama">
+        <button onclick="switchMainView('hafalan')" id="nav-btn-hafalan" class="main-nav-btn flex-1 lg:flex-initial inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer shrink-0">
           <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
           <span>Hafalan</span>
         </button>
-        <button onclick="switchMainView('kamus')" id="nav-btn-kamus" class="main-nav-btn flex-1 lg:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+        <button onclick="switchMainView('kamus')" id="nav-btn-kamus" class="main-nav-btn flex-1 lg:flex-initial inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer shrink-0">
           <i data-lucide="book-a" class="w-3.5 h-3.5"></i>
-          <span>Kamus Kata</span>
+          <span>Kamus</span>
           <span id="nav-vocab-count" class="px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-900 text-[10px] font-extrabold">0</span>
         </button>
-        <button onclick="switchMainView('murojaah')" id="nav-btn-murojaah" class="main-nav-btn flex-1 lg:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+        <button onclick="switchMainView('murojaah')" id="nav-btn-murojaah" class="main-nav-btn flex-1 lg:flex-initial inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer shrink-0">
           <i data-lucide="mic-2" class="w-3.5 h-3.5"></i>
           <span>Murojaah</span>
           <span id="nav-murojaah-count" class="px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-950 text-[10px] font-extrabold">0</span>
+        </button>
+        <button onclick="switchMainView('nahwu')" id="nav-btn-nahwu" class="main-nav-btn flex-1 lg:flex-initial inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer shrink-0">
+          <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+          <span>Nahwu Sharaf</span>
+          <span id="nav-nahwu-count" class="px-1.5 py-0.2 rounded-full bg-sky-500/20 text-sky-950 text-[10px] font-extrabold">0%</span>
         </button>
       </nav>
 
@@ -779,6 +784,96 @@
     </div>
   </section>
 
+  <!-- ======================================================================= -->
+  <!-- VIEW 4: PEMBELAJARAN NAHWU & SHARAF PRAKTIS (DASAR SAMPAI MAHIR)        -->
+  <!-- ======================================================================= -->
+  <section id="view-nahwu" class="hidden flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 lg:overflow-hidden flex flex-col gap-3.5">
+    <!-- Banner Header Nahwu Sharaf -->
+    <div class="bg-mushaf-card rounded-2xl border border-mushaf-border p-3.5 sm:p-4 shadow-xs flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 shrink-0">
+      <div class="space-y-0.5">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-950 text-[11px] font-bold">
+          <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-sky-700"></i>
+          <span>Akademi Nahwu & Sharaf Praktis Al-Qur'an (Dasar → Mahir)</span>
+        </div>
+        <h2 class="text-base sm:text-lg font-extrabold text-emerald-950">Kuasai Struktur Kalimat & Perubahan Kata Arab dari Zero hingga I'rab Mahir</h2>
+      </div>
+
+      <!-- Filter Tingkatan Kurikulum + Progres Belajar -->
+      <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-between lg:justify-end">
+        <div class="flex items-center gap-1 bg-stone-100 p-1 rounded-xl border border-mushaf-border overflow-x-auto">
+          <button onclick="setNahwuLevelFilter('all')" id="nahwu-lvl-all" class="nahwu-lvl-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">Semua</button>
+          <button onclick="setNahwuLevelFilter('dasar')" id="nahwu-lvl-dasar" class="nahwu-lvl-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">1. Dasar</button>
+          <button onclick="setNahwuLevelFilter('menengah')" id="nahwu-lvl-menengah" class="nahwu-lvl-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">2. Menengah</button>
+          <button onclick="setNahwuLevelFilter('mahir')" id="nahwu-lvl-mahir" class="nahwu-lvl-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">3. Mahir</button>
+        </div>
+
+        <div class="flex items-center gap-2 bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-xl shrink-0">
+          <span id="nahwu-progress-text" class="text-xs font-bold text-sky-950">0 / 0 Materi</span>
+          <div class="w-14 h-2 bg-sky-200 rounded-full overflow-hidden">
+            <div id="nahwu-progress-bar" class="h-full bg-sky-700 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Workspace 2 Kolom: Silabus Kurikulum (4 Kolom) + Ruang Belajar Interaktif (8 Kolom) -->
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:overflow-hidden pb-4 lg:pb-0">
+
+      <!-- KOLOM KIRI: DAFTAR MODUL / SILABUS (4 KOLOM) -->
+      <aside class="lg:col-span-4 bg-mushaf-card rounded-2xl border border-mushaf-border p-3.5 shadow-xs flex flex-col lg:overflow-hidden">
+        <!-- Pencarian & Filter Cabang Ilmu (Nahwu / Sharaf) -->
+        <div class="space-y-2 pb-3 mb-2.5 border-b border-stone-200 shrink-0">
+          <div class="relative">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="nahwu-search-input" oninput="renderNahwuView()" placeholder="Cari bab (mis. Isim, Fi'il, I'rab, Tashrif, Wazan)..." class="w-full pl-8 pr-3 py-1.5 rounded-xl border border-mushaf-border text-xs bg-white focus:outline-none focus:border-sky-700" />
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button onclick="setNahwuBranchFilter('all')" id="nahwu-branch-all" class="nahwu-branch-btn flex-1 py-1 px-2 rounded-lg text-[11px] font-bold border transition cursor-pointer">Semua Ilmu</button>
+            <button onclick="setNahwuBranchFilter('nahwu')" id="nahwu-branch-nahwu" class="nahwu-branch-btn flex-1 py-1 px-2 rounded-lg text-[11px] font-bold border transition cursor-pointer">Ilmu Nahwu</button>
+            <button onclick="setNahwuBranchFilter('sharaf')" id="nahwu-branch-sharaf" class="nahwu-branch-btn flex-1 py-1 px-2 rounded-lg text-[11px] font-bold border transition cursor-pointer">Ilmu Sharaf</button>
+          </div>
+        </div>
+
+        <!-- Daftar Bab Pembelajaran -->
+        <div id="nahwu-lesson-list" class="space-y-2 overflow-y-auto custom-scroll flex-1 pr-1 max-h-[380px] lg:max-h-none">
+          <!-- Diisi dinamis oleh JS dari data/nahwu-sharaf.js -->
+        </div>
+      </aside>
+
+      <!-- KOLOM KANAN: KONTEN MATERI, RUMUS, CONTOH AL-QUR'AN & LATIHAN (8 KOLOM) -->
+      <div class="lg:col-span-8 bg-mushaf-card rounded-2xl border border-mushaf-border shadow-xs flex flex-col lg:overflow-hidden">
+        <!-- Sub-Tab Ruang Belajar Nahwu Sharaf -->
+        <div class="p-2.5 border-b border-mushaf-border bg-stone-50/90 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-1 overflow-x-auto">
+            <button onclick="switchNahwuSubTab('materi')" id="nahwu-subtab-materi" class="nahwu-subtab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer shrink-0">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+              <span>Penjelasan & Rumus</span>
+            </button>
+            <button onclick="switchNahwuSubTab('contoh')" id="nahwu-subtab-contoh" class="nahwu-subtab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer shrink-0">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>Contoh Ayat Al-Qur'an</span>
+            </button>
+            <button onclick="switchNahwuSubTab('latihan')" id="nahwu-subtab-latihan" class="nahwu-subtab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer shrink-0">
+              <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+              <span>Latihan Praktis</span>
+            </button>
+          </div>
+
+          <button onclick="toggleNahwuLessonCompleted()" id="btn-complete-nahwu" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer shrink-0 bg-emerald-900 hover:bg-emerald-800 text-white">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+            <span id="label-complete-nahwu">Tandai Paham</span>
+          </button>
+        </div>
+
+        <!-- Area Isi Materi -->
+        <div id="nahwu-content-area" class="p-4 sm:p-5 flex-1 overflow-y-auto custom-scroll space-y-4">
+          <!-- Diisi dinamis oleh JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Toast Notifikasi -->
   <div id="toast-box" class="fixed bottom-4 right-4 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-emerald-950 text-white px-4 py-2.5 rounded-xl shadow-lg border border-emerald-700 flex items-center gap-2 text-xs sm:text-sm font-medium">
@@ -911,7 +1006,7 @@
     ];
 
     // =========================================================================
-    // 2. DATA CADANGAN DARURAT (JIKA FILE EKSTERNAL BELUM DIUNGGAH KE FOLDER data/)
+    // 2. DATA CADANGAN DARURAT (SURAH & NAHWU SHARAF)
     // =========================================================================
     const FALLBACK_SAMPLE_AYAH = [
       {
@@ -935,23 +1030,81 @@
       }
     ];
 
+    // Registry Kurikulum Nahwu & Sharaf Praktis (Diisi oleh file eksternal data/nahwu-sharaf.js)
+    window.NAHWU_SHARAF_DATA = window.NAHWU_SHARAF_DATA || [];
+
+    const FALLBACK_NAHWU_SHARAF = [
+      {
+        id: "ns-dasar-01",
+        order: 1,
+        level: "dasar",        // 'dasar' | 'menengah' | 'mahir'
+        branch: "nahwu",       // 'nahwu' | 'sharaf'
+        title: "Mengenal 3 Jenis Kata Arab (Isim, Fi'il, Huruf)",
+        subtitle: "Pondasi utama membedah setiap kata di dalam Al-Qur'an",
+        summary: "Setiap kata di dalam Al-Qur'an pasti termasuk salah satu dari 3 kelompok: Isim (Kata Benda/Sifat), Fi'il (Kata Kerja), atau Huruf (Kata Tugas/Sambung).",
+        formula: "Al-Kalimah (Kata) = Isim (الاسْمُ) + Fi'il (الْفِعْلُ) + Huruf (الْحَرْفُ)",
+        points: [
+          {
+            heading: "1. Isim (الاسْمُ) — Kata Benda, Nama, Sifat & Keterangan",
+            detail: "Ciri khas paling mudah dikenali di mushaf: berawalan الـ (Alif Lam), berakhiran tanwin (ـً ـٍ ـٌ), atau didahului huruf jar (seperti بِـ, فِي, مِنْ)."
+          },
+          {
+            heading: "2. Fi'il (الْفِعْلُ) — Kata Kerja Terikat Waktu",
+            detail: "Terbagi 3 waktu: Fi'il Madhi (lampau, contoh: خَلَقَ), Fi'il Mudhari' (sedang/akan, diawali أ ن ي ت seperti أَعُوذُ), dan Fi'il Amr (perintah, seperti قُلْ)."
+          },
+          {
+            heading: "3. Huruf (الْحَرْفُ) — Kata Tugas Penghubung",
+            detail: "Tidak punya makna sempurna jika berdiri sendiri, seperti بِـ (dengan/kepada), فِي (di dalam), وَ (dan), إِلَى (ke)."
+          }
+        ],
+        tableHeaders: ["Jenis Kata", "Ciri Utama di Mushaf", "Contoh dari Al-Qur'an"],
+        tableRows: [
+          ["Isim (الاسم)", "Ada الـ atau Tanwin atau Kasrah setelah Huruf Jar", "النَّاسِ ، رَبِّ ، مَلِكِ"],
+          ["Fi'il (الفعل)", "Menunjukkan aktivitas & waktu (Madhi/Mudhari'/Amr)", "قُلْ (Amr) ، أَعُوذُ (Mudhari')"],
+          ["Huruf (الحرف)", "Kata pendek penghubung, harakat akhirnya tetap (Mabni)", "بِـ ، مِنْ ، فِي ، وَ"]
+        ],
+        quranExamples: [
+          {
+            surahRef: "QS. An-Nās : 1",
+            arabic: "قُلْ أَعُوذُ بِرَبِّ النَّاسِ",
+            analysis: "قُلْ (Fi'il Amr) • أَعُوذُ (Fi'il Mudhari') • بِـ (Huruf Jar) • رَبِّ (Isim) • النَّاسِ (Isim berciri الـ)."
+          }
+        ],
+        quiz: {
+          question: "Manakah di antara kata berikut yang termasuk ISIM karena diawali Alif Lam (الـ)?",
+          options: ["قُلْ (Katakanlah)", "النَّاسِ (Manusia)", "أَعُوذُ (Aku berlindung)", "مِنْ (Dari)"],
+          answerIndex: 1,
+          explanation: "Kata النَّاسِ diawali الـ dan berharakat akhir kasrah, keduanya adalah ciri mutlak Isim."
+        }
+      }
+    ];
+
     // =========================================================================
-    // 3. STATE MULTI-SURAH, KAMUS KOSAKATA & MUROJAAH
+    // 3. STATE MULTI-SURAH, KAMUS KOSAKATA, MUROJAAH & NAHWU SHARAF
     // =========================================================================
-    const STORAGE_KEY = "tahfidz_tadabbur_30juz_v2";
+    const STORAGE_KEY = "tahfidz_tadabbur_30juz_v3";
     let ACTIVE_SURAH_DATA = FALLBACK_SAMPLE_AYAH;
+    let ACTIVE_NAHWU_DATA = FALLBACK_NAHWU_SHARAF;
 
     let appState = {
       activeSurah: 114,
-      activeMainView: "hafalan", // 'hafalan' | 'kamus' | 'murojaah'
+      activeMainView: "hafalan", // 'hafalan' | 'kamus' | 'murojaah' | 'nahwu'
       qari: "Alafasy_128kbps",
       repTarget: 5,
       showTajwidColors: false,
       activeTab: "perkata",
-      // Progres per surah: { "114": { currentAyah: 1, unlockedUpTo: 1, memorized: [], reps: {}, murojaahCount: {} } }
+      // Progres per surah
       surahs: {},
-      // Kamus Kosakata Terkumpul: { "arabNormalized": { arab, latin, arti, root, sharaf, nahwu, roleTag, sources: ["114:1"] } }
-      vocabulary: {}
+      // Kamus Kosakata Terkumpul
+      vocabulary: {},
+      // Progres Pembelajaran Nahwu Sharaf
+      nahwuProgress: {
+        activeLessonId: null,
+        completedIds: [],
+        levelFilter: "all",   // 'all' | 'dasar' | 'menengah' | 'mahir'
+        branchFilter: "all",  // 'all' | 'nahwu' | 'sharaf'
+        subTab: "materi"      // 'materi' | 'contoh' | 'latihan'
+      }
     };
 
     let hideArabic = false;
@@ -961,13 +1114,16 @@
     let loopRemaining = 0;
 
     // State khusus halaman Murojaah & Perekam Suara
-    let selectedMurojaahItem = null; // { surahNum, ayahNum }
+    let selectedMurojaahItem = null;
     let murojaahBlur = false;
     let mediaRecorder = null;
     let audioChunks = [];
     let recordedAudioUrl = null;
     let recTimerInterval = null;
     let recSeconds = 0;
+
+    // State jawaban kuis Nahwu Sharaf sementara
+    let nahwuQuizAnswerState = {};
 
     function getSurahProgress(surahNum) {
       if (!appState.surahs[surahNum]) {
@@ -987,25 +1143,20 @@
 
     function loadAppState() {
       try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) ||
+                      JSON.parse(localStorage.getItem("tahfidz_tadabbur_30juz_v2")) ||
+                      JSON.parse(localStorage.getItem("tahfidz_tadabbur_30juz_v1"));
         if (saved) {
           appState = {
             ...appState,
             ...saved,
             surahs: saved.surahs || {},
-            vocabulary: saved.vocabulary || {}
+            vocabulary: saved.vocabulary || {},
+            nahwuProgress: {
+              ...appState.nahwuProgress,
+              ...(saved.nahwuProgress || {})
+            }
           };
-        } else {
-          // Migrasi otomatis dari v1 jika ada
-          const v1 = JSON.parse(localStorage.getItem("tahfidz_tadabbur_30juz_v1"));
-          if (v1) {
-            appState = {
-              ...appState,
-              ...v1,
-              surahs: v1.surahs || {},
-              vocabulary: {}
-            };
-          }
         }
       } catch (e) {}
     }
@@ -1029,8 +1180,6 @@
     }
 
     function normalizeArabicKey(arab) {
-      // Hilangkan harakat agar kata yang sama dengan harakat akhir berbeda tetap terdeteksi rapi,
-      // atau pertahankan bentuk dasar tanpa tasydid/harakat
       return (arab || "").replace(/[\u064B-\u065F\u0670]/g, "").trim();
     }
 
@@ -1097,7 +1246,7 @@
     }
 
     // =========================================================================
-    // 5. DYNAMIC SCRIPT LOADER UNTUK DATA SURAH
+    // 5. DYNAMIC SCRIPT LOADER UNTUK DATA SURAH & DATA NAHWU SHARAF
     // =========================================================================
     function loadSurahModule(surahNum) {
       return new Promise((resolve, reject) => {
@@ -1117,6 +1266,28 @@
           else reject(new Error(`File ${meta.file} dimuat tetapi data belum terdaftar.`));
         };
         script.onerror = () => reject(new Error(`File ${meta.file} belum tersedia di folder data/.`));
+        document.head.appendChild(script);
+      });
+    }
+
+    function loadNahwuSharafModule() {
+      return new Promise((resolve) => {
+        if (Array.isArray(window.NAHWU_SHARAF_DATA) && window.NAHWU_SHARAF_DATA.length > 0) {
+          resolve(window.NAHWU_SHARAF_DATA);
+          return;
+        }
+        const script = document.createElement("script");
+        script.src = "data/nahwu-sharaf.js";
+        script.onload = () => {
+          if (Array.isArray(window.NAHWU_SHARAF_DATA) && window.NAHWU_SHARAF_DATA.length > 0) {
+            resolve(window.NAHWU_SHARAF_DATA);
+          } else {
+            resolve(FALLBACK_NAHWU_SHARAF);
+          }
+        };
+        script.onerror = () => {
+          resolve(FALLBACK_NAHWU_SHARAF);
+        };
         document.head.appendChild(script);
       });
     }
@@ -1147,16 +1318,23 @@
       loadAppState();
       const qariSelect = document.getElementById("qari-select");
       if (qariSelect && appState.qari) qariSelect.value = appState.qari;
+
       try {
         ACTIVE_SURAH_DATA = await loadSurahModule(appState.activeSurah);
       } catch (e) {
         ACTIVE_SURAH_DATA = FALLBACK_SAMPLE_AYAH;
       }
+
+      ACTIVE_NAHWU_DATA = await loadNahwuSharafModule();
+      if (!appState.nahwuProgress.activeLessonId && ACTIVE_NAHWU_DATA.length > 0) {
+        appState.nahwuProgress.activeLessonId = ACTIVE_NAHWU_DATA[0].id;
+      }
+
       renderAll();
     }
 
     // =========================================================================
-    // 6. NAVIGASI 3 VIEW UTAMA (HAFALAN | KAMUS KOSAKATA | MUROJAAH)
+    // 6. NAVIGASI 4 VIEW UTAMA (HAFALAN | KAMUS | MUROJAAH | NAHWU SHARAF)
     // =========================================================================
     function switchMainView(viewName) {
       stopSpeech();
@@ -1167,16 +1345,16 @@
     }
 
     function renderMainNavigation() {
-      const views = ["hafalan", "kamus", "murojaah"];
+      const views = ["hafalan", "kamus", "murojaah", "nahwu"];
       views.forEach(v => {
         const el = document.getElementById(`view-${v}`);
         const btn = document.getElementById(`nav-btn-${v}`);
         if (v === appState.activeMainView) {
           el.classList.remove("hidden");
-          btn.className = "main-nav-btn flex-1 lg:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-emerald-900 text-white shadow-2xs";
+          btn.className = "main-nav-btn flex-1 lg:flex-initial inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer shrink-0 bg-emerald-900 text-white shadow-2xs";
         } else {
           el.classList.add("hidden");
-          btn.className = "main-nav-btn flex-1 lg:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-stone-600 hover:bg-stone-200/70";
+          btn.className = "main-nav-btn flex-1 lg:flex-initial inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer shrink-0 text-stone-600 hover:bg-stone-200/70";
         }
       });
 
@@ -1188,12 +1366,17 @@
         stepper.classList.add("hidden");
       }
 
-      // Update badge jumlah kosakata & jumlah ayat murojaah
+      // Update badge jumlah kosakata, murojaah & persentase Nahwu Sharaf
       const vocabCount = Object.keys(appState.vocabulary || {}).length;
       document.getElementById("nav-vocab-count").textContent = vocabCount;
 
       const totalMemorized = Object.values(appState.surahs).reduce((sum, s) => sum + (s.memorized ? s.memorized.length : 0), 0);
       document.getElementById("nav-murojaah-count").textContent = totalMemorized;
+
+      const totalLessons = ACTIVE_NAHWU_DATA.length || 1;
+      const doneLessons = (appState.nahwuProgress.completedIds || []).filter(id => ACTIVE_NAHWU_DATA.some(l => l.id === id)).length;
+      const pct = Math.round((doneLessons / totalLessons) * 100);
+      document.getElementById("nav-nahwu-count").textContent = `${pct}%`;
     }
 
     function renderAll() {
@@ -1208,6 +1391,8 @@
         renderKamusView();
       } else if (appState.activeMainView === "murojaah") {
         renderMurojaahView();
+      } else if (appState.activeMainView === "nahwu") {
+        renderNahwuView();
       }
       lucide.createIcons();
     }
@@ -1601,7 +1786,6 @@
       document.getElementById("kamus-stat-unique").textContent = vocabEntries.length;
       document.getElementById("kamus-stat-ayahs").textContent = totalAyahs;
 
-      // Isi opsi filter surah
       const filterSelect = document.getElementById("kamus-filter-surah");
       const currentFilterVal = filterSelect.value;
       const surahSet = new Set();
@@ -1758,7 +1942,6 @@
     async function renderMurojaahView() {
       const allItems = await getAllMemorizedItems();
 
-      // Update filter surah di halaman murojaah
       const filterSelect = document.getElementById("murojaah-filter-surah");
       const currentVal = filterSelect.value;
       const surahMap = new Map();
@@ -1797,7 +1980,6 @@
       emptyState.classList.add("hidden");
       studioContent.classList.remove("hidden");
 
-      // Pastikan ada item terpilih
       if (!selectedMurojaahItem || !filtered.some(it => it.surahNum === selectedMurojaahItem.surahNum && it.ayahNum === selectedMurojaahItem.ayahNum)) {
         selectedMurojaahItem = { surahNum: filtered[0].surahNum, ayahNum: filtered[0].ayahNum };
       }
@@ -1833,7 +2015,6 @@
         listContainer.appendChild(btn);
       });
 
-      // Render detail ayat terpilih di studio murojaah
       const activeItem = filtered.find(it => it.surahNum === selectedMurojaahItem.surahNum && it.ayahNum === selectedMurojaahItem.ayahNum) || filtered[0];
       document.getElementById("murojaah-surah-badge").textContent = `${activeItem.surahNum}. ${activeItem.surahName} • Ayat ${activeItem.ayahNum}`;
       document.getElementById("murojaah-review-count").textContent = `Dimurojaah: ${activeItem.reviewCount}x`;
@@ -1899,6 +2080,391 @@
     }
 
     // =========================================================================
+    // VIEW 4: RENDER PEMBELAJARAN NAHWU & SHARAF PRAKTIS (DASAR -> MAHIR)
+    // =========================================================================
+    function setNahwuLevelFilter(lvl) {
+      appState.nahwuProgress.levelFilter = lvl;
+      saveAppState();
+      renderNahwuView();
+    }
+
+    function setNahwuBranchFilter(branch) {
+      appState.nahwuProgress.branchFilter = branch;
+      saveAppState();
+      renderNahwuView();
+    }
+
+    function switchNahwuSubTab(subTab) {
+      appState.nahwuProgress.subTab = subTab;
+      saveAppState();
+      renderNahwuView();
+    }
+
+    function selectNahwuLesson(lessonId) {
+      appState.nahwuProgress.activeLessonId = lessonId;
+      saveAppState();
+      renderNahwuView();
+    }
+
+    function toggleNahwuLessonCompleted() {
+      const activeId = appState.nahwuProgress.activeLessonId;
+      if (!activeId) return;
+      const list = appState.nahwuProgress.completedIds || [];
+      const idx = list.indexOf(activeId);
+      if (idx === -1) {
+        list.push(activeId);
+        showToast("Alhamdulillah! Materi ditandai sudah dipahami.");
+      } else {
+        list.splice(idx, 1);
+        showToast("Status paham dibatalkan.");
+      }
+      appState.nahwuProgress.completedIds = list;
+      saveAppState();
+      renderAll();
+    }
+
+    function answerNahwuQuiz(lessonId, chosenIdx, correctIdx) {
+      nahwuQuizAnswerState[lessonId] = chosenIdx;
+      renderNahwuView();
+      if (chosenIdx === correctIdx) {
+        showToast("MasyaAllah, jawaban Anda tepat!");
+      } else {
+        showToast("Belum tepat, coba perhatikan pembahasannya ya.");
+      }
+    }
+
+    function getLevelBadgeMeta(level) {
+      if (level === "dasar") {
+        return { label: "Dasar (Pemula)", cls: "bg-emerald-100 text-emerald-900 border-emerald-200" };
+      }
+      if (level === "menengah") {
+        return { label: "Menengah", cls: "bg-amber-100 text-amber-900 border-amber-200" };
+      }
+      return { label: "Mahir (I'rab)", cls: "bg-purple-100 text-purple-900 border-purple-200" };
+    }
+
+    function renderNahwuView() {
+      const np = appState.nahwuProgress;
+      const completedSet = new Set(np.completedIds || []);
+
+      // Update Progres Bar Nahwu Sharaf
+      const totalAll = ACTIVE_NAHWU_DATA.length || 1;
+      const doneAll = ACTIVE_NAHWU_DATA.filter(l => completedSet.has(l.id)).length;
+      document.getElementById("nahwu-progress-text").textContent = `${doneAll} / ${ACTIVE_NAHWU_DATA.length} Materi`;
+      document.getElementById("nahwu-progress-bar").style.width = `${Math.round((doneAll / totalAll) * 100)}%`;
+
+      // Update tombol filter level
+      ["all", "dasar", "menengah", "mahir"].forEach(lvl => {
+        const btn = document.getElementById(`nahwu-lvl-${lvl}`);
+        if (!btn) return;
+        btn.className = np.levelFilter === lvl
+          ? "nahwu-lvl-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer bg-sky-800 text-white shadow-2xs"
+          : "nahwu-lvl-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer text-stone-600 hover:bg-stone-200/70";
+      });
+
+      // Update tombol filter cabang ilmu
+      ["all", "nahwu", "sharaf"].forEach(br => {
+        const btn = document.getElementById(`nahwu-branch-${br}`);
+        if (!btn) return;
+        btn.className = np.branchFilter === br
+          ? "nahwu-branch-btn flex-1 py-1 px-2 rounded-lg text-[11px] font-bold border transition cursor-pointer bg-emerald-900 text-white border-emerald-900"
+          : "nahwu-branch-btn flex-1 py-1 px-2 rounded-lg text-[11px] font-bold border transition cursor-pointer bg-white text-stone-600 border-mushaf-border hover:bg-stone-100";
+      });
+
+      // Filter daftar materi
+      const searchQ = (document.getElementById("nahwu-search-input")?.value || "").toLowerCase().trim();
+      const filteredLessons = ACTIVE_NAHWU_DATA.filter(item => {
+        if (np.levelFilter !== "all" && item.level !== np.levelFilter) return false;
+        if (np.branchFilter !== "all" && item.branch !== np.branchFilter) return false;
+        if (!searchQ) return true;
+        return (
+          (item.title || "").toLowerCase().includes(searchQ) ||
+          (item.subtitle || "").toLowerCase().includes(searchQ) ||
+          (item.summary || "").toLowerCase().includes(searchQ)
+        );
+      });
+
+      const listEl = document.getElementById("nahwu-lesson-list");
+      listEl.innerHTML = "";
+
+      if (filteredLessons.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-6 text-center text-xs text-stone-500 bg-stone-50 rounded-xl border border-stone-200">
+            Tidak ada materi yang cocok dengan filter/pencarian saat ini.
+          </div>
+        `;
+      } else {
+        if (!filteredLessons.some(l => l.id === np.activeLessonId)) {
+          np.activeLessonId = filteredLessons[0].id;
+        }
+
+        filteredLessons.forEach((lesson, index) => {
+          const isSelected = lesson.id === np.activeLessonId;
+          const isDone = completedSet.has(lesson.id);
+          const lvlMeta = getLevelBadgeMeta(lesson.level);
+          const branchLabel = lesson.branch === "sharaf" ? "Sharaf" : "Nahwu";
+
+          const itemBtn = document.createElement("button");
+          itemBtn.type = "button";
+          itemBtn.className = `w-full text-left p-3 rounded-xl border transition cursor-pointer flex items-start justify-between gap-2.5 ${
+            isSelected
+              ? "bg-sky-900 text-white border-sky-900 shadow-xs"
+              : "bg-white hover:bg-sky-50/60 border-mushaf-border text-stone-800"
+          }`;
+
+          itemBtn.innerHTML = `
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold ${
+                  isSelected ? "bg-white/20 text-amber-200" : "bg-stone-100 text-stone-700"
+                }">Bab ${lesson.order || index + 1}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${
+                  isSelected ? "bg-sky-800 text-sky-100 border-sky-700" : lvlMeta.cls
+                }">${lvlMeta.label}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                  isSelected
+                    ? "bg-amber-400/20 text-amber-200"
+                    : lesson.branch === "sharaf"
+                      ? "bg-amber-100 text-amber-900"
+                      : "bg-sky-100 text-sky-900"
+                }">${branchLabel}</span>
+              </div>
+              <div class="text-xs sm:text-[13px] font-bold leading-snug">${lesson.title}</div>
+              <div class="text-[11px] truncate ${isSelected ? "text-sky-200" : "text-stone-500"}">${lesson.subtitle || ""}</div>
+            </div>
+            <div class="shrink-0 mt-0.5">
+              ${
+                isDone
+                  ? `<i data-lucide="check-circle-2" class="w-4 h-4 ${isSelected ? "text-amber-300" : "text-emerald-600"}"></i>`
+                  : `<i data-lucide="circle" class="w-4 h-4 ${isSelected ? "text-sky-300/60" : "text-stone-300"}"></i>`
+              }
+            </div>
+          `;
+
+          itemBtn.onclick = () => selectNahwuLesson(lesson.id);
+          listEl.appendChild(itemBtn);
+        });
+      }
+
+      // Render Konten Detail Bab Terpilih di Kolom Kanan
+      const activeLesson = filteredLessons.find(l => l.id === np.activeLessonId) || ACTIVE_NAHWU_DATA[0];
+      const contentArea = document.getElementById("nahwu-content-area");
+
+      // Update style Sub-Tab
+      ["materi", "contoh", "latihan"].forEach(st => {
+        const btn = document.getElementById(`nahwu-subtab-${st}`);
+        if (!btn) return;
+        btn.className = np.subTab === st
+          ? "nahwu-subtab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer shrink-0 bg-sky-800 text-white shadow-2xs"
+          : "nahwu-subtab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer shrink-0 text-stone-600 hover:bg-stone-200/70";
+      });
+
+      if (!activeLesson) {
+        contentArea.innerHTML = `<p class="text-sm text-stone-500">Data materi belum dimuat. Pastikan file <code>data/nahwu-sharaf.js</code> tersedia.</p>`;
+        lucide.createIcons();
+        return;
+      }
+
+      const isLessonDone = completedSet.has(activeLesson.id);
+      const completeBtn = document.getElementById("btn-complete-nahwu");
+      const completeLabel = document.getElementById("label-complete-nahwu");
+      if (isLessonDone) {
+        completeBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer shrink-0 bg-emerald-100 text-emerald-900 border border-emerald-300";
+        completeLabel.textContent = "Sudah Paham ✓";
+      } else {
+        completeBtn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer shrink-0 bg-emerald-900 hover:bg-emerald-800 text-white";
+        completeLabel.textContent = "Tandai Paham";
+      }
+
+      const lvlMeta = getLevelBadgeMeta(activeLesson.level);
+      const branchTitle = activeLesson.branch === "sharaf" ? "Ilmu Sharaf (Morfologi Kata)" : "Ilmu Nahwu (Sintaksis & I'rab)";
+
+      // Header Kartu Materi
+      let html = `
+        <div class="rounded-2xl bg-gradient-to-r from-sky-950 to-emerald-950 text-white p-4 sm:p-5 shadow-xs space-y-2">
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">${branchTitle}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-sky-100">${lvlMeta.label}</span>
+          </div>
+          <h3 class="text-base sm:text-xl font-extrabold leading-snug">${activeLesson.title}</h3>
+          <p class="text-xs sm:text-sm text-sky-100/90 leading-relaxed">${activeLesson.summary || ""}</p>
+        </div>
+      `;
+
+      // SUB-TAB 1: PENJELASAN, RUMUS & TABEL
+      if (np.subTab === "materi") {
+        if (activeLesson.formula) {
+          html += `
+            <div class="rounded-2xl bg-amber-50 border border-amber-300/80 p-3.5 flex items-start gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-amber-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="key-round" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-900 block">Kaidah Kunci / Rumus Praktis</span>
+                <p class="text-xs sm:text-sm font-bold text-stone-900 mt-0.5">${activeLesson.formula}</p>
+              </div>
+            </div>
+          `;
+        }
+
+        if (Array.isArray(activeLesson.points) && activeLesson.points.length > 0) {
+          html += `<div class="space-y-2.5">`;
+          activeLesson.points.forEach(pt => {
+            html += `
+              <div class="rounded-2xl border border-stone-200 bg-white p-3.5 sm:p-4 shadow-2xs space-y-1">
+                <h4 class="font-bold text-xs sm:text-sm text-emerald-950">${pt.heading}</h4>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${pt.detail}</p>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        }
+
+        if (Array.isArray(activeLesson.tableHeaders) && Array.isArray(activeLesson.tableRows) && activeLesson.tableRows.length > 0) {
+          const thHtml = activeLesson.tableHeaders.map(h => `<th class="py-2.5 px-3 font-bold text-left">${h}</th>`).join("");
+          const trHtml = activeLesson.tableRows.map(row => {
+            const tds = row.map((cell, cIdx) => {
+              const isArabicCell = /[\u0600-\u06FF]/.test(cell);
+              return `<td class="py-2.5 px-3 ${isArabicCell ? "arabic-text text-xl font-bold text-emerald-950" : "text-stone-700"}">${cell}</td>`;
+            }).join("");
+            return `<tr class="hover:bg-sky-50/40">${tds}</tr>`;
+          }).join("");
+
+          html += `
+            <div class="space-y-1.5">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-stone-600">Tabel Ringkasan & Pola Praktis</h4>
+              <div class="overflow-x-auto rounded-xl border border-mushaf-border">
+                <table class="w-full border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="bg-stone-100 text-emerald-950 border-b border-mushaf-border">${thHtml}</tr>
+                  </thead>
+                  <tbody class="divide-y divide-stone-200/80 bg-white">${trHtml}</tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      // SUB-TAB 2: CONTOH PENERAPAN DI AYAT AL-QUR'AN
+      if (np.subTab === "contoh") {
+        const examples = activeLesson.quranExamples || [];
+        if (examples.length === 0) {
+          html += `<div class="p-6 rounded-2xl bg-stone-50 border border-stone-200 text-xs sm:text-sm text-stone-500 text-center">Belum ada contoh ayat pada bab ini.</div>`;
+        } else {
+          html += `<div class="space-y-3">`;
+          examples.forEach((ex, i) => {
+            html += `
+              <div class="rounded-2xl border border-emerald-200 bg-white p-4 shadow-2xs space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-emerald-900 text-white text-xs font-bold">Contoh ${i + 1} • ${ex.surahRef || "Al-Qur'an"}</span>
+                  <button onclick="speakArabicText('${(ex.arabic || "").replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-xs font-semibold cursor-pointer">
+                    <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                    <span>Dengar</span>
+                  </button>
+                </div>
+                <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/70 text-center">
+                  <p class="arabic-text text-2xl sm:text-3xl font-bold text-emerald-950">${ex.arabic}</p>
+                </div>
+                <div class="p-3 rounded-xl bg-sky-50/60 border border-sky-200/70 text-xs sm:text-sm text-stone-800 leading-relaxed">
+                  <strong class="text-sky-950 block text-[11px] uppercase tracking-wider mb-0.5">Bedah Nahwu / Sharaf:</strong>
+                  ${ex.analysis}
+                </div>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        }
+      }
+
+      // SUB-TAB 3: LATIHAN PRAKTIS INTERAKTIF
+      if (np.subTab === "latihan") {
+        const quizzes = Array.isArray(activeLesson.quizzes)
+          ? activeLesson.quizzes
+          : (activeLesson.quiz ? [activeLesson.quiz] : []);
+
+        if (quizzes.length === 0) {
+          html += `<div class="p-6 rounded-2xl bg-stone-50 border border-stone-200 text-xs sm:text-sm text-stone-500 text-center">Belum ada soal latihan pada bab ini.</div>`;
+        } else {
+          html += `<div class="space-y-3.5">`;
+          quizzes.forEach((qz, qIdx) => {
+            const qKey = `${activeLesson.id}_${qIdx}`;
+            const userChoice = nahwuQuizAnswerState[qKey];
+            const hasAnswered = userChoice !== undefined;
+
+            const optionsHtml = (qz.options || []).map((opt, optIdx) => {
+              let optClass = "w-full text-left p-3 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center justify-between gap-2 ";
+              if (!hasAnswered) {
+                optClass += "bg-white hover:bg-sky-50 border-mushaf-border text-stone-800";
+              } else if (optIdx === qz.answerIndex) {
+                optClass += "bg-emerald-100 border-emerald-500 text-emerald-950";
+              } else if (optIdx === userChoice) {
+                optClass += "bg-rose-100 border-rose-400 text-rose-950";
+              } else {
+                optClass += "bg-stone-50 border-stone-200 text-stone-500";
+              }
+
+              return `
+                <button type="button" onclick="answerNahwuQuiz('${qKey}', ${optIdx}, ${qz.answerIndex})" class="${optClass}">
+                  <span>${String.fromCharCode(65 + optIdx)}. ${opt}</span>
+                  ${hasAnswered && optIdx === qz.answerIndex ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-700 shrink-0"></i>' : ''}
+                  ${hasAnswered && optIdx === userChoice && optIdx !== qz.answerIndex ? '<i data-lucide="x-circle" class="w-4 h-4 text-rose-600 shrink-0"></i>' : ''}
+                </button>
+              `;
+            }).join("");
+
+            html += `
+              <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-2xs space-y-3">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-sky-800 text-white text-xs font-bold">Latihan ${qIdx + 1}</span>
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-stone-900 leading-relaxed">${qz.question}</p>
+                <div class="space-y-2">${optionsHtml}</div>
+                ${
+                  hasAnswered && qz.explanation
+                    ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed">
+                        <strong>Pembahasan:</strong> ${qz.explanation}
+                      </div>`
+                    : ""
+                }
+              </div>
+            `;
+          });
+          html += `</div>`;
+        }
+      }
+
+      // Tombol Navigasi Bab Sebelumnya / Selanjutnya
+      const currentIdxInAll = ACTIVE_NAHWU_DATA.findIndex(l => l.id === activeLesson.id);
+      const prevLesson = currentIdxInAll > 0 ? ACTIVE_NAHWU_DATA[currentIdxInAll - 1] : null;
+      const nextLesson = currentIdxInAll >= 0 && currentIdxInAll < ACTIVE_NAHWU_DATA.length - 1 ? ACTIVE_NAHWU_DATA[currentIdxInAll + 1] : null;
+
+      html += `
+        <div class="pt-3 border-t border-stone-200 flex items-center justify-between gap-2">
+          ${
+            prevLesson
+              ? `<button onclick="selectNahwuLesson('${prevLesson.id}')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-mushaf-border bg-white hover:bg-stone-100 text-xs font-bold text-stone-700 cursor-pointer">
+                  <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                  <span>Bab Sebelumnya</span>
+                </button>`
+              : `<div></div>`
+          }
+          ${
+            nextLesson
+              ? `<button onclick="selectNahwuLesson('${nextLesson.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-800 hover:bg-sky-900 text-white text-xs font-bold cursor-pointer">
+                  <span>Bab Selanjutnya</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>`
+              : `<div></div>`
+          }
+        </div>
+      `;
+
+      contentArea.innerHTML = html;
+      lucide.createIcons();
+    }
+
+    // =========================================================================
     // PEREKAM SUARA PENGGUNA (MEDIA RECORDER API)
     // =========================================================================
     async function toggleVoiceRecording() {
@@ -1933,7 +2499,6 @@
           document.getElementById("user-recording-player-wrap").classList.remove("hidden");
           document.getElementById("btn-clear-recording").classList.remove("hidden");
 
-          // Matikan akses mikrofon setelah selesai merekam
           stream.getTracks().forEach(track => track.stop());
           showToast("Rekaman suara selesai! Tekan Play untuk mendengarkan bacaan Anda.");
         };
@@ -2035,7 +2600,6 @@
         prog.unlockedUpTo = a + 1;
       }
 
-      // Otomatis masukkan kata-kata ayat ini ke Kamus Kosakata
       const ayahObj = ACTIVE_SURAH_DATA.find(d => d.ayah === a);
       const addedWordsCount = addAyahWordsToVocabulary(appState.activeSurah, ayahObj);
 
@@ -2268,16 +2832,16 @@
       return String(num).split("").map(d => map[Number(d)]).join("");
     }
 
-    // Export / Import JSON Seluruh 30 Juz + Kamus Kosakata
+    // Export / Import JSON Seluruh 30 Juz + Kamus Kosakata + Nahwu Sharaf
     function exportAllProgress() {
       const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `tahfidz-30juz-kamus-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.download = `tahfidz-30juz-nahwu-backup-${new Date().toISOString().slice(0,10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast("Backup progres, kamus kosakata & murojaah berhasil diunduh.");
+      showToast("Backup progres, kamus, murojaah & nahwu sharaf berhasil diunduh.");
     }
 
     function importAllProgress(e) {
@@ -2291,11 +2855,15 @@
             ...appState,
             ...imported,
             surahs: imported.surahs || {},
-            vocabulary: imported.vocabulary || {}
+            vocabulary: imported.vocabulary || {},
+            nahwuProgress: {
+              ...appState.nahwuProgress,
+              ...(imported.nahwuProgress || {})
+            }
           };
           saveAppState();
           selectSurah(appState.activeSurah);
-          showToast("Seluruh progres & kamus kosakata berhasil dipulihkan!");
+          showToast("Seluruh progres berhasil dipulihkan!");
         } catch {
           showToast("File JSON tidak valid.");
         }
