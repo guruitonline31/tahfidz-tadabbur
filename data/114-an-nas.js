@@ -10,6 +10,7 @@ window.QURAN_REGISTRY[114] = [
     translation: "Katakanlah, \"Aku berlindung kepada Tuhan (yang memelihara dan menguasai) manusia,",
     tip: "Ayat 1–3 menyebutkan tiga sifat agung Allah berturut-turut sebagai tempat berlindung: Rabb (Pemelihara), Malik (Raja), dan Ilāh (Sembahan) bagi seluruh manusia.",
     tafsir: "Katakanlah wahai Rasul, \"Aku memohon perlindungan dan penjagaan hanya kepada Allah, Tuhan yang memelihara serta mengatur segala urusan manusia,\"",
+    tafsirIbnuKatsir: "Ibnu Katsir menjelaskan bahwa dalam tiga ayat pertama surah ini disebutkan tiga sifat agung Allah secara berurutan: Rububiyah (Pemelihara), Mulk (Raja/Penguasa), dan Uluhiyah (Sesembahan yang haq). Segala sesuatu adalah ciptaan dan milik-Nya, maka Allah memerintahkan orang yang memohon perlindungan agar berlindung kepada Dzat yang memiliki ketiga sifat tersebut.",
     tadabbur: "Manusia adalah makhluk yang lemah dan rentan; langkah pertama menjaga hati adalah menggantungkan perlindungan kepada Allah yang memelihara jiwa kita.",
     words: [
       {
@@ -62,6 +63,7 @@ window.QURAN_REGISTRY[114] = [
     translation: "Raja manusia,",
     tip: "Ayat pendek 2 kata (مَلِكِ النَّاسِ) berharakat kasrah pada مَلِكِ karena menjadi Badal (pengganti/penjelas) bagi kata بِرَبِّ di ayat 1.",
     tafsir: "\"Raja yang menguasai seluruh manusia secara mutlak, yang tidak membutuhkan siapa pun sedangkan seluruh makhluk membutuhkan-Nya,\"",
+    tafsirIbnuKatsir: "Ibnu Katsir menerangkan bahwa Allah adalah Penguasa hakiki atas seluruh manusia, baik para raja maupun rakyat jelata. Semua makhluk berada di bawah kekuasaan, pengaturan, dan kehendak-Nya semata.",
     tadabbur: "Kekuasaan manusia di dunia bersifat sementara dan terbatas, sedangkan kerajaan Allah meliputi seluruh langit, bumi, dan hati manusia.",
     words: [
       {
@@ -95,6 +97,7 @@ window.QURAN_REGISTRY[114] = [
     translation: "sembahan manusia,",
     tip: "Urutan makna ayat 1–3 sangat logis: Allah memelihara manusia (Rabb), menguasai manusia (Malik), maka hanya Dialah satu-satunya yang berhak disembah manusia (Ilāh).",
     tafsir: "\"Sesembahan yang hak bagi seluruh manusia, yang tiada satu pun berhak disembah selain Dia,\"",
+    tafsirIbnuKatsir: "Ibnu Katsir menegaskan bahwa Dialah satu-satunya sesembahan manusia yang berhak diibadahi, dicintai, dan diagungkan. Karena Dialah Pemelihara dan Penguasa mereka, maka hanya kepada-Nya pula tempat memohon perlindungan dari segala keburukan.",
     tadabbur: "Keikhlasan beribadah hanya kepada Allah menjadi benteng paling kokoh bagi hati dari segala tipu daya setan.",
     words: [
       {
@@ -129,6 +132,7 @@ window.QURAN_REGISTRY[114] = [
     translation: "dari kejahatan (bisikan) setan yang bersembunyi,",
     tip: "الْخَنَّاسِ berarti yang mundur/bersembunyi: saat manusia lalai dari dzikir, setan membisikkan keburukan; namun begitu manusia berdzikir mengingat Allah, ia mundur bersembunyi!",
     tafsir: "\"dari keburukan setan yang membisikkan keraguan saat manusia lalai, dan selalu mundur bersembunyi saat manusia berdzikir mengingat Allah,\"",
+    tafsirIbnuKatsir: "Ibnu Katsir membawakan riwayat dari Ibnu Abbas r.a. mengenai Al-Waswas Al-Khannas: Setan mendekam di hati anak Adam; apabila ia lalai dari mengingat Allah, setan membisikkan keburukan, namun apabila ia berdzikir mengingat Allah, setan itu mundur bersembunyi. Ibnu Katsir juga mengutip hadis shahih bahwa setiap manusia memiliki qarin dari bangsa jin, kecuali Nabi ﷺ yang Allah tolong sehingga qarin-nya masuk Islam dan hanya mengajak pada kebaikan.",
     tadabbur: "Obat paling ampuh mengusir bisikan buruk dan waswas di hati adalah segera berdzikir menyebut nama Allah.",
     words: [
       {
@@ -181,6 +185,7 @@ window.QURAN_REGISTRY[114] = [
     translation: "yang membisikkan (kejahatan) ke dalam dada manusia,",
     tip: "يُوَسْوِسُ adalah bentuk Fi'il Mudhari' (kata kerja sekarang/terus-menerus) dari mashdar الْوَسْوَاسِ di ayat 4.",
     tafsir: "\"yang senantiasa menyusupkan bisikan keburukan dan keraguan ke dalam dada manusia,\"",
+    tafsirIbnuKatsir: "Ibnu Katsir menjelaskan bahwa setan membisikkan godaan, keraguan, dan hiasan kemaksiatan ke dalam dada (hati) anak Adam. Dalam riwayat hadis yang disebutkan Ibnu Katsir, setan mengalir dalam tubuh anak Adam seperti aliran darah, sehingga Allah memerintahkan hamba-Nya berlindung dari gangguan tersebut.",
     tadabbur: "Medan pertempuran utama melawan setan ada di dalam dada (hati); jagalah kebersihan hati dengan ilmu, dzikir, dan doa.",
     words: [
       {
@@ -242,6 +247,7 @@ window.QURAN_REGISTRY[114] = [
     translation: "dari (golongan) jin dan manusia.\"",
     tip: "Ayat penutup Al-Qur'an! Mengingatkan bahwa pembisik keburukan bukan hanya setan dari bangsa jin (الْجِنَّةِ), tetapi juga pembisik buruk dari kalangan manusia (وَالنَّاسِ).",
     tafsir: "\"baik dari kalangan setan bangsa jin yang tersembunyi maupun setan dari bangsa manusia yang mengajak kepada keburukan.\"",
+    tafsirIbnuKatsir: "Ibnu Katsir menjelaskan bahwa ayat ini memerinci jenis pembisik keburukan yang telah disebut sebelumnya, yaitu berasal dari dua golongan: setan dari bangsa jin dan setan dari bangsa manusia (sebagaimana disebutkan pula dalam QS. Al-An'am: 112). Setan manusia membisikkan keburukan melalui ucapan, ajakan buruk, dan pengaruh pergaulan.",
     tadabbur: "Memilih lingkungan pergaulan yang saleh sama pentingnya dengan membaca doa perlindungan dari gangguan jin.",
     words: [
       {
