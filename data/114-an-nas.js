@@ -9,7 +9,7 @@ window.QURAN_REGISTRY[114] = [
     translit: "Qul a'ūdzu birabbin-nās",
     translation: "Katakanlah, \"Aku berlindung kepada Tuhan (yang memelihara dan menguasai) manusia,",
     tip: "Ayat 1–3 menyebutkan tiga sifat agung Allah berturut-turut sebagai tempat berlindung: Rabb (Pemelihara), Malik (Raja), dan Ilāh (Sembahan) bagi seluruh manusia.",
-    tafsir: "Allah memerintahkan Nabi Muhammad ﷺ dan seluruh umat manusia untuk memohon perlindungan dan penjagaan hanya kepada Allah, Tuhan yang menciptakan, memelihara, mendidik, serta mengatur seluruh urusan manusia.",
+    tafsir: "Katakanlah wahai Rasul, \"Aku memohon perlindungan dan penjagaan hanya kepada Allah, Tuhan yang memelihara serta mengatur segala urusan manusia,\"",
     tadabbur: "Manusia adalah makhluk yang lemah dan rentan; langkah pertama menjaga hati adalah menggantungkan perlindungan kepada Allah yang memelihara jiwa kita.",
     words: [
       {
@@ -61,7 +61,7 @@ window.QURAN_REGISTRY[114] = [
     translit: "Malikin-nās",
     translation: "Raja manusia,",
     tip: "Ayat pendek 2 kata (مَلِكِ النَّاسِ) berharakat kasrah pada مَلِكِ karena menjadi Badal (pengganti/penjelas) bagi kata بِرَبِّ di ayat 1.",
-    tafsir: "Dialah Raja diraja yang memiliki kekuasaan mutlak atas seluruh manusia—baik para penguasa maupun rakyat biasa—sehingga hanya Dia yang berhak mengatur dan melindungi hamba-hamba-Nya.",
+    tafsir: "\"Raja yang menguasai seluruh manusia secara mutlak, yang tidak membutuhkan siapa pun sedangkan seluruh makhluk membutuhkan-Nya,\"",
     tadabbur: "Kekuasaan manusia di dunia bersifat sementara dan terbatas, sedangkan kerajaan Allah meliputi seluruh langit, bumi, dan hati manusia.",
     words: [
       {
@@ -94,7 +94,7 @@ window.QURAN_REGISTRY[114] = [
     translit: "Ilāhin-nās",
     translation: "sembahan manusia,",
     tip: "Urutan makna ayat 1–3 sangat logis: Allah memelihara manusia (Rabb), menguasai manusia (Malik), maka hanya Dialah satu-satunya yang berhak disembah manusia (Ilāh).",
-    tafsir: "Dialah satu-satunya Ilah (sesembahan yang haq) yang dicintai, ditaati, dan disembah oleh seluruh manusia dengan penuh ketundukan dan pengharapan.",
+    tafsir: "\"Sesembahan yang hak bagi seluruh manusia, yang tiada satu pun berhak disembah selain Dia,\"",
     tadabbur: "Keikhlasan beribadah hanya kepada Allah menjadi benteng paling kokoh bagi hati dari segala tipu daya setan.",
     words: [
       {
@@ -128,7 +128,7 @@ window.QURAN_REGISTRY[114] = [
     translit: "Min syarril-waswāsil-khannās",
     translation: "dari kejahatan (bisikan) setan yang bersembunyi,",
     tip: "الْخَنَّاسِ berarti yang mundur/bersembunyi: saat manusia lalai dari dzikir, setan membisikkan keburukan; namun begitu manusia berdzikir mengingat Allah, ia mundur bersembunyi!",
-    tafsir: "Aku memohon perlindungan kepada Allah dari keburukan dan tipu daya setan yang membisikkan keraguan serta dorongan maksiat ke dalam hati, yang selalu bersembunyi dan mundur menjauh setiap kali seorang hamba berdzikir mengingat Allah.",
+    tafsir: "\"dari keburukan setan yang membisikkan keraguan saat manusia lalai, dan selalu mundur bersembunyi saat manusia berdzikir mengingat Allah,\"",
     tadabbur: "Obat paling ampuh mengusir bisikan buruk dan waswas di hati adalah segera berdzikir menyebut nama Allah.",
     words: [
       {
@@ -180,7 +180,7 @@ window.QURAN_REGISTRY[114] = [
     translit: "Alladzī yuwaswisu fī ṣudūrin-nās",
     translation: "yang membisikkan (kejahatan) ke dalam dada manusia,",
     tip: "يُوَسْوِسُ adalah bentuk Fi'il Mudhari' (kata kerja sekarang/terus-menerus) dari mashdar الْوَسْوَاسِ di ayat 4.",
-    tafsir: "Yaitu pembisik yang senantiasa menyusupkan bisikan jahat, waswas, dan godaan ke dalam dada (hati) manusia agar mereka ragu terhadap kebenaran dan terjerumus ke dalam dosa.",
+    tafsir: "\"yang senantiasa menyusupkan bisikan keburukan dan keraguan ke dalam dada manusia,\"",
     tadabbur: "Medan pertempuran utama melawan setan ada di dalam dada (hati); jagalah kebersihan hati dengan ilmu, dzikir, dan doa.",
     words: [
       {
@@ -241,7 +241,7 @@ window.QURAN_REGISTRY[114] = [
     translit: "Minal-jinnati wan-nās",
     translation: "dari (golongan) jin dan manusia.\"",
     tip: "Ayat penutup Al-Qur'an! Mengingatkan bahwa pembisik keburukan bukan hanya setan dari bangsa jin (الْجِنَّةِ), tetapi juga pembisik buruk dari kalangan manusia (وَالنَّاسِ).",
-    tafsir: "Bisikan jahat yang menyusup ke dalam hati manusia itu datang dari dua golongan penggoda: yaitu setan dari bangsa jin yang tak terlihat mata, dan setan dari bangsa manusia yang mengajak kepada keburukan melalui ucapan atau pergaulan yang buruk.",
+    tafsir: "\"baik dari kalangan setan bangsa jin yang tersembunyi maupun setan dari bangsa manusia yang mengajak kepada keburukan.\"",
     tadabbur: "Memilih lingkungan pergaulan yang saleh sama pentingnya dengan membaca doa perlindungan dari gangguan jin.",
     words: [
       {
